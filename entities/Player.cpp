@@ -36,6 +36,7 @@ void Player::handleMovement() {
 }
 void Player::update(float deltaTime) {
     if (!isAlive()) return;
+    if (mWeapon) mWeapon->update(deltaTime);
     if (getAnimation() == ATTACK) resetVelocity();
     else handleMovement();
 
@@ -70,6 +71,13 @@ void Player::basicAttack(Enemy* enemy) {
 
 }
 
+void Player::handleInput(const std::vector<Enemy*>& enemies) {
+    if (!isAlive()) return;
+
+    handleAttack(enemies);
+    handleSpecialAbilities(enemies);
+}
+
 void Player::handleAttack(const vector<Enemy*>& enemies) {
 
     if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT) || !isAlive() || !mWeapon || getAnimation() == ATTACK) return;
@@ -96,4 +104,17 @@ float Player::getAttackDamage() const {
 float Player::getAttackRange() const {
     if (mWeapon) return mWeapon->getAttackRange();
     return 30.0f;
+}
+
+void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
+    if (!mWeapon) return;
+    if (IsKeyPressed(KEY_E)) {
+        //cout << "using ability E inside player" << endl;
+        mWeapon->useAbilityE(getPosition(), enemies);
+    }
+}
+
+void Player::render() {
+    Entity::render();
+    if (isAlive() && mWeapon) mWeapon->render();
 }

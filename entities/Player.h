@@ -20,11 +20,12 @@ public:
     void update(float deltaTime) override;
     void handleMovement();
     void handleAttack(const std::vector<Enemy*>& enemies);
-   // void render() override;
+    void render() override;
     void basicAttack(Enemy* enemy);
-    // void useAbilityQ();
-    // void useAbilityE();
-    //
+    void handleSpecialAbilities(const std::vector<Enemy*>& enemies);
+
+    void handleInput(const std::vector<Enemy*>& enemies);
+
      void equipWeapon(Weapon* weapon);
     float getAttackDamage() const;
     float getAttackRange() const;
@@ -33,9 +34,14 @@ public:
     ~Player();
     //void useConsumable(int itemID);
 
+
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;
+
+    Vector2 mDashDirection = {0.0f, 0.0f};
+    float mDashTimeRemaining = 0.0f;
+    float mDashSpeed = 500.0f;
 
 };
 

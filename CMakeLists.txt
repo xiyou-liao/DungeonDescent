@@ -22,6 +22,9 @@ add_executable(finalProject
         entities/CodingGoblin.cpp
         entities/Enemy.h
         entities/Enemy.cpp
+        items/FireSword.h
+        items/FireSword.cpp
+        game/Map.cpp
 )
 
 target_include_directories(finalProject PRIVATE

@@ -26,3 +26,5 @@ float Weapon::getAttackRange() const {
 
 Weapon::~Weapon() {UnloadTexture(mSingleTexture);}
 const char* Weapon::getCombinedTextureFilepath() const {return mCombinedTextureFilepath;}
+
+void Weapon::render() {}

@@ -2,7 +2,10 @@
 #include "entities/Player.h"
 #include "entities/Enemy.h"
 #include "entities/CodingGoblin.h"
+#include "items/FireSword.h"
 
+#include <cstdlib>
+#include <ctime>
 using namespace std;
 
 constexpr int SCREEN_WIDTH = 1500;
@@ -20,11 +23,27 @@ float gTimeAccumulator = 0.0f;
 
 Player* gPlayer = nullptr;
 Weapon* gWeapon = nullptr;
-CodingGoblin* gCodingGoblin = nullptr;
+
 vector<Enemy*> enemies;
 
 //Camera2D gCamera = {};
 
+void spawnEnemies(int amount) {
+
+    for (int i = 0; i<amount; i++) {
+        float randomPositionX = (rand() % SCREEN_WIDTH);
+        float randomPositionY = (rand() % SCREEN_HEIGHT);
+        CodingGoblin* gCodingGoblin = new CodingGoblin(
+        {randomPositionX, randomPositionY},          // Position
+        {80.0f, 80.0f},            // Scale
+        10.0f,
+        "assets/codingGoblin.png", // Texture filepath
+        {8, 8}                    // Sprite sheet dimensions
+        );
+        gCodingGoblin->setTarget(gPlayer);
+        enemies.push_back(gCodingGoblin);
+    }
+}
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
     SetTargetFPS(FPS);
@@ -35,33 +54,24 @@ void initialize() {
            "assets/player.png",
            {8, 8}
        );
-    Weapon* fireSword = new Weapon(
+    FireSword* fireSword = new FireSword(
     "Fire Sword",
     250.0f,
     "assets/fireSword.png",
     "assets/fireSword.png",
-    100.0f
+    200.0f
 );
     gPlayer->equipWeapon(fireSword);
+    srand(static_cast<unsigned int>(time(nullptr)));
+    spawnEnemies(20);
 
-    gCodingGoblin = new CodingGoblin(
-        {700.0f, 400.0f},          // Position
-        {80.0f, 80.0f},            // Scale
-        400.0f,
-        "assets/codingGoblin.png", // Texture filepath
-        {8, 8}                    // Sprite sheet dimensions
-    );
-    gCodingGoblin->setTarget(gPlayer);
-    enemies.push_back(gCodingGoblin);
 }
 
 void processInput() {
-    if (IsKeyPressed(KEY_Q)) gAppStatus = TERMINATED;
-    if (IsMouseButtonDown(MOUSE_BUTTON_LEFT)) {
-        cout << "left nouse button held!" << endl;
-    }
+    if (IsKeyPressed(KEY_TAB)) gAppStatus = TERMINATED;
 
-    gPlayer->handleAttack(enemies);
+    // gPlayer->handleAttack(enemies);
+    gPlayer->handleInput(enemies);
 }
 
 void update() {
