@@ -21,12 +21,7 @@ public:
     void render();
     bool isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap);
 
-    Vector2 getCoords(int row, int col) {
-        return {
-            mLeftBoundary + col * mTileSize + mTileSize/2.0f,
-            mTopBoundary + row * mTileSize - mTileSize/2.0f
-        };
-    }
+    Vector2 getCoords(int row, int col);
     int getMapColumns() const { return mMapColumns; }
     int getMapRows() const { return mMapRows; }
     float getTileSize() const { return mTileSize; }

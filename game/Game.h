@@ -16,12 +16,19 @@
 
 enum AppStatus { TERMINATED, RUNNING };
 //enum TextureType { SINGLE, ATLAS };
-enum SceneID { NO_SCENE = -1, LEVEL_A, LEVEL_B, LEVEL_T, START, WIN, LOSE };
+enum SceneID { NO_SCENE = -1, LEVEL_A, LEVEL_B, LEVEL_C, START, WIN, LOSE };
 enum Direction {UP, DOWN, LEFT, RIGHT};
 enum Status {ACTIVE, INACTIVE};
 
 static constexpr int DEFAULT_SPEED = 200;
 static constexpr int DEFAULT_FRAME_SPEED = 14;
+
+constexpr int SCREEN_WIDTH = 1500;
+constexpr int SCREEN_HEIGHT = 1000;
+constexpr int FPS = 120;
+
+constexpr Vector2 ORIGIN = {SCREEN_WIDTH / 2.0f, SCREEN_HEIGHT / 2.0f};
+constexpr float FIXED_TIMESTEP = 1.0f / 60.0f;
 
 Color ColorFromHex(const char* hex);
 void Normalize(Vector2* vector);

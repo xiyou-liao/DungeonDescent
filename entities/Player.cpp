@@ -71,19 +71,17 @@ void Player::basicAttack(Enemy* enemy) {
 
 }
 
-void Player::handleInput(const std::vector<Enemy*>& enemies) {
+void Player::handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePosition) {
     if (!isAlive()) return;
 
-    handleAttack(enemies);
+    handleAttack(enemies, mousePosition);
     handleSpecialAbilities(enemies);
 }
 
-void Player::handleAttack(const vector<Enemy*>& enemies) {
+void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) {
 
     if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT) || !isAlive() || !mWeapon || getAnimation() == ATTACK) return;
 
-
-    Vector2 mousePosition = GetMousePosition();
 
     for (Enemy* enemy : enemies) {
       //  cout << "checking enemy" << endl;

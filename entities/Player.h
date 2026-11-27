@@ -19,14 +19,14 @@ public:
     );
     void update(float deltaTime) override;
     void handleMovement();
-    void handleAttack(const std::vector<Enemy*>& enemies);
+    void handleAttack(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
     void render() override;
     void basicAttack(Enemy* enemy);
     void handleSpecialAbilities(const std::vector<Enemy*>& enemies);
 
-    void handleInput(const std::vector<Enemy*>& enemies);
+    void handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
 
-     void equipWeapon(Weapon* weapon);
+    void equipWeapon(Weapon* weapon);
     float getAttackDamage() const;
     float getAttackRange() const;
 

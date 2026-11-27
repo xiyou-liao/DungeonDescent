@@ -1,0 +1,93 @@
+//Xiyou Liao
+//LevelA.cpp
+
+#include "LevelA.h"
+
+LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
+
+LevelA::LevelA(Vector2 origin, const char *bgHexCode) : Scene{ origin, bgHexCode } {}
+
+LevelA::~LevelA() { shutdown(); }
+
+void LevelA::initialize(){
+    mGameState.nextSceneID = NO_SCENE;
+
+
+    //Map
+    mGameState.map = new Map(
+        LEVEL_WIDTH, LEVEL_HEIGHT,
+        mLevelData,
+        "assets/dungeonRuinsTiles.png",
+        TILE_DIMENSION,
+        14, 11,
+        mOrigin
+    );
+
+    //initialize all enemies
+    mGameState.player = new Player(
+           mGameState.map->getCoords(7, 7),
+           {80.0f, 80.0f},
+           1000.0f,
+           "assets/player.png",
+           {8, 8}
+       );
+    FireSword* fireSword = new FireSword(
+    "Fire Sword",
+    250.0f,
+    "assets/fireSword.png",
+    "assets/fireSword.png",
+    200.0f
+    );
+
+    mGameState.player->equipWeapon(fireSword);
+    srand(static_cast<unsigned int>(time(nullptr)));
+    spawnEnemies(20);
+
+}
+
+void LevelA::update(float deltaTime){
+    if (mGameState.player != nullptr) {
+        mGameState.player->update(deltaTime);
+    }
+    for (Enemy* enemy : mGameState.enemies) {
+        if (enemy) enemy->update(deltaTime);
+    }
+}
+
+void LevelA::render(){
+    ClearBackground(ColorFromHex(mBGColourHexCode));
+    mGameState.map->render();
+
+    for (size_t i = 0; i<mGameState.enemies.size(); i++) {
+        if (mGameState.enemies[i] == nullptr) continue;
+
+        mGameState.enemies[i]->render();
+    }
+    
+    mGameState.player->render();
+    
+    
+}
+
+void LevelA::shutdown() {
+    delete mGameState.player;
+    mGameState.player = nullptr;
+    delete mGameState.map;
+    mGameState.map = nullptr;
+
+    for (Enemy* enemy : mGameState.enemies) {
+        delete enemy;
+    }
+    mGameState.enemies.clear();
+
+   // UnloadSound(mGameState.damageTakenSound);
+  //  mGameState.damageTakenSound = {};
+}
+
+void LevelA::respawn() {
+
+}
+
+void LevelA::restart() {
+
+}

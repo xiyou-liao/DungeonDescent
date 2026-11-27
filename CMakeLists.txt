@@ -25,6 +25,8 @@ add_executable(finalProject
         items/FireSword.h
         items/FireSword.cpp
         game/Map.cpp
+        game/LevelA.h
+        game/LevelA.cpp
 )
 
 target_include_directories(finalProject PRIVATE

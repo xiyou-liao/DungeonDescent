@@ -1,12 +1,19 @@
 #ifndef SCENE_H
 #define SCENE_H
 
+#include "../entities/Player.h"
+#include "../items/Weapon.h"
+#include "../items/FireSword.h"
+#include "../entities/CodingGoblin.h"
 #include "../entities/Entity.h"
+#include "Map.h"
+#include "../entities/Enemy.h"
+
 
 struct GameState {
-    Entity* protag = nullptr;
+    Player* player = nullptr;
     Map* map = nullptr;
-    std::vector<Entity*> entities;
+    std::vector<Enemy*> enemies;
 
     SceneID nextSceneID = NO_SCENE;
 };
@@ -28,6 +35,8 @@ public:
     virtual void shutdown() = 0;
     virtual void respawn() = 0;
     virtual void restart() = 0;
+
+    void spawnEnemies(int amount);
 
     GameState& getState() { return mGameState; }
     Vector2 getOrigin() const { return mOrigin; }

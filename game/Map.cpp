@@ -56,7 +56,7 @@ void Map::render() {
 
             DrawTexturePro(
                 mTextureAtlas,
-                mTextureAreas[tile - 1],
+                mTextureAreas[tile],
                 destinationArea,
                 { 0.0f, 0.0f },
                 0.0f,
@@ -94,4 +94,11 @@ bool Map::isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap) {
         0.0f, (mTileSize / 2.0f) - fabs(position.y - tileCentreY)
     );
     return true;
+}
+
+Vector2 Map::getCoords(int row, int col) {
+    return {
+        mLeftBoundary + col * mTileSize + mTileSize/2.0f,
+        mTopBoundary + row * mTileSize + mTileSize/2.0f
+    };
 }
