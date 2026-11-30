@@ -10,10 +10,10 @@ Weapon::Weapon(
     float attackRange
 ) :
     Item(name, singleTextureFilepath),
-    mAttackDamage{damage},
+  mAttackDamage{damage},
     mSingleTexture{LoadTexture(singleTextureFilepath)},
     mCombinedTextureFilepath{combinedTextureFilepath},
-    mAttackRange(attackRange)
+  mAttackRange(attackRange)
 {}
 
 float Weapon::getDamage() const {
@@ -28,3 +28,5 @@ Weapon::~Weapon() {UnloadTexture(mSingleTexture);}
 const char* Weapon::getCombinedTextureFilepath() const {return mCombinedTextureFilepath;}
 
 void Weapon::render() {}
+
+void Weapon::renderWeaponStatus() {}

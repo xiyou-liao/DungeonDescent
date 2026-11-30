@@ -15,11 +15,13 @@ public:
 
     ~FireSword() override;
     void render() override;
+    void renderWeaponStatus() override;
     void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void update(float deltaTime) override;
     void renderFireRing();
 private:
+
     float EDamage = 75.0f;
     float ERadius = 150.0f;
     float EDuration = 1.0f;

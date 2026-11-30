@@ -8,6 +8,40 @@ void Entity::move(float deltaTime) {
     mPosition.y += mVelocity.y * deltaTime;
 }
 
+void Entity::move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities) {
+    resetColliderFlags();
+
+    float previousX = mPosition.x;
+    mPosition.x += mVelocity.x * deltaTime;
+    if (isCollidingWithAnything(map, collidableEntities)) {
+        if (mVelocity.x > 0.0f) mIsCollidingRight = true;
+        else if (mVelocity.x < 0.0f) mIsCollidingLeft = true;
+
+        mPosition.x = previousX;
+        mVelocity.x = 0.0f;
+    }
+
+    float previousY = mPosition.y;
+    mPosition.y += mVelocity.y * deltaTime;
+    if (isCollidingWithAnything(map, collidableEntities)) {
+        if (mVelocity.y > 0.0f) mIsCollidingBottom = true;
+        else if (mVelocity.y < 0.0f) mIsCollidingTop = true;
+
+        mPosition.y = previousY;
+        mVelocity.y = 0.0f;
+    }
+}
+
+bool Entity::isCollidingWithAnything(Map* map, const std::vector<Entity*>& collidableEntities) const {
+    if (map && map->isColliding(getCollider())) {
+        return true;
+    }
+
+    for (Entity* entity : collidableEntities) {
+        if (isColliding(entity)) return true;
+    }
+    return false;
+}
 bool Entity::isAlive() const {return mHealth > 0;}
 Vector2 Entity::getPosition() const {return mPosition;}
 float Entity::getHealth() const {return mHealth;}
@@ -238,123 +272,6 @@ void Entity::checkCollisionX(const std::vector<Entity*>& collidableEntities){
         }
     }
 }
-//
-// void Entity::checkCollisionY(Map *map) {
-//     if (map == nullptr) return;
-//
-//     Vector2 topCentreProbe = {
-//         mPosition.x, mPosition.y - (mColliderDimensions.y / 2.0f)
-//     };
-//     Vector2 topLeftProbe = {
-//         mPosition.x - (mColliderDimensions.x / 2.0f),
-//         mPosition.y - (mColliderDimensions.y / 2.0f)
-//     };
-//     Vector2 topRightProbe = {
-//         mPosition.x + (mColliderDimensions.x / 2.0f),
-//         mPosition.y - (mColliderDimensions.y / 2.0f)
-//     };
-//
-//     Vector2 bottomCentreProbe = {
-//         mPosition.x, mPosition.y + (mColliderDimensions.y / 2.0f)
-//     };
-//     Vector2 bottomLeftProbe = {
-//         mPosition.x - (mColliderDimensions.x / 2.0f),
-//         mPosition.y + (mColliderDimensions.y / 2.0f)
-//     };
-//     Vector2 bottomRightProbe = {
-//         mPosition.x + (mColliderDimensions.x / 2.0f),
-//         mPosition.y + (mColliderDimensions.y / 2.0f)
-//     };
-//
-//     float xOverlap = 0.0f;
-//     float yOverlap = 0.0f;
-//
-//     if ((map->isSolidTileAt(topCentreProbe, &xOverlap, &yOverlap) ||
-//          map->isSolidTileAt(topLeftProbe, &xOverlap, &yOverlap) ||
-//          map->isSolidTileAt(topRightProbe, &xOverlap, &yOverlap)) &&
-//         mVelocity.y < 0.0f && xOverlap < map->getTileSize() * 0.4f) {
-//         mPosition.y     += yOverlap * 1.01f; // push down
-//         mVelocity.y      = 0.0f;
-//         mIsCollidingTop  = true;
-//         if (mEntityType == PLATFORM) {
-//             setAcceleration({0.0f, 0.0f});
-//             setVelocity({0.0f, 0.0f});
-//         }
-//     }
-//
-//     if ((map->isSolidTileAt(bottomCentreProbe, &xOverlap, &yOverlap) ||
-//          map->isSolidTileAt(bottomLeftProbe, &xOverlap, &yOverlap) ||
-//          map->isSolidTileAt(bottomRightProbe, &xOverlap, &yOverlap)) &&
-//         mVelocity.y > 0.0f) {
-//         mPosition.y -= yOverlap; // push up
-//         mVelocity.y = 0.0f;
-//         mIsCollidingBottom = true;
-//         if (mEntityType == PLATFORM) {
-//             setAcceleration({0.0f, 0.0f});
-//             setVelocity({0.0f, 0.0f});
-//         }
-//         if (mEntityType == NPC && mAIType == JUMPER) {
-//             setVelocity({0.0f, -mJumpingPower});
-//         }
-//     }
-// }
-//
-// void Entity::checkCollisionX(Map *map) {
-//     if (map == nullptr) return;
-//
-//     Vector2 leftCentreProbe = {
-//         mPosition.x - (mColliderDimensions.x / 2.0f), mPosition.y
-//     };
-//     Vector2 rightCentreProbe = {
-//         mPosition.x + (mColliderDimensions.x / 2.0f), mPosition.y
-//     };
-//     Vector2 topLeftProbe = {
-//         mPosition.x - (mColliderDimensions.x / 2.0f),
-//         mPosition.y - (mColliderDimensions.y / 2.0f)
-//     };
-//     Vector2 topRightProbe = {
-//         mPosition.x + (mColliderDimensions.x / 2.0f),
-//         mPosition.y - (mColliderDimensions.y / 2.0f)
-//     };
-//
-//     Vector2 bottomLeftProbe = {
-//         mPosition.x - (mColliderDimensions.x / 2.0f),
-//         mPosition.y + (mColliderDimensions.y / 2.0f)
-//     };
-//     Vector2 bottomRightProbe = {
-//         mPosition.x + (mColliderDimensions.x / 2.0f),
-//         mPosition.y + (mColliderDimensions.y / 2.0f)
-//     };
-//
-//     float xOverlap = 0.0f;
-//     float yOverlap = 0.0f;
-//
-//     if ((map->isSolidTileAt(rightCentreProbe, &xOverlap, &yOverlap) ||
-//         map->isSolidTileAt(topRightProbe, &xOverlap, &yOverlap) ||
-//         map->isSolidTileAt(bottomRightProbe, &xOverlap, &yOverlap))    &&
-//              mVelocity.x > 0.0f && yOverlap >= 0.5f) {
-//         mPosition.x -= xOverlap * 1.01f; // push left
-//         mVelocity.x = 0.0f;
-//         mIsCollidingRight = true;
-//         if (mEntityType == PLATFORM) {
-//             setAcceleration({0.0f, 0.0f});
-//             setVelocity({0.0f, 0.0f});
-//         }
-//     }
-//
-//     if ((map->isSolidTileAt(leftCentreProbe, &xOverlap, &yOverlap) ||
-//         map->isSolidTileAt(topLeftProbe, &xOverlap, &yOverlap) ||
-//         map->isSolidTileAt(bottomLeftProbe, &xOverlap, &yOverlap)) &&
-//         mVelocity.x < 0.0f && yOverlap >= 0.5f) {
-//         mPosition.x      += xOverlap * 1.01f;
-//         mVelocity.x       = 0.0f;
-//         mIsCollidingLeft  = true;
-//         if (mEntityType == PLATFORM) {
-//             setAcceleration({0.0f, 0.0f});
-//             setVelocity({0.0f, 0.0f});
-//         }
-//     }
-// }
 
 bool Entity::isColliding(Entity *other) const {
     if (!other->isActive() || other == this) return false;
@@ -393,6 +310,16 @@ void Entity::displayCollider() {
         colliderBox.height,
         GREEN
     );
+}
+
+Rectangle Entity::getCollider() const {
+    Rectangle colliderBox = {
+        mPosition.x - mColliderDimensions.x / 2.0f,
+        mPosition.y - mColliderDimensions.y / 2.0f,
+        mColliderDimensions.x,
+        mColliderDimensions.y
+    };
+    return colliderBox;
 }
 
 void Entity::setDirection(Direction dir) {mDirection = dir;}

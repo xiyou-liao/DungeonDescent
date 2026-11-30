@@ -44,6 +44,20 @@ void Player::update(float deltaTime) {
     animate(deltaTime);
 }
 
+void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
+    if (!isAlive()) return;
+    if (mWeapon) mWeapon->update(deltaTime);
+    if (getAnimation() == ATTACK) resetVelocity();
+    else handleMovement();
+
+    std::vector<Entity*> collidableEntities;
+
+    for (Enemy* enemy : enemies) {
+        collidableEntities.push_back(enemy);
+    }
+    move(deltaTime, map, collidableEntities);
+    animate(deltaTime);
+}
 void Player::equipWeapon(Weapon* weapon) {
     if (weapon) {
         setTexture(weapon->getCombinedTextureFilepath());
@@ -115,4 +129,8 @@ void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
 void Player::render() {
     Entity::render();
     if (isAlive() && mWeapon) mWeapon->render();
+}
+
+void Player::renderWeaponStatus() const {
+    if (isAlive() && mWeapon) mWeapon->renderWeaponStatus();
 }

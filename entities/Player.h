@@ -18,9 +18,11 @@ public:
         Vector2 spriteSheetDimensions
     );
     void update(float deltaTime) override;
+    void update(float deltaTime, const std::vector<Enemy*>& enemies, Map* map);
     void handleMovement();
     void handleAttack(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
     void render() override;
+    void renderWeaponStatus() const;
     void basicAttack(Enemy* enemy);
     void handleSpecialAbilities(const std::vector<Enemy*>& enemies);
 

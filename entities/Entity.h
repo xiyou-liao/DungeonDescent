@@ -37,6 +37,8 @@ public:
     void setDirection(Vector2 dir);
 
     void move(float deltaTime);
+    void move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities);
+    bool isCollidingWithAnything(Map* map, const std::vector<Entity*>& collidableEntities) const;
   //  void normalizeMovement() { Normalize(&mMovement); }
      void setVelocityDirection(Vector2 direction);
     Vector2 getColliderDimensions() const;
@@ -49,6 +51,7 @@ public:
     void moveDown();
 
     void displayCollider();
+    Rectangle getCollider() const;
     void decreaseHealth(float damage);
 
     bool isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity);

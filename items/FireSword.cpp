@@ -53,8 +53,13 @@ void FireSword::render() {
     if (mETimeRemaining > 0.0f) {
         renderFireRing();
     }
-    DrawText(TextFormat("E Cooldown: %.0f", mECooldownRemaining), 200.0f,
-        900.0f, 40, BLACK);
+
 
 }
+
+void FireSword::renderWeaponStatus() {
+    DrawText(TextFormat("E Cooldown: %.0f", mECooldownRemaining), 200.0f,
+        900.0f, 40, RED);
+}
+
 

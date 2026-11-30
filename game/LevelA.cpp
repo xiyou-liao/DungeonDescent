@@ -12,7 +12,6 @@ LevelA::~LevelA() { shutdown(); }
 void LevelA::initialize(){
     mGameState.nextSceneID = NO_SCENE;
 
-
     //Map
     mGameState.map = new Map(
         LEVEL_WIDTH, LEVEL_HEIGHT,
@@ -36,18 +35,18 @@ void LevelA::initialize(){
     250.0f,
     "assets/fireSword.png",
     "assets/fireSword.png",
-    200.0f
+    150.0f
     );
 
     mGameState.player->equipWeapon(fireSword);
     srand(static_cast<unsigned int>(time(nullptr)));
-    spawnEnemies(20);
+    spawnEnemies(60);
 
 }
 
 void LevelA::update(float deltaTime){
     if (mGameState.player != nullptr) {
-        mGameState.player->update(deltaTime);
+        mGameState.player->update(deltaTime, mGameState.enemies, mGameState.map);
     }
     for (Enemy* enemy : mGameState.enemies) {
         if (enemy) enemy->update(deltaTime);

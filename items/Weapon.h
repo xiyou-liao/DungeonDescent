@@ -19,6 +19,7 @@ public:
     // void animate(float deltaTime);
      virtual void update(float deltaTime) = 0;
      virtual void render();
+     virtual void renderWeaponStatus();
 
     // void attack(Direction direction);
     //
