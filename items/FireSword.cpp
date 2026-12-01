@@ -13,7 +13,7 @@ FireSword::FireSword(
 {}
 
 FireSword::~FireSword() {
-    UnloadTexture(fireRingTexture);
+    UnloadTexture(fireStormTexture);
 }
 
 void FireSword::useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
@@ -24,8 +24,11 @@ void FireSword::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& e
     if (mECooldownRemaining > 0.0f) return;
     mETimeRemaining = EDuration;
     mECooldownRemaining = ECooldown;
-    //cout <<"inside firesword::useAbilityE " << endl;
-    mFireRingPosition = playerPosition;
+
+    mECurrentFrameIndex = 0;
+    mEAnimationTime = 0.0f;
+
+    mFireStormPosition = playerPosition;
     for (Enemy* enemy : enemies) {
         if (!enemy || !enemy->isAlive()) continue;
 
@@ -38,20 +41,45 @@ void FireSword::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& e
 }
 
 void FireSword::update(float deltaTime) {
+    animateFireStorm(deltaTime);
     mETimeRemaining -= deltaTime;
     if (mETimeRemaining <= 0.0f) mETimeRemaining = 0.0f;
     mECooldownRemaining -= deltaTime;
     if (mECooldownRemaining <= 0.0f) mECooldownRemaining = 0.0f;
 }
 
-void FireSword::renderFireRing() {
-    Vector2 fireRingScale = {ERadius * 2.0f, ERadius * 2.0f };
-    renderObject(&fireRingTexture, &mFireRingPosition, &fireRingScale);
+void FireSword::animateFireStorm(float deltaTime) {
+    if (mETimeRemaining <= 0.0f) return;
+
+    mEAnimationTime += deltaTime;
+    float secondsPerFrame = EDuration / fireStormFrameCount;
+
+    while (mEAnimationTime >= secondsPerFrame) {
+        mEAnimationTime -= secondsPerFrame;
+        mECurrentFrameIndex++;
+
+        if (mECurrentFrameIndex >= fireStormFrameCount) {
+            mECurrentFrameIndex = fireStormFrameCount - 1;
+            return;
+        }
+    }
+}
+
+void FireSword::renderFireStorm() {
+    Rectangle textureArea = getUVRectangle(
+       &fireStormTexture,
+       mECurrentFrameIndex,
+       fireStormRows,
+       fireStormCols
+    );
+    Vector2 fireStormScale = {ERadius * 2.0f, ERadius * 2.0f};
+
+    renderObject(&fireStormTexture, &mFireStormPosition, &fireStormScale, textureArea);
 }
 
 void FireSword::render() {
     if (mETimeRemaining > 0.0f) {
-        renderFireRing();
+        renderFireStorm();
     }
 }
 

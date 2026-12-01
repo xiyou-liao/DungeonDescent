@@ -20,6 +20,7 @@ public:
         const std::map<Direction, std::vector<int>>& attackAnimationAtlas
     );
    void update(float deltaTime) override;
+    void update(float deltaTime, Map* map);
 
     virtual void AIActivate(Entity* target, float deltaTime) = 0;
 
@@ -35,7 +36,7 @@ protected:
     float getDamage() const;
 
 private:
-    Entity* target = nullptr;
+    Entity* mTarget = nullptr;
     AIState mAIState = IDLE;
     float mDamage = 10.0f;
 

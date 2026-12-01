@@ -47,9 +47,9 @@ void Player::update(float deltaTime) {
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
     if (mWeapon) mWeapon->update(deltaTime);
-    if (getAnimation() == ATTACK) resetVelocity();
-    else handleMovement();
-
+   // if (getAnimation() == ATTACK) resetVelocity();
+   // else handleMovement();
+    handleMovement();
     mRTimeRemaining -= deltaTime;
     if (mRTimeRemaining <= 0.0f) {
         mRTimeRemaining = 0.0f;
@@ -86,7 +86,7 @@ void Player::basicAttack(Enemy* enemy) {
 
         if (distance <= getAttackRange()) {
             setDirection(enemy->getPosition() - getPosition());
-            resetVelocity(); //stops moving to attack
+         //   resetVelocity(); //stops moving to attack
             setAnimation(ATTACK);
 
             enemy->decreaseHealth(getAttackDamage());

@@ -71,7 +71,12 @@ void renderObject(const Texture2D *texture, const Vector2 *position,
         static_cast<float>(texture->width),
         static_cast<float>(texture->height)
     };
+    // Render the texture on screen by calling the other renderObject()
+    renderObject(texture,position, scale, textureArea);
+}
 
+void renderObject(const Texture2D* texture, const Vector2* position,
+                  const Vector2* scale, Rectangle textureArea) {
     // Destination rectangle – centred on gPosition
     Rectangle destinationArea = {
         position->x,

@@ -158,22 +158,22 @@ void Entity::normalizeVelocity() {
 
 void Entity::moveRight() {
     mVelocity.x += 1.0f;
-    mDirection = RIGHT;
+    if (mAnimation != ATTACK) mDirection = RIGHT;
 }
 
 void Entity::moveLeft() {
     mVelocity.x -= 1.0f;
-    mDirection = LEFT;
+    if (mAnimation != ATTACK) mDirection = LEFT;
 }
 
 void Entity::moveUp() {
     mVelocity.y -= 1.0f;
-    mDirection = UP;
+    if (mAnimation != ATTACK) mDirection = UP;
 }
 
 void Entity::moveDown() {
     mVelocity.y += 1.0f;
-    mDirection = DOWN;
+    if (mAnimation != ATTACK) mDirection = DOWN;
 }
 
 Direction Entity::getDirection() const {

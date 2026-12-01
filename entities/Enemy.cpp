@@ -15,7 +15,7 @@ Enemy::Enemy(
 
 Enemy::~Enemy() {}
 
-void Enemy::update(float deltaTime) {
+void Enemy::update(float deltaTime, Map* map) {
     if (!isAlive()) return;
 
     resetVelocity();
@@ -23,6 +23,12 @@ void Enemy::update(float deltaTime) {
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }
+    vector<Entity*> collidableEntities;
+
+    if (mTarget)
+        collidableEntities.push_back(mTarget);
+
+    move(deltaTime, map, collidableEntities);
 
     move(deltaTime);
     animate(deltaTime);
