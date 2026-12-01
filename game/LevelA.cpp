@@ -40,7 +40,7 @@ void LevelA::initialize(){
 
     mGameState.player->equipWeapon(fireSword);
     srand(static_cast<unsigned int>(time(nullptr)));
-    spawnEnemies(60, &codingGoblinTexture);
+    spawnEnemies(80, &codingGoblinTexture);
 
 }
 
