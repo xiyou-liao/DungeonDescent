@@ -6,9 +6,9 @@ Player::Player(
     Vector2 position,
     Vector2 scale,
     float maxHealth = 1000.0f,
-    const char* textureFilepath = "../assets/player.png",
+    Texture2D* texture = {},
     Vector2 spriteSheetDimensions = {8, 8}
-): Entity(position, scale, maxHealth, textureFilepath, spriteSheetDimensions,
+): Entity(position, scale, maxHealth, texture, spriteSheetDimensions,
           {
               {DOWN, {0, 1, 2, 3, 4, 5, 6, 7}},
               {UP, {16, 17, 18, 19, 20, 21, 22, 23}},
@@ -60,7 +60,7 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
 }
 void Player::equipWeapon(Weapon* weapon) {
     if (weapon) {
-        setTexture(weapon->getCombinedTextureFilepath());
+        setTexture(weapon->getCombinedTexture());
         mWeapon = weapon;
     }
 }

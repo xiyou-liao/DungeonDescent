@@ -27,20 +27,20 @@ void LevelA::initialize(){
            mGameState.map->getCoords(7, 7),
            {80.0f, 80.0f},
            1000.0f,
-           "assets/player.png",
+           &playerTexture,
            {8, 8}
        );
     FireSword* fireSword = new FireSword(
     "Fire Sword",
     250.0f,
-    "assets/fireSword.png",
-    "assets/fireSword.png",
+    &fireSwordTexture,
+    &fireSwordTexture,
     150.0f
     );
 
     mGameState.player->equipWeapon(fireSword);
     srand(static_cast<unsigned int>(time(nullptr)));
-    spawnEnemies(60);
+    spawnEnemies(60, &codingGoblinTexture);
 
 }
 
@@ -78,6 +78,9 @@ void LevelA::shutdown() {
         delete enemy;
     }
     mGameState.enemies.clear();
+    UnloadTexture(codingGoblinTexture);
+    UnloadTexture(playerTexture);
+    UnloadTexture(fireSwordTexture);
 
    // UnloadSound(mGameState.damageTakenSound);
   //  mGameState.damageTakenSound = {};

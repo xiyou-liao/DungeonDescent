@@ -5,11 +5,11 @@ using namespace std;
 FireSword::FireSword(
     const std::string& name,
     float damage,
-    const char* singleTextureFilepath,
-    const char* combinedTextureFilepath,
+    Texture2D* singleTexture,
+    Texture2D* combinedTexture,
     float attackRange
-) : Weapon(name, damage, singleTextureFilepath,
-            combinedTextureFilepath, attackRange)
+) : Weapon(name, damage, singleTexture,
+            combinedTexture, attackRange)
 {}
 
 FireSword::~FireSword() {

@@ -65,7 +65,7 @@ Entity::Entity(
     Vector2 position,
     Vector2 scale,
     float maxHealth,
-    const char* textureFilepath,
+    Texture2D* texture,
     Vector2 spriteSheetDimensions,
     const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
     const std::map<Direction, std::vector<int>>& attackAnimationAtlas
@@ -74,7 +74,7 @@ Entity::Entity(
     mVelocity{ 0.0f, 0.0f },
     mScale{ scale },
     mMaxHealth(maxHealth),
-    mTexture{ LoadTexture(textureFilepath) },
+    mTexture{ *texture },
     mSpriteSheetDimensions{ spriteSheetDimensions },
     mDirection{ RIGHT },
     mFrameSpeed{ DEFAULT_FRAME_SPEED },
@@ -85,7 +85,7 @@ Entity::Entity(
     mAnimationIndices{walkAnimationAtlas.at(RIGHT)}
 {}
 
-Entity::~Entity() { UnloadTexture(mTexture); }
+Entity::~Entity() {}
 
 
 void Entity::animate(float deltaTime) {
@@ -178,11 +178,10 @@ Direction Entity::getDirection() const {
     return mDirection;
 }
 
-void Entity::setTexture(const char* textureFilepath) {
-    Texture2D newTexture = LoadTexture(textureFilepath);
+void Entity::setTexture(Texture2D* texture) {
+    if (!texture) return;
 
-    UnloadTexture(mTexture);
-    mTexture = newTexture;
+    mTexture = *texture;
     mCurrentFrameIndex = 0;
     mAnimationTime = 0.0f;
 

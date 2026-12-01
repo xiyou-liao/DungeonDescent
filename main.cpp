@@ -47,6 +47,10 @@ void switchToScene(Scene* scene){
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
 
+    // codingGoblinTexture = LoadTexture("assets/codingGoblin.png");
+    // playerTexture = LoadTexture("assets/player.png");
+    // fireSwordTexture = LoadTexture("assets/fireSword.png");
+
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#000000");
 
 
@@ -115,6 +119,9 @@ void shutdown() {
     }
     gLevels.clear();
 
+    // UnloadTexture(codingGoblinTexture);
+    // UnloadTexture(playerTexture);
+    // UnloadTexture(fireSwordTexture);
     CloseWindow();
 }
 

@@ -37,5 +37,8 @@ Rectangle getUVRectangle(const Texture2D* texture, int index, int rows, int cols
 void panCamera(Camera2D* camera, const Vector2* targetPosition);
 void renderObject(const Texture2D* texture, const Vector2* position,
                   const Vector2* scale);
-
+//
+// Texture2D codingGoblinTexture = {};
+// Texture2D playerTexture = {};
+// Texture2D fireSwordTexture = {};
 #endif //GAME_H

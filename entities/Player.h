@@ -14,7 +14,7 @@ public:
         Vector2 position,
         Vector2 scale,
         float maxHealth,
-        const char* textureFilePath,
+        Texture2D* texture,
         Vector2 spriteSheetDimensions
     );
     void update(float deltaTime) override;

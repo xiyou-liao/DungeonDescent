@@ -8,8 +8,8 @@ public:
     FireSword(
         const std::string& name,
         float damage,
-        const char* singleTextureFilepath,
-        const char* combinedTextureFilepath,
+        Texture2D* singleTexture,
+        Texture2D* combinedTexture,
         float attackRange
     ) ;
 

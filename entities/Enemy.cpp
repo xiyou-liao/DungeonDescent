@@ -4,11 +4,11 @@ Enemy::Enemy(
         Vector2 position,
         Vector2 scale,
         float maxHealth,
-        const char* textureFilepath,
+        Texture2D* texture,
         Vector2 spriteSheetDimensions,
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
         const std::map<Direction, std::vector<int>>& attackAnimationAtlas
-    ): Entity(position, scale, maxHealth, textureFilepath, spriteSheetDimensions,
+    ): Entity(position, scale, maxHealth, texture, spriteSheetDimensions,
               walkAnimationAtlas,
                 attackAnimationAtlas
           ) {}

@@ -19,7 +19,7 @@ public:
         Vector2 position,
         Vector2 scale,
         float maxHealth,
-        const char* textureFilepath,
+        Texture2D* texture,
         Vector2 spriteSheetDimensions,
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
         const std::map<Direction, std::vector<int>>& attackAnimationAtlas
@@ -62,7 +62,7 @@ protected:
     void resetVelocity();
     void normalizeVelocity();
     void setAnimation(AnimationType animation);
-    void setTexture(const char* textureFilepath);
+    void setTexture(Texture2D* texture);
     AnimationType getAnimation() const;
     void setPosition(Vector2 newPosition);
 private:

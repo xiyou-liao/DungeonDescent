@@ -36,12 +36,14 @@ public:
     virtual void respawn() = 0;
     virtual void restart() = 0;
 
-    void spawnEnemies(int amount);
+    void spawnEnemies(int amount, Texture2D* texture);
 
     GameState& getState() { return mGameState; }
     Vector2 getOrigin() const { return mOrigin; }
 
     const char* getBGColourHexCode() const { return mBGColourHexCode; }
+
+
 };
 
 #endif //SCENE_H

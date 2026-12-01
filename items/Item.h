@@ -6,14 +6,15 @@
 
 class Item {
 public:
-    Item(const std::string& name, const char* textureFilepath);
+    Item(const std::string& name, Texture2D* texture);
     Status getStatus() const;
     virtual ~Item();
-    const char* getCombinedTextureFilepath() const;
+    Texture2D getTexture() const;
+
 private:
     std::string mName;
     Status mStatus = ACTIVE;
 
-    const char* mSingleTextureFilepath;
+    Texture2D mTexture;
 };
 #endif //ITEM_H

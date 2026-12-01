@@ -5,13 +5,13 @@ Scene::Scene() : mGameState{}, mOrigin{} {}
 Scene::Scene(Vector2 origin, const char* bgHexCode)
     : mGameState(), mOrigin(origin), mBGColourHexCode(bgHexCode) {}
 
-void Scene::spawnEnemies(int amount) {
+void Scene::spawnEnemies(int amount, Texture2D* texture) {
     if (!mGameState.map) return;
     Map* map = mGameState.map;
 
     while (amount > 0){
         Vector2 spawnPosition;
-     //   bool validSpawnPosition = false;
+        //bool validSpawnPosition = false;
        // for (int j = 0; j < 100; j++) {
         int row = rand() % map->getMapRows();
         int col = rand() % map->getMapColumns();
@@ -21,12 +21,9 @@ void Scene::spawnEnemies(int amount) {
        // if (!map->isWalkable(tile)) continue;
 
         spawnPosition = map->getCoords(row, col);
-        //
-        // if (Vector2Distance(
-        //     spawnPosition,
-        //     mGameState.player->getPosition()
-        // ) < 250.0f) continue;
-        //
+
+        if (fabs(GetLength(spawnPosition - mGameState.player->getPosition())) < 250.0f) continue;
+
         Rectangle spawnCollider = {
             spawnPosition.x - 20.0f,
             spawnPosition.y - 20.0f,
@@ -53,7 +50,7 @@ void Scene::spawnEnemies(int amount) {
         //
         // if (overlapsEnemy) continue;
 
-       // validSpawnPosition = true;
+       //validSpawnPosition = true;
        // }
 
       //  if (!validSpawnPosition) continue;
@@ -62,7 +59,7 @@ void Scene::spawnEnemies(int amount) {
             spawnPosition,
             {80.0f, 80.0f},
             10.0f,
-            "assets/codingGoblin.png",
+            texture,
             {8, 8}
         );
 

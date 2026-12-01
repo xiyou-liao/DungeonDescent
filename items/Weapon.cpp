@@ -5,15 +5,15 @@ using namespace std;
 Weapon::Weapon(
     const std::string& name,
     float damage,
-    const char* singleTextureFilepath,
-    const char* combinedTextureFilepath,
+    Texture2D* singleTexture,
+    Texture2D* combinedTexture,
     float attackRange
 ) :
-    Item(name, singleTextureFilepath),
-  mAttackDamage{damage},
-    mSingleTexture{LoadTexture(singleTextureFilepath)},
-    mCombinedTextureFilepath{combinedTextureFilepath},
-  mAttackRange(attackRange)
+    Item(name, singleTexture),
+    mAttackDamage{damage},
+    mSingleTexture{singleTexture},
+    mCombinedTexture{combinedTexture},
+    mAttackRange(attackRange)
 {}
 
 float Weapon::getDamage() const {
@@ -24,8 +24,8 @@ float Weapon::getAttackRange() const {
 }
 
 
-Weapon::~Weapon() {UnloadTexture(mSingleTexture);}
-const char* Weapon::getCombinedTextureFilepath() const {return mCombinedTextureFilepath;}
+Weapon::~Weapon() {}
+Texture2D* Weapon::getCombinedTexture() const {return mCombinedTexture;}
 
 void Weapon::render() {}
 

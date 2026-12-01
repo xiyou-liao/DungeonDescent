@@ -93,3 +93,4 @@ void renderObject(const Texture2D *texture, const Vector2 *position,
         0.0f, WHITE
     );
 }
+

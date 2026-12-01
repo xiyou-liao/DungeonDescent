@@ -12,8 +12,8 @@ public:
     Weapon(
      const std::string& name,
      float damage,
-     const char* singleTextureFilepath,
-     const char* combinedTextureFilepath,
+     Texture2D* singleTexture,
+     Texture2D* combinedTexture,
      float attackRange
  ) ;
     // void animate(float deltaTime);
@@ -25,7 +25,7 @@ public:
     //
     // bool isAttacking() const;
     ~Weapon() override;
-    const char* getCombinedTextureFilepath() const;
+    Texture2D* getCombinedTexture() const;
 
     float getDamage() const;
     float getAttackRange() const;
@@ -38,11 +38,11 @@ private:
     float mAttackRange;
     Vector2 mScale;
 
-    Texture2D mSingleTexture;
+    Texture2D* mSingleTexture;
     Vector2 mSpriteSheetDimensions;
     bool mIsAttacking = false;
     float mCooldown = 0.0f;
     Direction mDirection;
-    const char* mCombinedTextureFilepath;
+    Texture2D* mCombinedTexture;
 };
 #endif //WEAPON_H
