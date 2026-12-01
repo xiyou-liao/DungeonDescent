@@ -37,7 +37,7 @@ public:
     ~Player();
     //void useConsumable(int itemID);
     void useAbilityR();
-
+    void useAbilityQ();
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;
@@ -46,8 +46,12 @@ private:
     float RCooldown = 5.0f;
     float mRTimeRemaining = 0.0f;
     float mRCooldownRemaining = 0.0f;
-
     float mRSpeed = 400.0f;
+
+    float QCooldown = 10.0f;
+    float mQCooldownRemaining = 0.0f;
+    float mQHealthIncrease = 150.0f;
+
 };
 
 

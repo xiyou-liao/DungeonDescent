@@ -54,6 +54,7 @@ public:
     void displayCollider();
     Rectangle getCollider() const;
     void decreaseHealth(float damage);
+    void increaseHealth(float healthBoost);
 
     bool isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity);
 

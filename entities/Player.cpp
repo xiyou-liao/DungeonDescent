@@ -35,13 +35,13 @@ void Player::handleMovement() {
     normalizeVelocity();
 }
 void Player::update(float deltaTime) {
-    if (!isAlive()) return;
-    if (mWeapon) mWeapon->update(deltaTime);
-    if (getAnimation() == ATTACK) resetVelocity();
-    else handleMovement();
-
-    move(deltaTime);
-    animate(deltaTime);
+    // if (!isAlive()) return;
+    // if (mWeapon) mWeapon->update(deltaTime);
+    // if (getAnimation() == ATTACK) resetVelocity();
+    // else handleMovement();
+    //
+    // move(deltaTime);
+    // animate(deltaTime);
 }
 
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
@@ -57,6 +57,9 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     }
     mRCooldownRemaining -= deltaTime;
     if (mRCooldownRemaining <= 0.0f) mRCooldownRemaining = 0.0f;
+
+    mQCooldownRemaining -= deltaTime;
+    if (mQCooldownRemaining <= 0.0f) mQCooldownRemaining = 0.0f;
 
     std::vector<Entity*> collidableEntities;
 
@@ -135,6 +138,9 @@ void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
     if (IsKeyPressed(KEY_R)) {
         useAbilityR();
     }
+    if (IsKeyPressed(KEY_Q)) {
+        useAbilityQ();
+    }
 }
 
 void Player::useAbilityR() {
@@ -144,6 +150,11 @@ void Player::useAbilityR() {
     setSpeed(mRSpeed);
 }
 
+void Player::useAbilityQ() { //maybe screen flashes green for a bit
+    if (mQCooldownRemaining > 0.0f) return;
+    mQCooldownRemaining = QCooldown;
+    increaseHealth(mQHealthIncrease);
+}
 void Player::render() {
     Entity::render();
     if (isAlive() && mWeapon) mWeapon->render();
@@ -151,8 +162,11 @@ void Player::render() {
 
 void Player::renderPlayerStatus() const {
     if (!isAlive()) return;
-    DrawText(TextFormat("R Cooldown: %.0f", mRCooldownRemaining), 500.0f,
-        900.0f, 40, RED);
+    DrawText(TextFormat("R Cooldown: %.0f", mRCooldownRemaining), 0.0f,
+        900.0f, 30, RED);
+
+    DrawText(TextFormat("Q Cooldown: %.0f", mQCooldownRemaining), 0.0f,
+        700.0f, 30, RED);
 }
 
 void Player::renderWeaponStatus() const {

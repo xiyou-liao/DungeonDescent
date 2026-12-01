@@ -351,6 +351,10 @@ void Entity::decreaseHealth(float damage) {
     }
 }
 
+void Entity::increaseHealth(float healthBoost) {
+    mHealth += healthBoost;
+}
+
 bool Entity::isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity) {
     if (!entity) return false;
 
