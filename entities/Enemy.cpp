@@ -15,6 +15,18 @@ Enemy::Enemy(
 
 Enemy::~Enemy() {}
 
+void Enemy::update(float deltaTime) {
+    if (!isAlive()) return;
+
+    resetVelocity();
+
+    if (getTarget() && getTarget()->isAlive()) {
+        AIActivate(getTarget(), deltaTime);
+    }
+
+    move(deltaTime);
+    animate(deltaTime);
+}
 void Enemy::update(float deltaTime, Map* map) {
     if (!isAlive()) return;
 
@@ -23,14 +35,13 @@ void Enemy::update(float deltaTime, Map* map) {
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }
-    vector<Entity*> collidableEntities;
+    std::vector<Entity*> collidableEntities;
 
     if (mTarget)
         collidableEntities.push_back(mTarget);
 
     move(deltaTime, map, collidableEntities);
-
-    move(deltaTime);
+   // move(deltaTime);
     animate(deltaTime);
 }
 
@@ -38,9 +49,9 @@ AIState Enemy::getAIState() const {return mAIState;}
 
 void Enemy::setAIState(AIState state) {mAIState = state;}
 
-void Enemy::setTarget(Entity* tar) {target = tar;}
+void Enemy::setTarget(Entity* tar) {mTarget = tar;}
 
-Entity* Enemy::getTarget() const {return target;}
+Entity* Enemy::getTarget() const {return mTarget;}
 
 float Enemy::getDamage() const {return mDamage;}
 

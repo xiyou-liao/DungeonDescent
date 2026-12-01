@@ -49,7 +49,7 @@ void LevelA::update(float deltaTime){
         mGameState.player->update(deltaTime, mGameState.enemies, mGameState.map);
     }
     for (Enemy* enemy : mGameState.enemies) {
-        if (enemy) enemy->update(deltaTime);
+        if (enemy) enemy->update(deltaTime, mGameState.map);
     }
 }
 
