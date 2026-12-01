@@ -106,6 +106,7 @@ void render() {
     EndMode2D();
 
     gCurrentScene->getState().player->renderWeaponStatus();
+    gCurrentScene->getState().player->renderPlayerStatus();
    // ClearBackground(RAYWHITE);
 
     EndDrawing();

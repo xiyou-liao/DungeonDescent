@@ -26,6 +26,7 @@ public:
     void basicAttack(Enemy* enemy);
     void handleSpecialAbilities(const std::vector<Enemy*>& enemies);
 
+    void renderPlayerStatus() const;
     void handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
 
     void equipWeapon(Weapon* weapon);
@@ -35,16 +36,18 @@ public:
     // void unequipWeapon();
     ~Player();
     //void useConsumable(int itemID);
-
+    void useAbilityR();
 
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;
+    bool isRunning = false;
+    float RDuration = 3.0f;
+    float RCooldown = 5.0f;
+    float mRTimeRemaining = 0.0f;
+    float mRCooldownRemaining = 0.0f;
 
-    Vector2 mDashDirection = {0.0f, 0.0f};
-    float mDashTimeRemaining = 0.0f;
-    float mDashSpeed = 500.0f;
-
+    float mRSpeed = 400.0f;
 };
 
 

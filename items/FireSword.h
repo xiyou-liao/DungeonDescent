@@ -30,12 +30,12 @@ private:
     float mECooldownRemaining = 0.0f;
     Vector2 mFireRingPosition = {0.0f, 0.0f};
 
-    float QDashLength = 50.0f;
-    float QDamage = 40.0f;
-    float QDuration = 5.0f;
-    float QCooldown = 10.0f;
-    float mQTimeRemaining = 0.0f;
-    float mQCooldownRemaining = 0.0f;
+    // float QDashLength = 50.0f;
+    // float QDamage = 40.0f;
+    // float QDuration = 5.0f;
+    // float QCooldown = 10.0f;
+    // float mQTimeRemaining = 0.0f;
+    // float mQCooldownRemaining = 0.0f;
 
 
     Texture2D fireRingTexture = LoadTexture("assets/flameRing.png");

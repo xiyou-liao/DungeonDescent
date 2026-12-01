@@ -35,6 +35,7 @@ public:
     Direction getDirection() const;
     void setDirection(Direction dir);
     void setDirection(Vector2 dir);
+    void setSpeed(float newSpeed);
 
     void move(float deltaTime);
     void move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities);

@@ -50,6 +50,14 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (getAnimation() == ATTACK) resetVelocity();
     else handleMovement();
 
+    mRTimeRemaining -= deltaTime;
+    if (mRTimeRemaining <= 0.0f) {
+        mRTimeRemaining = 0.0f;
+        setSpeed(DEFAULT_SPEED);
+    }
+    mRCooldownRemaining -= deltaTime;
+    if (mRCooldownRemaining <= 0.0f) mRCooldownRemaining = 0.0f;
+
     std::vector<Entity*> collidableEntities;
 
     for (Enemy* enemy : enemies) {
@@ -124,11 +132,27 @@ void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
         //cout << "using ability E inside player" << endl;
         mWeapon->useAbilityE(getPosition(), enemies);
     }
+    if (IsKeyPressed(KEY_R)) {
+        useAbilityR();
+    }
+}
+
+void Player::useAbilityR() {
+    if (mRCooldownRemaining > 0.0f) return;
+    mRTimeRemaining = RDuration;
+    mRCooldownRemaining = RCooldown;
+    setSpeed(mRSpeed);
 }
 
 void Player::render() {
     Entity::render();
     if (isAlive() && mWeapon) mWeapon->render();
+}
+
+void Player::renderPlayerStatus() const {
+    if (!isAlive()) return;
+    DrawText(TextFormat("R Cooldown: %.0f", mRCooldownRemaining), 500.0f,
+        900.0f, 40, RED);
 }
 
 void Player::renderWeaponStatus() const {

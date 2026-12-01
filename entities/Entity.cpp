@@ -52,6 +52,8 @@ void Entity::setVelocityDirection(Vector2 direction) {
     mVelocity.y = direction.y * mSpeed;
 }
 
+void Entity::setSpeed(float newSpeed) {mSpeed = newSpeed;}
+
 Entity::Entity() :
     mPosition{ 0.0f, 0.0f },
     mVelocity{ 0.0f, 0.0f },

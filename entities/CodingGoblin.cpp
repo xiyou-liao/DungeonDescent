@@ -20,17 +20,7 @@ CodingGoblin::CodingGoblin(
               {RIGHT, {56, 57, 58, 59, 60, 61, 62, 63}}
           }
     ) {
-
 }
-
-
-
-// void CodingGoblin::update(float deltaTime) {
-//     if (getTarget()) AIActivate(getTarget(), deltaTime);
-//     move(deltaTime);
-//     animate(deltaTime);
-//
-// }
 
 CodingGoblin::~CodingGoblin() {}
 
