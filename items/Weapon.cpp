@@ -9,7 +9,7 @@ Weapon::Weapon(
     Texture2D* combinedTexture,
     float attackRange
 ) :
-    Item(name, singleTexture),
+    Item(name, combinedTexture),
     mAttackDamage{damage},
     mSingleTexture{singleTexture},
     mCombinedTexture{combinedTexture},

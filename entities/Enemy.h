@@ -29,6 +29,8 @@ public:
     void setTarget(Entity* tar);
     virtual void attack(Entity* target) = 0;
     void takeDamage(float damage);
+    void freeze(float duration);
+
 protected:
     AIState getAIState() const;
     void setAIState(AIState state);
@@ -40,6 +42,7 @@ private:
     AIState mAIState = IDLE;
     float mDamage = 10.0f;
 
+    float mFreezeTime = 0.0f;
 };
 
 #endif //ENEMY_H

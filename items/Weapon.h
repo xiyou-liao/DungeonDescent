@@ -30,7 +30,7 @@ public:
     float getDamage() const;
     float getAttackRange() const;
 
-    virtual void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
+   // virtual void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
     virtual void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
 
 private:

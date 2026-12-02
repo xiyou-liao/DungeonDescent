@@ -27,6 +27,8 @@ add_executable(finalProject
         game/Map.cpp
         game/LevelA.h
         game/LevelA.cpp
+        items/FrostScythe.h
+        items/FrostScythe.cpp
 )
 
 target_include_directories(finalProject PRIVATE

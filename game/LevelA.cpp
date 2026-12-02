@@ -3,6 +3,8 @@
 
 #include "LevelA.h"
 
+#include "../items/FrostScythe.h"
+
 LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
 LevelA::LevelA(Vector2 origin, const char *bgHexCode) : Scene{ origin, bgHexCode } {}
@@ -35,10 +37,17 @@ void LevelA::initialize(){
     250.0f,
     &fireSwordTexture,
     &fireSwordTexture,
-    150.0f
+    50.0f
     );
 
-    mGameState.player->equipWeapon(fireSword);
+    FrostScythe* frostScythe = new FrostScythe(
+        "Frost Scythe",
+        200.0f,
+        &frostScytheTexture,
+        &frostScytheTexture,
+        100.0f
+    );
+    mGameState.player->equipWeapon(frostScythe);
     srand(static_cast<unsigned int>(time(nullptr)));
     spawnEnemies(80, &codingGoblinTexture);
 

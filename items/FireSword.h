@@ -1,7 +1,8 @@
-#include "Weapon.h"
 
 #ifndef FIRESWORD_H
 #define FIRESWORD_H
+
+#include "Weapon.h"
 
 class FireSword : public Weapon{
 public:
@@ -16,7 +17,7 @@ public:
     ~FireSword() override;
     void render() override;
     void renderWeaponStatus() override;
-    void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
+ //   void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void update(float deltaTime) override;
     void animateFireStorm(float deltaTime);

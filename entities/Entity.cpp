@@ -117,6 +117,38 @@ void Entity::animate(float deltaTime) {
         }
     }
 }
+//
+// void Entity::render() {
+//     if (mEntityStatus == INACTIVE) return;
+//
+//     Rectangle textureArea;
+//
+//     textureArea = getUVRectangle(
+//         &mTexture,
+//         mAnimationIndices[mCurrentFrameIndex],
+//         mSpriteSheetDimensions.x,
+//         mSpriteSheetDimensions.y
+//     );
+//
+//     Rectangle destinationArea = {
+//         mPosition.x, mPosition.y, mScale.x, mScale.y
+//     };
+//
+//     Vector2 originOffset = { mScale.x / 2.0f, mScale.y / 2.0f };
+//
+//     DrawTexturePro(
+//         mTexture,
+//         textureArea, destinationArea, originOffset,
+//         0.0f, WHITE
+//     );
+//     DrawText(TextFormat("%.0f", mHealth), mPosition.x,
+//         mPosition.y - mScale.y /2.0f, 15, RED);
+//     //uncomment to see collision boxes for entities
+//     displayCollider();
+// }
+void Entity::setTint(Color tint) {
+    mTint = tint;
+}
 
 void Entity::render() {
     if (mEntityStatus == INACTIVE) return;
@@ -139,7 +171,7 @@ void Entity::render() {
     DrawTexturePro(
         mTexture,
         textureArea, destinationArea, originOffset,
-        0.0f, WHITE
+        0.0f, mTint
     );
     DrawText(TextFormat("%.0f", mHealth), mPosition.x,
         mPosition.y - mScale.y /2.0f, 15, RED);
@@ -150,6 +182,9 @@ void Entity::render() {
 void Entity::resetVelocity() {
     mVelocity = {0.0f, 0.0f};
 }
+
+
+
 void Entity::normalizeVelocity() {
     Normalize(&mVelocity);
     mVelocity.x *= mSpeed;
@@ -353,7 +388,9 @@ void Entity::decreaseHealth(float damage) {
 
 void Entity::increaseHealth(float healthBoost) {
     mHealth += healthBoost;
+    if (mHealth > mMaxHealth) mHealth = mMaxHealth;
 }
+
 
 bool Entity::isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity) {
     if (!entity) return false;

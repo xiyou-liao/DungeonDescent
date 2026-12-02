@@ -28,6 +28,7 @@ public:
 
     virtual void update(float deltaTime) = 0;
     virtual void render();
+   // virtual void render(Color tint);
     bool isAlive() const;
     Vector2 getPosition() const;
     float getHealth() const;
@@ -36,6 +37,7 @@ public:
     void setDirection(Direction dir);
     void setDirection(Vector2 dir);
     void setSpeed(float newSpeed);
+    void resetVelocity();
 
     void move(float deltaTime);
     void move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities);
@@ -55,18 +57,18 @@ public:
     Rectangle getCollider() const;
     void decreaseHealth(float damage);
     void increaseHealth(float healthBoost);
-
     bool isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity);
 
     // void resetMovement() { mMovement = { 0.0f, 0.0f }; }
 protected:
     void animate(float deltaTime);
-    void resetVelocity();
     void normalizeVelocity();
     void setAnimation(AnimationType animation);
     void setTexture(Texture2D* texture);
     AnimationType getAnimation() const;
     void setPosition(Vector2 newPosition);
+    void setTint(Color tint);
+
 private:
     Vector2 mPosition;
     Vector2 mVelocity;
@@ -83,7 +85,7 @@ private:
 
     Texture2D mTexture;
     Vector2 mSpriteSheetDimensions;
-
+    Color mTint = WHITE;
 
     AnimationType mAnimation = WALK;
 
@@ -91,7 +93,7 @@ private:
     int mFrameSpeed;
 
     int   mCurrentFrameIndex = 0;
-    float mAnimationTime     = 0.0f;
+    float mAnimationTime = 0.0f;
 
     std::map<Direction, std::vector<int>> mWalkAnimationAtlas;
     std::map<Direction, std::vector<int>> mAttackAnimationAtlas;

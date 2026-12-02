@@ -32,6 +32,14 @@ void Enemy::update(float deltaTime, Map* map) {
 
     resetVelocity();
 
+    if (mFreezeTime > 0.0f) {
+        mFreezeTime -= deltaTime;
+        setTint(SKYBLUE);
+        if (mFreezeTime < 0.0f) mFreezeTime = 0.0f;
+        return;
+    }
+    setTint(WHITE);
+
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }
@@ -55,4 +63,7 @@ Entity* Enemy::getTarget() const {return mTarget;}
 
 float Enemy::getDamage() const {return mDamage;}
 
+void Enemy::freeze(float duration) {
+    mFreezeTime = duration;
+}
 

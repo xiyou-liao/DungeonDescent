@@ -16,9 +16,9 @@ FireSword::~FireSword() {
     UnloadTexture(fireStormTexture);
 }
 
-void FireSword::useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
-
-}
+// void FireSword::useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
+//
+// }
 
 void FireSword::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
     if (mECooldownRemaining > 0.0f) return;
@@ -63,6 +63,7 @@ void FireSword::animateFireStorm(float deltaTime) {
             return;
         }
     }
+
 }
 
 void FireSword::renderFireStorm() {
