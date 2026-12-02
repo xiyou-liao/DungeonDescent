@@ -31,7 +31,9 @@ public:
     float getAttackRange() const;
 
    // virtual void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
-    virtual void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
+    virtual void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies);
+    virtual void useAbilityE(Entity* player, const std::vector<Enemy*>& enemies);
+    virtual bool isDoingMovementAbility() const;
 
 private:
     float mAttackDamage;
@@ -44,5 +46,7 @@ private:
     float mCooldown = 0.0f;
     Direction mDirection;
     Texture2D* mCombinedTexture;
+
+
 };
 #endif //WEAPON_H

@@ -4,6 +4,7 @@
 #include "LevelA.h"
 
 #include "../items/FrostScythe.h"
+#include "../items/LightningFlail.h"
 
 LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
@@ -47,7 +48,16 @@ void LevelA::initialize(){
         &frostScytheTexture,
         100.0f
     );
-    mGameState.player->equipWeapon(frostScythe);
+
+    LightningFlail* lightningFlail = new LightningFlail(
+        "Lightning Flail",
+        300.0f,
+        &lightningFlailTexture,
+        &lightningFlailTexture,
+        75.0f
+    );
+
+    mGameState.player->equipWeapon(lightningFlail);
     srand(static_cast<unsigned int>(time(nullptr)));
     spawnEnemies(80, &codingGoblinTexture);
 

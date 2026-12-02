@@ -38,6 +38,7 @@ public:
     void setDirection(Vector2 dir);
     void setSpeed(float newSpeed);
     void resetVelocity();
+    void setPosition(Vector2 newPosition);
 
     void move(float deltaTime);
     void move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities);
@@ -55,7 +56,7 @@ public:
 
     void displayCollider();
     Rectangle getCollider() const;
-    void decreaseHealth(float damage);
+    virtual void decreaseHealth(float damage);
     void increaseHealth(float healthBoost);
     bool isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity);
 
@@ -66,7 +67,6 @@ protected:
     void setAnimation(AnimationType animation);
     void setTexture(Texture2D* texture);
     AnimationType getAnimation() const;
-    void setPosition(Vector2 newPosition);
     void setTint(Color tint);
 
 private:

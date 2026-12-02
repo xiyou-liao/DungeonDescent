@@ -38,6 +38,7 @@ public:
     //void useConsumable(int itemID);
     void useAbilityR();
     void useAbilityQ();
+    void decreaseHealth(float damage) override;
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;

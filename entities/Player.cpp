@@ -47,8 +47,10 @@ void Player::update(float deltaTime) {
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
     if (mWeapon) mWeapon->update(deltaTime);
-   // if (getAnimation() == ATTACK) resetVelocity();
-   // else handleMovement();
+    if (mWeapon && mWeapon->isDoingMovementAbility()) {
+        resetVelocity();
+        return;
+    }
     handleMovement();
     mRTimeRemaining -= deltaTime;
     if (mRTimeRemaining <= 0.0f) {
@@ -122,7 +124,7 @@ float Player::getAttackRange() const {
 void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
     if (!mWeapon) return;
     if (IsKeyPressed(KEY_E)) {
-        mWeapon->useAbilityE(getPosition(), enemies);
+        mWeapon->useAbilityE(this, enemies);
     }
     if (IsKeyPressed(KEY_R)) {
         useAbilityR();
@@ -160,4 +162,9 @@ void Player::renderPlayerStatus() const {
 
 void Player::renderWeaponStatus() const {
     if (isAlive() && mWeapon) mWeapon->renderWeaponStatus();
+}
+
+void Player::decreaseHealth(float damage) {
+    if (mWeapon && mWeapon->isDoingMovementAbility()) return;
+    Entity::decreaseHealth(damage);
 }
