@@ -10,6 +10,7 @@ public:
     Status getStatus() const;
     virtual ~Item();
     Texture2D getTexture() const;
+    void deactivate();
 
 private:
     std::string mName;

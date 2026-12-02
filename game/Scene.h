@@ -2,8 +2,8 @@
 #define SCENE_H
 
 #include "../entities/Player.h"
-#include "../items/Weapon.h"
-#include "../items/FireSword.h"
+#include "../items/weapons/Weapon.h"
+#include "../items/weapons/FireSword.h"
 #include "../entities/CodingGoblin.h"
 #include "../entities/Entity.h"
 #include "Map.h"

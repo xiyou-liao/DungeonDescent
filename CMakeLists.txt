@@ -14,25 +14,29 @@ add_executable(finalProject
         game/Map.h
         entities/Player.h
         entities/Player.cpp
-        items/Weapon.h
-        items/Weapon.cpp
+        items/weapons/Weapon.h
+        items/weapons/Weapon.cpp
         items/item.h
         items/Item.cpp
         entities/CodingGoblin.h
         entities/CodingGoblin.cpp
         entities/Enemy.h
         entities/Enemy.cpp
-        items/FireSword.h
-        items/FireSword.cpp
+        items/weapons/FireSword.h
+        items/weapons/FireSword.cpp
         game/Map.cpp
         game/LevelA.h
         game/LevelA.cpp
-        items/FrostScythe.h
-        items/FrostScythe.cpp
-        items/lightningFlail.cpp
-        items/LightningFlail.h
+        items/weapons/FrostScythe.h
+        items/weapons/FrostScythe.cpp
+        items/weapons/LightningFlail.cpp
+        items/weapons/LightningFlail.h
         game/ChooseWeapon.h
         game/ChooseWeapon.cpp
+        items/consumables/Consumable.h
+        items/consumables/Consumable.cpp
+        items/consumables/EnergyDrink.h
+        items/consumables/EnergyDrink.cpp
 )
 
 target_include_directories(finalProject PRIVATE

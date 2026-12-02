@@ -14,3 +14,8 @@ Texture2D Item::getTexture() const {
 }
 Item::~Item() {}
 
+void Item::deactivate() {
+    mStatus = INACTIVE;
+}
+
+

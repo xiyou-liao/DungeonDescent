@@ -4,7 +4,7 @@
 #define PLAYER_H
 
 #include "Entity.h"
-#include "../items/Weapon.h"
+#include "../items/weapons/Weapon.h"
 #include "Enemy.h"
 
 class Player : public Entity {
@@ -34,6 +34,7 @@ public:
     float getAttackRange() const;
     void addGold(float gold);
     void spendGold(float gold);
+    void increaseWeaponStrength(int multiplier);
 
     // void unequipWeapon();
     ~Player();
@@ -51,9 +52,9 @@ private:
     float mRCooldownRemaining = 0.0f;
     float mRSpeed = 400.0f;
 
-    float QCooldown = 10.0f;
+    float QCooldown = 50.0f;
     float mQCooldownRemaining = 0.0f;
-    float mQHealthIncrease = 150.0f;
+    float mQHealthIncrease = 200.0f;
 
     float mCoinBag = 0.0f;
 

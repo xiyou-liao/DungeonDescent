@@ -2,7 +2,7 @@
 #include "entities/Player.h"
 #include "entities/Enemy.h"
 #include "entities/CodingGoblin.h"
-#include "items/FireSword.h"
+#include "items/weapons/FireSword.h"
 #include "game/Scene.h"
 #include "game/LevelA.h"
 

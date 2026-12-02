@@ -2,8 +2,8 @@
 #ifndef WEAPON_H
 #define WEAPON_H
 
-#include "Item.h"
-#include "../entities/Enemy.h"
+#include "../Item.h"
+#include "../../entities/Enemy.h"
 #include <string>
 
 class Enemy;

@@ -46,6 +46,7 @@ void Player::update(float deltaTime) {
 
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
+    increaseHealth(0.05);
     if (mWeapon) mWeapon->update(deltaTime);
     if (mWeapon && mWeapon->isDoingMovementAbility()) {
         resetVelocity();
@@ -182,4 +183,8 @@ void Player::addGold(float gold) {
 }
 void Player::spendGold(float gold) {
     mCoinBag -= gold;
+}
+
+void Player::increaseWeaponStrength(int multiplier) {
+    mWeapon->
 }

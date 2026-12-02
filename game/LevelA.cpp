@@ -3,8 +3,8 @@
 
 #include "LevelA.h"
 
-#include "../items/FrostScythe.h"
-#include "../items/LightningFlail.h"
+#include "../items/weapons/FrostScythe.h"
+#include "../items/weapons/LightningFlail.h"
 
 LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
