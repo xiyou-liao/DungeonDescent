@@ -7,9 +7,11 @@ FireSword::FireSword(
     float damage,
     Texture2D* singleTexture,
     Texture2D* combinedTexture,
-    float attackRange
+    float attackRange,
+    float knockbackSpeed,
+    float knockbackDuration
 ) : Weapon(name, damage, singleTexture,
-            combinedTexture, attackRange)
+            combinedTexture, attackRange, knockbackSpeed, knockbackDuration)
 {}
 
 FireSword::~FireSword() {
@@ -36,6 +38,7 @@ void FireSword::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& e
 
         if (distance <= ERadius) {
             enemy->decreaseHealth(EDamage);
+            if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
         }
     }
 }
@@ -63,7 +66,6 @@ void FireSword::animateFireStorm(float deltaTime) {
             return;
         }
     }
-
 }
 
 void FireSword::renderFireStorm() {

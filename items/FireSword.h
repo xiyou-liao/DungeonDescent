@@ -11,8 +11,10 @@ public:
         float damage,
         Texture2D* singleTexture,
         Texture2D* combinedTexture,
-        float attackRange
-    ) ;
+        float attackRange,
+        float knockbackSpeed,
+        float knockbackDuration
+    );
 
     ~FireSword() override;
     void render() override;
@@ -27,7 +29,7 @@ private:
 
     float EDamage = 250.0f;
     float ERadius = 200.0f;
-    float EDuration = 1.0f;
+    float EDuration = 1.5f;
     float ECooldown = 20.0f;
     float mETimeRemaining = 0.0f;
     float mECooldownRemaining = 0.0f;

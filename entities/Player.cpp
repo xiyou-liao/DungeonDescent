@@ -85,14 +85,17 @@ void Player::basicAttack(Enemy* enemy) {
         setDirection(enemy->getPosition() - getPosition());
         setAnimation(ATTACK);
         enemy->decreaseHealth(getAttackDamage());
+        enemy->knockback(getPosition(), mWeapon->getKnockbackSpeed(), mWeapon->getKnockbackDuration());
+        //if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
     }
 }
 
 void Player::handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePosition) {
     if (!isAlive()) return;
-
+    if (!mWeapon) return;
     handleAttack(enemies, mousePosition);
     handleSpecialAbilities(enemies);
+    addGold(mWeapon->cashOutGoldCollectedFromSpecialAttack());
 }
 
 void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) {
@@ -106,6 +109,7 @@ void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) 
         if (isMouseClickedOnEntity(mousePosition, enemy)) {
           //  cout << "mouse clicked on entity" << endl;
             basicAttack(enemy);
+            if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
             break;
         }
     }
@@ -158,6 +162,10 @@ void Player::renderPlayerStatus() const {
 
     DrawText(TextFormat("Q Cooldown: %.0f", mQCooldownRemaining), 0.0f,
         700.0f, 30, RED);
+
+    DrawText(TextFormat("Gold: %.0f", mCoinBag), 0.0f,
+        200.0f, 30, YELLOW);
+
 }
 
 void Player::renderWeaponStatus() const {
@@ -167,4 +175,11 @@ void Player::renderWeaponStatus() const {
 void Player::decreaseHealth(float damage) {
     if (mWeapon && mWeapon->isDoingMovementAbility()) return;
     Entity::decreaseHealth(damage);
+}
+
+void Player::addGold(float gold) {
+    mCoinBag += gold;
+}
+void Player::spendGold(float gold) {
+    mCoinBag -= gold;
 }

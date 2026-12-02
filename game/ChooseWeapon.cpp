@@ -36,14 +36,14 @@ void ChooseWeapon::update(float deltaTime){
 void ChooseWeapon::render(){
    DrawText("Choose your weapon", 100.0f,
       100.0f, 50, BLACK);
-   DrawText("1: Fire Sword", 100.0f,
+   DrawText("1: Hellfire Blade", 100.0f,
     200.0f, 40, BLACK);
    DrawText("2: Frost Scythe", 100.0f,
     300.0f, 40, BLACK);
-   DrawText("3: Lightning Flail", 100.0f,
+   DrawText("3: Electric Pendulum", 100.0f,
     400.0f, 40, BLACK);
    DrawText(TextFormat("Chosen weapon: %s", chosenWeaponName), 100.0f,
-       500.0f, 40, GREEN);
+       500.0f, 40, DARKGREEN);
    DrawText("Press ENTER to start", 700.0f,
        600.0f, 40, BLACK);
 }
@@ -51,13 +51,3 @@ void ChooseWeapon::render(){
 void ChooseWeapon::shutdown() {
 
 }
-
-
-
-// void ChooseWeapon::respawn() {
-//
-// }
-//
-// void ChooseWeapon::restart() {
-//
-// }

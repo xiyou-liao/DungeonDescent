@@ -14,6 +14,7 @@ public:
         Vector2 position,
         Vector2 scale,
         float maxHealth,
+        float loot,
         Texture2D* texture,
         Vector2 spriteSheetDimensions,
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
@@ -31,6 +32,10 @@ public:
     void takeDamage(float damage);
     void freeze(float duration);
 
+    void knockback(Vector2 sourcePosition, float speed, float duration);
+
+   float getLoot() const;
+
 protected:
     AIState getAIState() const;
     void setAIState(AIState state);
@@ -41,8 +46,11 @@ private:
     Entity* mTarget = nullptr;
     AIState mAIState = IDLE;
     float mDamage = 10.0f;
-
     float mFreezeTime = 0.0f;
+    Vector2 mKnockbackDir = {0.0f, 0.0f};
+    float mKnockbackTime = 0.0f;
+    float mKnockbackSpeed = 0.0f;
+    float mLootAmount = 0.0f;
 };
 
 #endif //ENEMY_H

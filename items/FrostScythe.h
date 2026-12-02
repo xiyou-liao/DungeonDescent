@@ -14,8 +14,10 @@ public:
         float damage,
         Texture2D* singleTexture,
         Texture2D* combinedTexture,
-        float attackRange
-    ) ;
+        float attackRange,
+        float knockbackSpeed,
+        float knockbackDuration
+    );
 
     ~FrostScythe() override;
     void render() override;

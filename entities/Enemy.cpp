@@ -4,14 +4,14 @@ Enemy::Enemy(
         Vector2 position,
         Vector2 scale,
         float maxHealth,
+        float loot,
         Texture2D* texture,
         Vector2 spriteSheetDimensions,
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
         const std::map<Direction, std::vector<int>>& attackAnimationAtlas
     ): Entity(position, scale, maxHealth, texture, spriteSheetDimensions,
-              walkAnimationAtlas,
-                attackAnimationAtlas
-          ) {}
+              walkAnimationAtlas, attackAnimationAtlas),
+        mLootAmount(loot) {}
 
 Enemy::~Enemy() {}
 
@@ -32,6 +32,24 @@ void Enemy::update(float deltaTime, Map* map) {
 
     resetVelocity();
 
+    std::vector<Entity*> collidableEntities;
+
+    if (mTarget) collidableEntities.push_back(mTarget);
+
+    // Handle knockback
+    if (mKnockbackTime > 0.0f) {
+        Vector2 velocity = mKnockbackDir * mKnockbackSpeed;
+
+        setVelocity(velocity);
+
+        float movementTime = deltaTime;
+        if (mKnockbackTime < deltaTime) movementTime = mKnockbackTime;
+
+        move(movementTime, map, collidableEntities);
+        mKnockbackTime -= movementTime;
+        return;
+    }
+
     if (mFreezeTime > 0.0f) {
         mFreezeTime -= deltaTime;
         setTint(ColorFromHex("#B9E7FF"));
@@ -43,14 +61,15 @@ void Enemy::update(float deltaTime, Map* map) {
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }
-    std::vector<Entity*> collidableEntities;
-
-    if (mTarget)
-        collidableEntities.push_back(mTarget);
+    // std::vector<Entity*> collidableEntities;
+    //
+    // if (mTarget)
+    //     collidableEntities.push_back(mTarget);
 
     move(deltaTime, map, collidableEntities);
    // move(deltaTime);
     animate(deltaTime);
+
 }
 
 AIState Enemy::getAIState() const {return mAIState;}
@@ -67,3 +86,14 @@ void Enemy::freeze(float duration) {
     mFreezeTime = duration;
 }
 
+void Enemy::knockback(Vector2 sourcePosition, float speed, float duration) {
+    mKnockbackDir = getPosition() - sourcePosition;
+    Normalize(&mKnockbackDir);
+    mKnockbackSpeed = speed;
+    mKnockbackTime = duration;
+    resetVelocity();
+}
+
+float Enemy::getLoot() const {
+    return mLootAmount;
+}

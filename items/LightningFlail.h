@@ -14,8 +14,10 @@ public:
         float damage,
         Texture2D* singleTexture,
         Texture2D* combinedTexture,
-        float attackRange
-    ) ;
+        float attackRange,
+        float knockbackSpeed,
+        float knockbackDuration
+    );
 
     ~LightningFlail() override;
     void render() override;
@@ -33,8 +35,8 @@ public:
 
 private:
 
-    float EDamage = 100.0f;
-    float ERadius = 500.0f;
+    float EDamage = 300.0f;
+    float ERadius = 700.0f;
     float EDashInterval = 0.15f;
     float mEDashTime = 0.0f;
     int EMaxTargets = 6;
@@ -51,12 +53,5 @@ private:
 
     Vector2 mLightningStart = {0.0f, 0.0f};
     Vector2 mLightningEnd = {0.0f, 0.0f};
-
-    // Texture2D frostShockTexture = LoadTexture("assets/frostShock.png");
-    // int frostShockRows = 4;
-    // int frostShockCols = 6;
-    // int frostShockFrameCount = 24;
-    // int mECurrentFrameIndex = 0;
-    // float mEAnimationTime = 0.0f;
 };
 #endif //LIGHTNINGFLAIL_H

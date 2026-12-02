@@ -4,9 +4,10 @@ CodingGoblin::CodingGoblin(
     Vector2 position,
     Vector2 scale,
     float maxHealth = 400.0f,
+    float loot = 15.0f,
     Texture2D* texture = {},
     Vector2 spriteSheetDimensions = {8, 8}
-): Enemy(position, scale, maxHealth, texture, spriteSheetDimensions,
+): Enemy(position, scale, maxHealth, loot, texture, spriteSheetDimensions,
           {
               {DOWN, {0, 1, 2, 3, 4, 5, 6, 7}},
               {UP, {16, 17, 18, 19, 20, 21, 22, 23}},

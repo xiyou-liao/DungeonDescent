@@ -32,6 +32,8 @@ public:
     void equipWeapon(Weapon* weapon);
     float getAttackDamage() const;
     float getAttackRange() const;
+    void addGold(float gold);
+    void spendGold(float gold);
 
     // void unequipWeapon();
     ~Player();
@@ -52,6 +54,8 @@ private:
     float QCooldown = 10.0f;
     float mQCooldownRemaining = 0.0f;
     float mQHealthIncrease = 150.0f;
+
+    float mCoinBag = 0.0f;
 
 };
 

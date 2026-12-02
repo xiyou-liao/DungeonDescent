@@ -14,31 +14,37 @@ public:
      float damage,
      Texture2D* singleTexture,
      Texture2D* combinedTexture,
-     float attackRange
+     float attackRange,
+     float knockbackSpeed,
+     float knockbackDuration
  ) ;
     // void animate(float deltaTime);
      virtual void update(float deltaTime) = 0;
      virtual void render();
      virtual void renderWeaponStatus();
 
-    // void attack(Direction direction);
-    //
-    // bool isAttacking() const;
     ~Weapon() override;
     Texture2D* getCombinedTexture() const;
 
     float getDamage() const;
     float getAttackRange() const;
-
+    float getKnockbackSpeed() const;
+    float getKnockbackDuration() const;
    // virtual void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
     virtual void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies);
     virtual void useAbilityE(Entity* player, const std::vector<Enemy*>& enemies);
     virtual bool isDoingMovementAbility() const;
+    float cashOutGoldCollectedFromSpecialAttack();
+    void addGold(float loot);
+    void displayGold() const {std::cout<<mGoldCollectedFromSpecialAttack<<std::endl;}
 
 private:
     float mAttackDamage;
     float mAttackRange;
     Vector2 mScale;
+    float mKnockbackSpeed;
+    float mKnockbackDuration;
+    float mGoldCollectedFromSpecialAttack;
 
     Texture2D* mSingleTexture;
     Vector2 mSpriteSheetDimensions;

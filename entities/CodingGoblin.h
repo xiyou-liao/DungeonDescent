@@ -11,6 +11,7 @@ public:
         Vector2 position,
         Vector2 scale,
         float maxHealth,
+        float loot,
         Texture2D* texture,
         Vector2 spriteSheetDimensions
     );

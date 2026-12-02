@@ -25,7 +25,6 @@ void LevelA::initialize(){
         mOrigin
     );
 
-    //initialize all enemies
     mGameState.player = new Player(
            mGameState.map->getCoords(7, 7),
            {80.0f, 80.0f},
@@ -33,31 +32,9 @@ void LevelA::initialize(){
            &playerTexture,
            {8, 8}
        );
-    // FireSword* fireSword = new FireSword(
-    // "Fire Sword",
-    // 250.0f,
-    // &fireSwordTexture,
-    // &fireSwordTexture,
-    // 50.0f
-    // );
-    //
-    // FrostScythe* frostScythe = new FrostScythe(
-    //     "Frost Scythe",
-    //     200.0f,
-    //     &frostScytheTexture,
-    //     &frostScytheTexture,
-    //     100.0f
-    // );
-    //
-    // LightningFlail* lightningFlail = new LightningFlail(
-    //     "Lightning Flail",
-    //     300.0f,
-    //     &lightningFlailTexture,
-    //     &lightningFlailTexture,
-    //     75.0f
-    // );
     Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
     mGameState.player->equipWeapon(chosenWeapon);
+
     srand(static_cast<unsigned int>(time(nullptr)));
     spawnEnemies(80, &codingGoblinTexture);
 
@@ -81,10 +58,7 @@ void LevelA::render(){
 
         mGameState.enemies[i]->render();
     }
-    
     mGameState.player->render();
-    
-    
 }
 
 void LevelA::shutdown() {

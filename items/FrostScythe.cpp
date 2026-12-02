@@ -7,9 +7,11 @@ FrostScythe::FrostScythe(
     float damage,
     Texture2D* singleTexture,
     Texture2D* combinedTexture,
-    float attackRange
+    float attackRange,
+    float knockbackSpeed,
+    float knockbackDuration
 ) : Weapon(name, damage, singleTexture,
-            combinedTexture, attackRange)
+            combinedTexture, attackRange, knockbackSpeed, knockbackDuration)
 {}
 
 FrostScythe::~FrostScythe() {
@@ -36,6 +38,7 @@ void FrostScythe::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>&
 
         if (distance <= ERadius) {
             enemy->decreaseHealth(EDamage);
+            if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
             enemy->freeze(EDuration);
         }
     }

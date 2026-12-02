@@ -7,9 +7,11 @@ LightningFlail::LightningFlail(
     float damage,
     Texture2D* singleTexture,
     Texture2D* combinedTexture,
-    float attackRange
+    float attackRange,
+    float knockbackSpeed,
+    float knockbackDuration
 ) : Weapon(name, damage, singleTexture,
-            combinedTexture, attackRange)
+            combinedTexture, attackRange, knockbackSpeed, knockbackDuration)
 {}
 
 LightningFlail::~LightningFlail() {
@@ -81,6 +83,7 @@ void LightningFlail::dashToNextEnemy() {
     mEPlayer->setPosition(mLightningEnd);
 
     enemy->decreaseHealth(EDamage);
+    if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
 
     mETargets.erase(mETargets.begin() + closestIndex);
 

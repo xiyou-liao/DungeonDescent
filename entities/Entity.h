@@ -38,6 +38,7 @@ public:
     void setDirection(Vector2 dir);
     void setSpeed(float newSpeed);
     void resetVelocity();
+    void setVelocity(Vector2 velocity);
     void setPosition(Vector2 newPosition);
 
     void move(float deltaTime);

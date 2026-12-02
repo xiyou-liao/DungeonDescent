@@ -34,6 +34,7 @@ void Scene::spawnEnemies(int amount, Texture2D* texture) {
             spawnPosition,
             {80.0f, 80.0f},
             200.0f,
+            15.0f,
             texture,
             {8, 8}
         );
