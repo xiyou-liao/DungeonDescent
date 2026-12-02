@@ -31,6 +31,8 @@ add_executable(finalProject
         items/FrostScythe.cpp
         items/lightningFlail.cpp
         items/LightningFlail.h
+        game/ChooseWeapon.h
+        game/ChooseWeapon.cpp
 )
 
 target_include_directories(finalProject PRIVATE

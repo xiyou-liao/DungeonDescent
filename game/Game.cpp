@@ -2,6 +2,7 @@
 //Game.cpp
 
 #include "Game.h"
+std::map<WeaponID, WeaponTextures> weaponTextures;
 
 Color ColorFromHex(const char *hex) {
     if (hex[0] == '#') hex++;
@@ -99,3 +100,32 @@ void renderObject(const Texture2D* texture, const Vector2* position,
     );
 }
 
+void loadWeaponTextures() {
+    weaponTextures[FIRE_SWORD] = {
+        LoadTexture("assets/fireSwordIcon.png"),
+        LoadTexture("assets/fireSword.png")
+    };
+
+    weaponTextures[FROST_SCYTHE] = {
+        LoadTexture("assets/frostScytheIcon.png"),
+        LoadTexture("assets/frostScythe.png")
+    };
+
+    weaponTextures[LIGHTNING_FLAIL] = {
+        LoadTexture("assets/lightningFlailIcon.png"),
+        LoadTexture("assets/lightningFlail.png")
+    };
+}
+
+WeaponTextures& getWeaponTextures(WeaponID id) {
+    return weaponTextures.at(id);
+}
+
+void unloadWeaponTextures() {
+    for (auto& entry : weaponTextures) {
+        UnloadTexture(entry.second.singleTexture);
+        UnloadTexture(entry.second.combinedTexture);
+    }
+
+    weaponTextures.clear();
+}

@@ -49,4 +49,6 @@ private:
 
 
 };
+
+Weapon* createWeapon(WeaponID id);
 #endif //WEAPON_H

@@ -22,8 +22,8 @@ public:
     void update(float deltaTime) override;
     void render() override;
     void shutdown() override;
-    void respawn() override;
-    void restart() override;
+    // void respawn() override;
+    // void restart() override;
 
 private:
     Texture2D codingGoblinTexture = LoadTexture("assets/codingGoblin.png");

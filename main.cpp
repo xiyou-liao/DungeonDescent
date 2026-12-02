@@ -8,6 +8,8 @@
 
 #include <cstdlib>
 #include <ctime>
+
+#include "game/ChooseWeapon.h"
 using namespace std;
 
 
@@ -33,11 +35,16 @@ void switchToScene(Scene* scene){
         cerr << "Scene is null" << endl;
         return;
     }
+    WeaponID selectedWeapon = NO_WEAPON;
+
     if (gCurrentScene) {
+        selectedWeapon = gCurrentScene->getState().selectedWeapon;
         gCurrentScene->shutdown();
     }
     gCurrentScene = scene;
     gCurrentScene->getState().nextSceneID = NO_SCENE;
+    gCurrentScene->getState().selectedWeapon = selectedWeapon;
+
     gCurrentScene->initialize();
     if (gCurrentScene->getState().player!= nullptr) {
         gCamera.target = gCurrentScene->getState().player->getPosition();
@@ -46,15 +53,15 @@ void switchToScene(Scene* scene){
 
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
-
+    loadWeaponTextures();
     // codingGoblinTexture = LoadTexture("assets/codingGoblin.png");
     // playerTexture = LoadTexture("assets/player.png");
     // fireSwordTexture = LoadTexture("assets/fireSword.png");
 
+    gLevels[CHOOSE_WEAPON] = new ChooseWeapon(ORIGIN, "#FFFFFF");
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#000000");
 
-
-    switchToScene(gLevels[LEVEL_A]);
+    switchToScene(gLevels[CHOOSE_WEAPON]);
     gCamera.offset = ORIGIN;
     gCamera.rotation = 0.0f;
     gCamera.zoom = 1.5f;
@@ -64,6 +71,8 @@ void initialize() {
 
 void processInput() {
     if (IsKeyPressed(KEY_TAB)) gAppStatus = TERMINATED;
+    if (!gCurrentScene) return;
+    if (!gCurrentScene->getState().player) return;
 
     Vector2 mousePosition = GetMousePosition();
    // Vector2 playerPosition = gCurrentScene->getState().player->getPosition();
@@ -75,11 +84,17 @@ void processInput() {
 }
 
 void update() {
+
     // Delta time
     float ticks = static_cast<float>(GetTime());
     float deltaTime = ticks - gPreviousTicks;
     gPreviousTicks = ticks;
 
+    if (!gCurrentScene->getState().player) {
+        gCurrentScene->update(deltaTime);
+        gTimeAccumulator = 0.0f;
+        return;
+    }
     // Fixed timestep
     deltaTime += gTimeAccumulator;
 
@@ -93,6 +108,10 @@ void update() {
         gCurrentScene->update(FIXED_TIMESTEP);
         Vector2 currentPlayerPosition = gCurrentScene->getState().player->getPosition();
         panCamera(&gCamera, &currentPlayerPosition);
+        if (gCurrentScene->getState().nextSceneID != NO_SCENE) {
+            deltaTime = 0.0f;
+            break;
+        }
     }
     gTimeAccumulator = deltaTime;
 
@@ -100,14 +119,19 @@ void update() {
 
 void render() {
     BeginDrawing();
+    ClearBackground(ColorFromHex(gCurrentScene->getBGColourHexCode()));
 
-    BeginMode2D(gCamera);
-    gCurrentScene->render();
-    EndMode2D();
-
-    gCurrentScene->getState().player->renderWeaponStatus();
-    gCurrentScene->getState().player->renderPlayerStatus();
-   // ClearBackground(RAYWHITE);
+    if (gCurrentScene == gLevels[CHOOSE_WEAPON]) {
+        gCurrentScene->render();
+    }else {
+        BeginMode2D(gCamera);
+        gCurrentScene->render();
+        EndMode2D();
+    }
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON]) {
+        gCurrentScene->getState().player->renderWeaponStatus();
+        gCurrentScene->getState().player->renderPlayerStatus();
+    }
 
     EndDrawing();
 
@@ -119,10 +143,9 @@ void shutdown() {
         delete entry.second;
     }
     gLevels.clear();
+    gCurrentScene = nullptr;
 
-    // UnloadTexture(codingGoblinTexture);
-    // UnloadTexture(playerTexture);
-    // UnloadTexture(fireSwordTexture);
+    unloadWeaponTextures();
     CloseWindow();
 }
 

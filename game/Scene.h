@@ -14,7 +14,7 @@ struct GameState {
     Player* player = nullptr;
     Map* map = nullptr;
     std::vector<Enemy*> enemies;
-
+    WeaponID selectedWeapon = NO_WEAPON;
     SceneID nextSceneID = NO_SCENE;
 };
 
@@ -33,8 +33,8 @@ public:
     virtual void update(float deltaTime) = 0;
     virtual void render() = 0;
     virtual void shutdown() = 0;
-    virtual void respawn() = 0;
-    virtual void restart() = 0;
+    // virtual void respawn() = 0;
+    // virtual void restart() = 0;
 
     void spawnEnemies(int amount, Texture2D* texture);
 
