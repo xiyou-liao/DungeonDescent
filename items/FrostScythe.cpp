@@ -28,7 +28,7 @@ void FrostScythe::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>&
     mECurrentFrameIndex = 0;
     mEAnimationTime = 0.0f;
 
-    mFireStormPosition = playerPosition;
+    mFrostShockPosition = playerPosition;
     for (Enemy* enemy : enemies) {
         if (!enemy || !enemy->isAlive()) continue;
 
@@ -42,45 +42,45 @@ void FrostScythe::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>&
 }
 
 void FrostScythe::update(float deltaTime) {
-  //  animateFireStorm(deltaTime);
+    animateFrostShock(deltaTime);
     mETimeRemaining -= deltaTime;
     if (mETimeRemaining <= 0.0f) mETimeRemaining = 0.0f;
     mECooldownRemaining -= deltaTime;
     if (mECooldownRemaining <= 0.0f) mECooldownRemaining = 0.0f;
 }
 
-void FrostScythe::animateFireStorm(float deltaTime) {
+void FrostScythe::animateFrostShock(float deltaTime) {
     if (mETimeRemaining <= 0.0f) return;
 
     mEAnimationTime += deltaTime;
-    float secondsPerFrame = EDuration / fireStormFrameCount;
+    float secondsPerFrame = (EDuration - 7) / frostShockFrameCount;
 
     while (mEAnimationTime >= secondsPerFrame) {
         mEAnimationTime -= secondsPerFrame;
         mECurrentFrameIndex++;
 
-        if (mECurrentFrameIndex >= fireStormFrameCount) {
-            mECurrentFrameIndex = fireStormFrameCount - 1;
+        if (mECurrentFrameIndex >= frostShockFrameCount) {
+            mECurrentFrameIndex = frostShockFrameCount - 1;
             return;
         }
     }
 }
 
-void FrostScythe::renderIceShock() {
-    // Rectangle textureArea = getUVRectangle(
-    //    &iceShockTexture,
-    //    mECurrentFrameIndex,
-    //    fireStormRows,
-    //    fireStormCols
-    // );
-    // Vector2 fireStormScale = {ERadius * 2.0f, ERadius * 2.0f};
+void FrostScythe::renderFrostShock() {
+    Rectangle textureArea = getUVRectangle(
+       &frostShockTexture,
+       mECurrentFrameIndex,
+       frostShockRows,
+       frostShockCols
+    );
+    Vector2 fireStormScale = {ERadius * 2.0f, ERadius * 2.0f};
 
-  //  renderObject(&fireStormTexture, &mFireStormPosition, &fireStormScale, textureArea);
+   renderObject(&frostShockTexture, &mFrostShockPosition, &fireStormScale, textureArea);
 }
 
 void FrostScythe::render() {
     if (mETimeRemaining > 0.0f) {
-        renderIceShock();
+        renderFrostShock();
     }
 }
 

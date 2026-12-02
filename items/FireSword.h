@@ -25,7 +25,7 @@ public:
 
 private:
 
-    float EDamage = 75.0f;
+    float EDamage = 250.0f;
     float ERadius = 200.0f;
     float EDuration = 1.0f;
     float ECooldown = 20.0f;

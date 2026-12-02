@@ -79,21 +79,11 @@ void Player::equipWeapon(Weapon* weapon) {
 void Player::basicAttack(Enemy* enemy) {
     if (!mWeapon || !isAlive() || !enemy || !enemy->isAlive() || getAnimation() == ATTACK) return;
     float distance = GetLength(getPosition() - enemy->getPosition());
-
-    //if (isMouseClickedOnEntity(mousePosition, enemy)) {
-
-        cout << "enemy clicked on" << endl;
-
-        if (distance <= getAttackRange()) {
-            setDirection(enemy->getPosition() - getPosition());
-         //   resetVelocity(); //stops moving to attack
-            setAnimation(ATTACK);
-
-            enemy->decreaseHealth(getAttackDamage());
-            cout <<"attack registered and enemy health = " << enemy->getHealth() << endl;
-        }
-    //}
-
+    if (distance <= getAttackRange()) {
+        setDirection(enemy->getPosition() - getPosition());
+        setAnimation(ATTACK);
+        enemy->decreaseHealth(getAttackDamage());
+    }
 }
 
 void Player::handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePosition) {
@@ -132,7 +122,6 @@ float Player::getAttackRange() const {
 void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
     if (!mWeapon) return;
     if (IsKeyPressed(KEY_E)) {
-        //cout << "using ability E inside player" << endl;
         mWeapon->useAbilityE(getPosition(), enemies);
     }
     if (IsKeyPressed(KEY_R)) {

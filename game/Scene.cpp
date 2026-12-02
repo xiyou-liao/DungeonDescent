@@ -33,7 +33,7 @@ void Scene::spawnEnemies(int amount, Texture2D* texture) {
         CodingGoblin* goblin = new CodingGoblin(
             spawnPosition,
             {80.0f, 80.0f},
-            10.0f,
+            200.0f,
             texture,
             {8, 8}
         );

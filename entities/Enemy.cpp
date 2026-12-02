@@ -34,7 +34,7 @@ void Enemy::update(float deltaTime, Map* map) {
 
     if (mFreezeTime > 0.0f) {
         mFreezeTime -= deltaTime;
-        setTint(SKYBLUE);
+        setTint(ColorFromHex("#B9E7FF"));
         if (mFreezeTime < 0.0f) mFreezeTime = 0.0f;
         return;
     }
