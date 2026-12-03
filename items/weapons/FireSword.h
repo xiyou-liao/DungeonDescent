@@ -24,6 +24,7 @@ public:
     void update(float deltaTime) override;
     void animateFireStorm(float deltaTime);
     void renderFireStorm();
+    void resetCooldown();
 
 private:
 

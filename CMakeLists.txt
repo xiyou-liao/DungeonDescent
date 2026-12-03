@@ -37,6 +37,10 @@ add_executable(finalProject
         items/consumables/Consumable.cpp
         items/consumables/Moonshine.h
         items/consumables/Moonshine.cpp
+        items/consumables/Hourglass.h
+        items/consumables/Hourglass.cpp
+        game/Market.h
+        game/Market.cpp
 )
 
 target_include_directories(finalProject PRIVATE

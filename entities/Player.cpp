@@ -250,7 +250,7 @@ void Player::renderInventory() const {
         };
         if (quantity <= 0) {
             DrawRectangleRec(slotArea, Fade(BLACK, 0.6f));
-        }else DrawRectangleRec(slotArea, Fade(DARKGRAY, 0.8f));
+        }else DrawRectangleRec(slotArea, Fade(WHITE, 0.8f));
 
         DrawRectangleLinesEx(slotArea, 2.0f, GRAY);
 
@@ -333,4 +333,10 @@ void Player::useConsumable(int index, const std::vector<Enemy*>& enemies) {
     if (!item.first || item.second <= 0) return;
     item.first->use(this, enemies);
     item.second--;
+}
+
+void Player::resetCooldowns() {
+    mQCooldownRemaining = 0.0f;
+    mRCooldownRemaining = 0.0f;
+    if (mWeapon) mWeapon->resetCooldown();
 }

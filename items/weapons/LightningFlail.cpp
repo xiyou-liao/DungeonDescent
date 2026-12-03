@@ -201,4 +201,7 @@ void LightningFlail::renderWeaponStatus() {
         750.0f, 30, RED);
 }
 
+void LightningFlail::resetCooldown() {
+    mECooldownRemaining = 0.0f;
+}
 

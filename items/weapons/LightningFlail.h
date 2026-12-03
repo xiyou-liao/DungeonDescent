@@ -32,6 +32,7 @@ public:
     void endAbilityE();
     bool isDoingMovementAbility() const override;
     void renderLightning();
+    void resetCooldown();
 
 private:
 

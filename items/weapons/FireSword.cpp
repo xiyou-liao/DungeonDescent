@@ -91,4 +91,7 @@ void FireSword::renderWeaponStatus() {
         750.0f, 30, RED);
 }
 
+void FireSword::resetCooldown() {
+    mECooldownRemaining = 0.0f;
+}
 

@@ -6,6 +6,7 @@
 #include "../items/weapons/FrostScythe.h"
 #include "../items/weapons/LightningFlail.h"
 #include "../items/consumables/Moonshine.h"
+#include "../items/consumables/Hourglass.h"
 
 LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
@@ -41,7 +42,9 @@ void LevelA::initialize(){
 
     //testing
     Moonshine* moonshine = new Moonshine("Moonshine", getConsumableTexture(MOONSHINE));
+    Hourglass* hourglass = new Hourglass("Hourglass", getConsumableTexture(HOURGLASS));
     mGameState.player->addConsumableToInventory(moonshine);
+    mGameState.player->addConsumableToInventory(hourglass);
 
 }
 

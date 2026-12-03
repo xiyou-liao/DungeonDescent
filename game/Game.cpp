@@ -134,6 +134,9 @@ void unloadWeaponTextures() {
 void loadConsumableTextures() {
     consumableTextures[MOONSHINE] =
         LoadTexture("assets/moonshine.png");
+
+    consumableTextures[HOURGLASS] =
+        LoadTexture("assets/hourglass.png");
 }
 
 Texture2D* getConsumableTexture(ConsumableID id) {

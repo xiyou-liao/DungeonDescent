@@ -37,6 +37,7 @@ public:
     float cashOutGoldCollectedFromSpecialAttack();
     void addGold(float loot);
     void displayGold() const {std::cout<<mGoldCollectedFromSpecialAttack<<std::endl;}
+    virtual void resetCooldown() = 0;
 
 private:
     float mAttackDamage;

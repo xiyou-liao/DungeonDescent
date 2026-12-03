@@ -20,7 +20,7 @@ enum SceneID { NO_SCENE = -1, CHOOSE_WEAPON, LEVEL_A, LEVEL_B, LEVEL_C, START, W
 enum Direction {UP, DOWN, LEFT, RIGHT};
 enum Status {ACTIVE, INACTIVE};
 enum WeaponID {NO_WEAPON = -1, FIRE_SWORD, FROST_SCYTHE, LIGHTNING_FLAIL};
-enum ConsumableID {NO_CONSUMABLE = -1, MOONSHINE};
+enum ConsumableID {NO_CONSUMABLE = -1, MOONSHINE, HOURGLASS};
 enum EffectType {NO_EFFECT, STRENGTH_BOOST, BLINDNESS};
 
 struct ActiveEffect {

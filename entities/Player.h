@@ -52,6 +52,8 @@ public:
     float getEffectMultiplier(EffectType type) const;
     bool hasEffect(EffectType type) const;
 
+    void resetCooldowns();
+
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;

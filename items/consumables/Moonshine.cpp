@@ -7,12 +7,6 @@ Moonshine::Moonshine(const std::string& name, Texture2D* texture) :
 
 }
 
-// EnergyDrinkEffect Moonshine::chooseEffect() {
-//     int chance = rand() % 2;
-//     if (chance == 0) return STRENGTH_BOOST;
-//     return BLINDNESS;
-// }
-
 void Moonshine::use(Player* player, const std::vector<Enemy*>& enemies) {
     int chance = rand() % 2;
     if (chance == 0) {

@@ -27,6 +27,7 @@ public:
     void update(float deltaTime) override;
     void animateFrostShock(float deltaTime);
     void renderFrostShock();
+    void resetCooldown();
 
 private:
 

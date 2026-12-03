@@ -92,4 +92,6 @@ void FrostScythe::renderWeaponStatus() {
         750.0f, 30, RED);
 }
 
-
+void FrostScythe::resetCooldown() {
+    mECooldownRemaining = 0.0f;
+}
