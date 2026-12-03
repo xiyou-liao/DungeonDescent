@@ -5,6 +5,7 @@
 
 #include "../items/weapons/FrostScythe.h"
 #include "../items/weapons/LightningFlail.h"
+#include "../items/consumables/Moonshine.h"
 
 LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
@@ -37,6 +38,10 @@ void LevelA::initialize(){
 
     srand(static_cast<unsigned int>(time(nullptr)));
     spawnEnemies(80, &codingGoblinTexture);
+
+    //testing
+    Moonshine* moonshine = new Moonshine("Moonshine", getConsumableTexture(MOONSHINE));
+    mGameState.player->addConsumableToInventory(moonshine);
 
 }
 

@@ -35,8 +35,8 @@ add_executable(finalProject
         game/ChooseWeapon.cpp
         items/consumables/Consumable.h
         items/consumables/Consumable.cpp
-        items/consumables/EnergyDrink.h
-        items/consumables/EnergyDrink.cpp
+        items/consumables/Moonshine.h
+        items/consumables/Moonshine.cpp
 )
 
 target_include_directories(finalProject PRIVATE

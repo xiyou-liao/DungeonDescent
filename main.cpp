@@ -54,6 +54,7 @@ void switchToScene(Scene* scene){
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
     loadWeaponTextures();
+    loadConsumableTextures();
     // codingGoblinTexture = LoadTexture("assets/codingGoblin.png");
     // playerTexture = LoadTexture("assets/player.png");
     // fireSwordTexture = LoadTexture("assets/fireSword.png");
@@ -129,9 +130,21 @@ void render() {
         EndMode2D();
     }
     if (gCurrentScene != gLevels[CHOOSE_WEAPON]) {
+        if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
+            DrawRectangle(
+                0, 0,
+                SCREEN_WIDTH, SCREEN_HEIGHT,
+                Fade(BLACK, 0.85f)
+            );
+        }//replace with a shader later
+
         gCurrentScene->getState().player->renderWeaponStatus();
         gCurrentScene->getState().player->renderPlayerStatus();
+        gCurrentScene->getState().player->renderInventory();
+        gCurrentScene->getState().player->renderEffects();
     }
+
+
 
     EndDrawing();
 
@@ -146,6 +159,7 @@ void shutdown() {
     gCurrentScene = nullptr;
 
     unloadWeaponTextures();
+    unloadConsumableTextures();
     CloseWindow();
 }
 

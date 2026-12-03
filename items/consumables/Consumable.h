@@ -7,12 +7,19 @@
 #include "../Item.h"
 #include "../../entities/Entity.h"
 
+class Player;
+class Enemy;
+
 class Consumable : public Item {
 public:
-    Consumable(const std::string& name, Texture2D* texture);
-    virtual void affectPlayer(Entity* player);
+    Consumable(const std::string& name, Texture2D* texture, ConsumableID id);
+    ~Consumable() override;
+    ConsumableID getConsumableID() const;
+    virtual void use(Player* player, const std::vector<Enemy*>& enemies) = 0;
+
 private:
-    Entity* mPlayer;
+    ConsumableID mConsumableID;
+
 };
 
 #endif //CONSUMABLES_H

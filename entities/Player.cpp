@@ -46,7 +46,7 @@ void Player::update(float deltaTime) {
 
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
-    increaseHealth(0.05);
+    increaseHealth(0.005);
     if (mWeapon) mWeapon->update(deltaTime);
     if (mWeapon && mWeapon->isDoingMovementAbility()) {
         resetVelocity();
@@ -64,6 +64,8 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     mQCooldownRemaining -= deltaTime;
     if (mQCooldownRemaining <= 0.0f) mQCooldownRemaining = 0.0f;
 
+    updateEffects(deltaTime);
+
     std::vector<Entity*> collidableEntities;
 
     for (Enemy* enemy : enemies) {
@@ -72,6 +74,32 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     move(deltaTime, map, collidableEntities);
     animate(deltaTime);
 }
+
+void Player::updateEffects(float deltaTime) {
+    for (size_t i = 0; i < mActiveEffects.size();) {
+        mActiveEffects[i].timeRemaining -= deltaTime;
+
+        if (mActiveEffects[i].timeRemaining <= 0.0f) {
+            mActiveEffects.erase(mActiveEffects.begin() + i);
+        }else {
+            i++;
+        }
+    }
+}
+
+void Player::applyEffect(EffectType type, float value, float duration) {
+    if (duration <= 0.0f || type == NO_EFFECT) return;
+
+    for (ActiveEffect& effect : mActiveEffects) {
+        if (effect.type == type) {
+            effect.value = value;
+            effect.timeRemaining = duration;
+            return;
+        }
+    }
+    mActiveEffects.push_back({type, value, duration});
+}
+
 void Player::equipWeapon(Weapon* weapon) {
     if (weapon) {
         setTexture(weapon->getCombinedTexture());
@@ -97,12 +125,12 @@ void Player::handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePositi
     handleAttack(enemies, mousePosition);
     handleSpecialAbilities(enemies);
     addGold(mWeapon->cashOutGoldCollectedFromSpecialAttack());
+    handleConsumableUse(enemies);
 }
 
 void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) {
 
     if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT) || !isAlive() || !mWeapon || getAnimation() == ATTACK) return;
-
 
     for (Enemy* enemy : enemies) {
       //  cout << "checking enemy" << endl;
@@ -118,9 +146,28 @@ void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) 
 }
 
 float Player::getAttackDamage() const {
-    if (mWeapon) return mWeapon->getDamage();
-    return 5.0f;
+    float damage = 5.0f;
+    if (mWeapon) damage = mWeapon->getDamage();
+    return damage * getEffectMultiplier(STRENGTH_BOOST);
+
 }
+
+float Player::getEffectMultiplier(EffectType type) const {
+    for (const ActiveEffect& effect : mActiveEffects) {
+        if (effect.type == type) {
+            return effect.value;
+        }
+    }
+    return 1.0f;
+}
+
+bool Player::hasEffect(EffectType type) const {
+    for (const ActiveEffect& effect : mActiveEffects) {
+        if (effect.type == type) return true;
+    }
+    return false;
+}
+
 float Player::getAttackRange() const {
     if (mWeapon) return mWeapon->getAttackRange();
     return 30.0f;
@@ -136,6 +183,13 @@ void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
     }
     if (IsKeyPressed(KEY_Q)) {
         useAbilityQ();
+    }
+}
+void Player::handleConsumableUse(const std::vector<Enemy*>& enemies) {
+    for (size_t i = 0; i < mInventory.size(); i++) {
+        if (IsKeyPressed(KEY_ONE + i)) {
+            useConsumable(i, enemies);
+        }
     }
 }
 
@@ -158,19 +212,92 @@ void Player::render() {
 
 void Player::renderPlayerStatus() const {
     if (!isAlive()) return;
-    DrawText(TextFormat("R Cooldown: %.0f", mRCooldownRemaining), 0.0f,
-        900.0f, 30, RED);
+    DrawText(TextFormat("R Cooldown: %.1fs", mRCooldownRemaining), 10.0f,
+        800.0f, 30, RED);
 
-    DrawText(TextFormat("Q Cooldown: %.0f", mQCooldownRemaining), 0.0f,
+    DrawText(TextFormat("Q Cooldown: %.1fs", mQCooldownRemaining), 10.0f,
         700.0f, 30, RED);
 
-    DrawText(TextFormat("Gold: %.0f", mCoinBag), 0.0f,
+    DrawText(TextFormat("Gold: %.1f", mCoinBag), 10.0f,
         200.0f, 30, YELLOW);
-
 }
 
 void Player::renderWeaponStatus() const {
     if (isAlive() && mWeapon) mWeapon->renderWeaponStatus();
+}
+
+void Player::renderInventory() const {
+    float desiredHeight = 60.0f;
+    float spacing = 85.0f;
+
+    for (size_t i = 0; i < mInventory.size(); i++) {
+        Consumable* item = mInventory[i].first;
+        int quantity = mInventory[i].second;
+
+        Texture2D texture = item->getTexture();
+        float ratio = static_cast<float>(texture.width) / texture.height;
+        float desiredWidth = desiredHeight * ratio;
+
+        Vector2 position = {
+            SCREEN_WIDTH - 75.0f,
+            200.0f + spacing * i
+        };
+        Vector2 scale = {desiredWidth, desiredHeight};
+        Rectangle slotArea = {
+            position.x - 60.0f,
+            position.y - 40.0f,
+            120.0f, 80.0f
+        };
+        if (quantity <= 0) {
+            DrawRectangleRec(slotArea, Fade(BLACK, 0.6f));
+        }else DrawRectangleRec(slotArea, Fade(DARKGRAY, 0.8f));
+
+        DrawRectangleLinesEx(slotArea, 2.0f, GRAY);
+
+        renderObject(&texture, &position, &scale);
+
+        // Hotkey
+        DrawText(
+            TextFormat("%d", i + 1),
+            position.x - 50.0f,
+            position.y - 10.0f,
+            20, WHITE
+        );
+
+        // Quantity
+        DrawText(
+            TextFormat("x%d", quantity),
+            position.x + 25.0f,
+            position.y - 10.0f,
+            20, WHITE
+        );
+    }
+}
+
+void Player::renderEffects() const {
+    float spacing = 40.0f;
+    for (size_t i = 0; i < mActiveEffects.size(); i++) {
+        ActiveEffect effect = mActiveEffects[i];
+        Color color;
+        std::string effectName;
+        switch (effect.type) {
+            case (STRENGTH_BOOST):
+                effectName = "STRENGTH";
+                color = RED;
+                break;
+            case (BLINDNESS):
+                effectName = "BLINDNESS";
+                color = BLUE;
+                break;
+            default:
+                break;
+        }
+
+        DrawText(TextFormat("%s: %.1fs", effectName.c_str(), effect.timeRemaining),
+            1000.0f, 10.0f + spacing * i,
+            30, color
+        );
+    }
 }
 
 void Player::decreaseHealth(float damage) {
@@ -185,6 +312,25 @@ void Player::spendGold(float gold) {
     mCoinBag -= gold;
 }
 
-void Player::increaseWeaponStrength(int multiplier) {
-    mWeapon->
+
+bool Player::addConsumableToInventory(Consumable* consumable) {
+    if (!consumable) return false;
+
+    for (pair<Consumable*, int>& item : mInventory) {
+        if (item.first && item.first->getConsumableID() == consumable->getConsumableID()) {
+            item.second++;
+            return true;
+        }
+    }
+    if (mInventory.size() >= 9) return false; //max inventory size is 9
+    mInventory.push_back({consumable, 1});
+    return true;
+}
+
+void Player::useConsumable(int index, const std::vector<Enemy*>& enemies) {
+    if (index < 0 || index >= mInventory.size()) return;
+    pair<Consumable*, int>& item = mInventory[index];
+    if (!item.first || item.second <= 0) return;
+    item.first->use(this, enemies);
+    item.second--;
 }

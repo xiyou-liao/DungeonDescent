@@ -20,6 +20,14 @@ enum SceneID { NO_SCENE = -1, CHOOSE_WEAPON, LEVEL_A, LEVEL_B, LEVEL_C, START, W
 enum Direction {UP, DOWN, LEFT, RIGHT};
 enum Status {ACTIVE, INACTIVE};
 enum WeaponID {NO_WEAPON = -1, FIRE_SWORD, FROST_SCYTHE, LIGHTNING_FLAIL};
+enum ConsumableID {NO_CONSUMABLE = -1, MOONSHINE};
+enum EffectType {NO_EFFECT, STRENGTH_BOOST, BLINDNESS};
+
+struct ActiveEffect {
+    EffectType type;
+    float value;
+    float timeRemaining;
+};
 
 struct WeaponTextures {
     Texture2D singleTexture = {};
@@ -50,8 +58,9 @@ void loadWeaponTextures();
 void unloadWeaponTextures();
 WeaponTextures& getWeaponTextures(WeaponID id);
 
+void loadConsumableTextures();
+void unloadConsumableTextures();
+Texture2D* getConsumableTexture(ConsumableID id);
 
-// Texture2D codingGoblinTexture = {};
-// Texture2D playerTexture = {};
-// Texture2D fireSwordTexture = {};
+
 #endif //GAME_H

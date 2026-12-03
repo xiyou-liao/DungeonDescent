@@ -6,6 +6,7 @@
 #include "Entity.h"
 #include "../items/weapons/Weapon.h"
 #include "Enemy.h"
+#include "../items/consumables/Consumable.h"
 
 class Player : public Entity {
 public:
@@ -25,8 +26,12 @@ public:
     void renderWeaponStatus() const;
     void basicAttack(Enemy* enemy);
     void handleSpecialAbilities(const std::vector<Enemy*>& enemies);
+    void handleConsumableUse(const std::vector<Enemy*>& enemies);
 
     void renderPlayerStatus() const;
+    void renderInventory() const;
+    void renderEffects() const;
+
     void handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
 
     void equipWeapon(Weapon* weapon);
@@ -34,14 +39,19 @@ public:
     float getAttackRange() const;
     void addGold(float gold);
     void spendGold(float gold);
-    void increaseWeaponStrength(int multiplier);
 
     // void unequipWeapon();
     ~Player();
-    //void useConsumable(int itemID);
+    void useConsumable(int index, const std::vector<Enemy*>& enemies);
     void useAbilityR();
     void useAbilityQ();
     void decreaseHealth(float damage) override;
+    bool addConsumableToInventory(Consumable* consumable);
+    void updateEffects(float deltaTime);
+    void applyEffect(EffectType type, float magnitude, float duration);
+    float getEffectMultiplier(EffectType type) const;
+    bool hasEffect(EffectType type) const;
+
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;
@@ -57,6 +67,10 @@ private:
     float mQHealthIncrease = 200.0f;
 
     float mCoinBag = 0.0f;
+
+    std::vector<std::pair<Consumable*, int>> mInventory;
+    std::vector<ActiveEffect> mActiveEffects;
+
 
 };
 

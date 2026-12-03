@@ -1,6 +1,11 @@
 #include "Consumable.h"
 
-Consumable::Consumable(const std::string& name, Texture2D* texture) :
-    Item(name, texture) {}
+Consumable::Consumable(
+    const std::string& name, Texture2D* texture, ConsumableID id) :
+    Item(name, texture), mConsumableID(id) {}
 
-void affectPlayer(Entity* player) {}
+Consumable::~Consumable() {}
+
+ConsumableID Consumable::getConsumableID() const {
+    return mConsumableID;
+}

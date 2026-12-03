@@ -3,6 +3,7 @@
 
 #include "Game.h"
 std::map<WeaponID, WeaponTextures> weaponTextures;
+std::map<ConsumableID, Texture2D> consumableTextures;
 
 Color ColorFromHex(const char *hex) {
     if (hex[0] == '#') hex++;
@@ -128,4 +129,21 @@ void unloadWeaponTextures() {
     }
 
     weaponTextures.clear();
+}
+
+void loadConsumableTextures() {
+    consumableTextures[MOONSHINE] =
+        LoadTexture("assets/moonshine.png");
+}
+
+Texture2D* getConsumableTexture(ConsumableID id) {
+    return &consumableTextures.at(id);
+}
+
+void unloadConsumableTextures() {
+    for (auto& entry : consumableTextures) {
+        UnloadTexture(entry.second);
+    }
+
+    consumableTextures.clear();
 }

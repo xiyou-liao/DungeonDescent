@@ -52,8 +52,6 @@ private:
     float mCooldown = 0.0f;
     Direction mDirection;
     Texture2D* mCombinedTexture;
-
-
 };
 
 Weapon* createWeapon(WeaponID id);
