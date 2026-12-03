@@ -101,10 +101,11 @@ void Player::applyEffect(EffectType type, float value, float duration) {
 }
 
 void Player::equipWeapon(Weapon* weapon) {
-    if (weapon) {
-        setTexture(weapon->getCombinedTexture());
-        mWeapon = weapon;
-    }
+    if (!weapon || mWeapon == weapon) return;
+    delete mWeapon;
+
+    mWeapon = weapon;
+    setTexture(mWeapon->getCombinedTexture());
 }
 
 void Player::basicAttack(Enemy* enemy) {
@@ -249,8 +250,8 @@ void Player::renderInventory() const {
             120.0f, 80.0f
         };
         if (quantity <= 0) {
-            DrawRectangleRec(slotArea, Fade(BLACK, 0.6f));
-        }else DrawRectangleRec(slotArea, Fade(WHITE, 0.8f));
+            DrawRectangleRec(slotArea, RED);
+        }else DrawRectangleRec(slotArea, WHITE);
 
         DrawRectangleLinesEx(slotArea, 2.0f, GRAY);
 
@@ -312,6 +313,10 @@ void Player::spendGold(float gold) {
     mCoinBag -= gold;
 }
 
+float Player::getGold() const {
+    return mCoinBag;
+}
+
 
 bool Player::addConsumableToInventory(Consumable* consumable) {
     if (!consumable) return false;
@@ -339,4 +344,11 @@ void Player::resetCooldowns() {
     mQCooldownRemaining = 0.0f;
     mRCooldownRemaining = 0.0f;
     if (mWeapon) mWeapon->resetCooldown();
+}
+
+void Player::prepareForLevel(Vector2 spawnPosition) {
+    setPosition(spawnPosition);
+    resetVelocity();
+    setAnimation(WALK);
+    setDirection(DOWN);
 }

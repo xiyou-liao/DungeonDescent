@@ -2,6 +2,7 @@
 //Game.cpp
 
 #include "Game.h"
+
 std::map<WeaponID, WeaponTextures> weaponTextures;
 std::map<ConsumableID, Texture2D> consumableTextures;
 
@@ -147,6 +148,5 @@ void unloadConsumableTextures() {
     for (auto& entry : consumableTextures) {
         UnloadTexture(entry.second);
     }
-
     consumableTextures.clear();
 }

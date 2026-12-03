@@ -5,6 +5,7 @@
 #include "items/weapons/FireSword.h"
 #include "game/Scene.h"
 #include "game/LevelA.h"
+#include "game/Store.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -21,6 +22,9 @@ float gTimeAccumulator = 0.0f;
 Camera2D gCamera = {};
 Scene* gCurrentScene = nullptr;
 std::map<SceneID, Scene*> gLevels = {};
+
+Player* gPlayer = nullptr;
+Texture2D playerTexture = {};
 
 // Function Declarations
 void switchToScene(Scene* scene);
@@ -41,12 +45,21 @@ void switchToScene(Scene* scene){
         selectedWeapon = gCurrentScene->getState().selectedWeapon;
         gCurrentScene->shutdown();
     }
+
     gCurrentScene = scene;
     gCurrentScene->getState().nextSceneID = NO_SCENE;
     gCurrentScene->getState().selectedWeapon = selectedWeapon;
 
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON]) {
+        gCurrentScene->getState().player = gPlayer;
+    }
+    else {
+        gCurrentScene->getState().player = nullptr;
+    }
+
     gCurrentScene->initialize();
-    if (gCurrentScene->getState().player!= nullptr) {
+
+    if (gCurrentScene->getState().player!= nullptr && gCurrentScene != gLevels[STORE]) {
         gCamera.target = gCurrentScene->getState().player->getPosition();
     }
 }
@@ -55,12 +68,19 @@ void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
     loadWeaponTextures();
     loadConsumableTextures();
-    // codingGoblinTexture = LoadTexture("assets/codingGoblin.png");
-    // playerTexture = LoadTexture("assets/player.png");
-    // fireSwordTexture = LoadTexture("assets/fireSword.png");
+    playerTexture = LoadTexture("assets/player.png");
+
+    gPlayer = new Player(
+           {0.0f, 0.0f},
+           {80.0f, 80.0f},
+           1000.0f,
+           &playerTexture,
+           {8, 8}
+    );
 
     gLevels[CHOOSE_WEAPON] = new ChooseWeapon(ORIGIN, "#FFFFFF");
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#000000");
+    gLevels[STORE] = new Store(ORIGIN, "#000000");
 
     switchToScene(gLevels[CHOOSE_WEAPON]);
     gCamera.offset = ORIGIN;
@@ -73,6 +93,7 @@ void initialize() {
 void processInput() {
     if (IsKeyPressed(KEY_TAB)) gAppStatus = TERMINATED;
     if (!gCurrentScene) return;
+    if (gCurrentScene == gLevels[STORE]) return;
     if (!gCurrentScene->getState().player) return;
 
     Vector2 mousePosition = GetMousePosition();
@@ -91,7 +112,7 @@ void update() {
     float deltaTime = ticks - gPreviousTicks;
     gPreviousTicks = ticks;
 
-    if (!gCurrentScene->getState().player) {
+    if (!gCurrentScene->getState().player || gCurrentScene == gLevels[STORE]) {
         gCurrentScene->update(deltaTime);
         gTimeAccumulator = 0.0f;
         return;
@@ -122,14 +143,14 @@ void render() {
     BeginDrawing();
     ClearBackground(ColorFromHex(gCurrentScene->getBGColourHexCode()));
 
-    if (gCurrentScene == gLevels[CHOOSE_WEAPON]) {
+    if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]) {
         gCurrentScene->render();
     }else {
         BeginMode2D(gCamera);
         gCurrentScene->render();
         EndMode2D();
     }
-    if (gCurrentScene != gLevels[CHOOSE_WEAPON]) {
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE]) {
         if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
             DrawRectangle(
                 0, 0,
@@ -157,7 +178,10 @@ void shutdown() {
     }
     gLevels.clear();
     gCurrentScene = nullptr;
+    delete gPlayer;
+    gPlayer = nullptr;
 
+    UnloadTexture(playerTexture);
     unloadWeaponTextures();
     unloadConsumableTextures();
     CloseWindow();

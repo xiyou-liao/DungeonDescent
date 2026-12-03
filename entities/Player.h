@@ -39,6 +39,7 @@ public:
     float getAttackRange() const;
     void addGold(float gold);
     void spendGold(float gold);
+    float getGold() const;
 
     // void unequipWeapon();
     ~Player();
@@ -54,6 +55,7 @@ public:
 
     void resetCooldowns();
 
+    void prepareForLevel(Vector2 spawnPosition);
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;

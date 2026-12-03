@@ -8,7 +8,8 @@
 
 class Hourglass : public Consumable {
 public:
-    Hourglass(const std::string& name, Texture2D* texture);
+    Hourglass();
+    //Hourglass(const std::string& name, Texture2D* texture, float price);
     void use(Player* player, const std::vector<Enemy*>& enemies) override;
 
 };

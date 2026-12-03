@@ -27,13 +27,7 @@ void LevelA::initialize(){
         mOrigin
     );
 
-    mGameState.player = new Player(
-           mGameState.map->getCoords(7, 7),
-           {80.0f, 80.0f},
-           1000.0f,
-           &playerTexture,
-           {8, 8}
-       );
+    mGameState.player->prepareForLevel(mGameState.map->getCoords(7,7));
     Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
     mGameState.player->equipWeapon(chosenWeapon);
 
@@ -41,8 +35,8 @@ void LevelA::initialize(){
     spawnEnemies(80, &codingGoblinTexture);
 
     //testing
-    Moonshine* moonshine = new Moonshine("Moonshine", getConsumableTexture(MOONSHINE));
-    Hourglass* hourglass = new Hourglass("Hourglass", getConsumableTexture(HOURGLASS));
+    Moonshine* moonshine = new Moonshine();
+    Hourglass* hourglass = new Hourglass();
     mGameState.player->addConsumableToInventory(moonshine);
     mGameState.player->addConsumableToInventory(hourglass);
 
@@ -70,8 +64,6 @@ void LevelA::render(){
 }
 
 void LevelA::shutdown() {
-    delete mGameState.player;
-    mGameState.player = nullptr;
     delete mGameState.map;
     mGameState.map = nullptr;
 
@@ -79,9 +71,8 @@ void LevelA::shutdown() {
         delete enemy;
     }
     mGameState.enemies.clear();
+    mGameState.player = nullptr;
     UnloadTexture(codingGoblinTexture);
-    UnloadTexture(playerTexture);
-    UnloadTexture(fireSwordTexture);
 
    // UnloadSound(mGameState.damageTakenSound);
   //  mGameState.damageTakenSound = {};
