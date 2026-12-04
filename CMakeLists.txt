@@ -41,6 +41,8 @@ add_executable(finalProject
         items/consumables/Hourglass.cpp
         game/Store.h
         game/Store.cpp
+        entities/GymTroll.h
+        entities/GymTroll.cpp
 )
 
 target_include_directories(finalProject PRIVATE

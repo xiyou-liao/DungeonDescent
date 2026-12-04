@@ -5,13 +5,14 @@ Enemy::Enemy(
         Vector2 scale,
         float maxHealth,
         float loot,
+        float damage,
         Texture2D* texture,
         Vector2 spriteSheetDimensions,
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
         const std::map<Direction, std::vector<int>>& attackAnimationAtlas
     ): Entity(position, scale, maxHealth, texture, spriteSheetDimensions,
               walkAnimationAtlas, attackAnimationAtlas),
-        mLootAmount(loot) {}
+        mLootAmount(loot), mDamage(damage) {}
 
 Enemy::~Enemy() {}
 

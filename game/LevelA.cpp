@@ -32,7 +32,8 @@ void LevelA::initialize(){
     mGameState.player->equipWeapon(chosenWeapon);
 
     srand(static_cast<unsigned int>(time(nullptr)));
-    spawnEnemies(80, &codingGoblinTexture);
+    spawnCodingGoblin(80, &codingGoblinTexture);
+    spawnGymTroll(15, &gymTrollTexture);
 
     //testing
     Moonshine* moonshine = new Moonshine();

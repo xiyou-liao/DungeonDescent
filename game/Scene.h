@@ -8,6 +8,7 @@
 #include "../entities/Entity.h"
 #include "Map.h"
 #include "../entities/Enemy.h"
+#include "../entities/GymTroll.h"
 
 
 struct GameState {
@@ -36,7 +37,8 @@ public:
     // virtual void respawn() = 0;
     // virtual void restart() = 0;
 
-    void spawnEnemies(int amount, Texture2D* texture);
+    void spawnCodingGoblin(int amount, Texture2D* texture);
+    void spawnGymTroll(int amount, Texture2D* texture);
 
     GameState& getState() { return mGameState; }
     Vector2 getOrigin() const { return mOrigin; }

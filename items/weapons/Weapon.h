@@ -45,7 +45,7 @@ private:
     Vector2 mScale;
     float mKnockbackSpeed;
     float mKnockbackDuration;
-    float mGoldCollectedFromSpecialAttack;
+    float mGoldCollectedFromSpecialAttack = 0.0f;
 
     Texture2D* mSingleTexture;
     Vector2 mSpriteSheetDimensions;

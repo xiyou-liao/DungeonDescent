@@ -21,6 +21,7 @@ float gTimeAccumulator = 0.0f;
 
 Camera2D gCamera = {};
 Scene* gCurrentScene = nullptr;
+Scene* gPreviousScene = nullptr;
 std::map<SceneID, Scene*> gLevels = {};
 
 Player* gPlayer = nullptr;
@@ -28,6 +29,8 @@ Texture2D playerTexture = {};
 
 // Function Declarations
 void switchToScene(Scene* scene);
+void openSafeRoom();
+void closeSafeRoom();
 void initialize();
 void processInput();
 void update();
@@ -64,6 +67,21 @@ void switchToScene(Scene* scene){
     }
 }
 
+void openSafeRoom() {
+    if (gCurrentScene == gLevels[STORE]) return;
+    gPreviousScene = gCurrentScene;
+    gCurrentScene = gLevels[STORE];
+    gCurrentScene->getState().player = gPlayer;
+    gCurrentScene->initialize();
+}
+
+void closeSafeRoom() {
+    if (!gPreviousScene) return;
+    gCurrentScene->shutdown();
+    gCurrentScene = gPreviousScene;
+    gPreviousScene = nullptr;
+}
+
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
     loadWeaponTextures();
@@ -92,6 +110,10 @@ void initialize() {
 
 void processInput() {
     if (IsKeyPressed(KEY_TAB)) gAppStatus = TERMINATED;
+    if (IsKeyPressed(KEY_B)) {
+        if (gCurrentScene == gLevels[STORE]) closeSafeRoom();
+        else openSafeRoom();
+    }
     if (!gCurrentScene) return;
     if (gCurrentScene == gLevels[STORE]) return;
     if (!gCurrentScene->getState().player) return;

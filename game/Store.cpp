@@ -13,8 +13,8 @@ void Store::initialize(){
     mCurrentlySelectedIndex = -1;
     mProducts.push_back(new Moonshine());
     mProducts.push_back(new Hourglass());
-
 }
+
 void Store::update(float deltaTime) {
     if (IsKeyPressed(KEY_BACKSPACE)) {
         mGameState.nextSceneID = LEVEL_B;
@@ -190,7 +190,7 @@ void Store::render() {
     }
     mGameState.player->renderInventory();
     DrawText(
-        "Press BACKSPACE to leave store.",
+        "Press B to leave store.",
         1000.0f,
         SCREEN_HEIGHT - 100.0f,
         25, WHITE

@@ -15,6 +15,7 @@ public:
         Vector2 scale,
         float maxHealth,
         float loot,
+        float damage,
         Texture2D* texture,
         Vector2 spriteSheetDimensions,
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
