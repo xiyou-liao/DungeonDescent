@@ -45,6 +45,8 @@ add_executable(finalProject
         entities/GymTroll.cpp
         entities/MagicLich.h
         entities/MagicLich.cpp
+        game/TitleScreen.h
+        game/TitleScreen.cpp
 )
 
 target_include_directories(finalProject PRIVATE

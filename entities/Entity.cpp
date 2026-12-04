@@ -178,14 +178,12 @@ void Entity::render() {
     DrawText(TextFormat("%.0f", mHealth), mPosition.x,
         mPosition.y - mScale.y /2.0f, 15, RED);
     //uncomment to see collision boxes for entities
-    displayCollider();
+    //displayCollider();
 }
 
 void Entity::resetVelocity() {
     mVelocity = {0.0f, 0.0f};
 }
-
-
 
 void Entity::normalizeVelocity() {
     Normalize(&mVelocity);

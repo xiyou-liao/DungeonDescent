@@ -6,6 +6,7 @@
 #include "game/Scene.h"
 #include "game/LevelA.h"
 #include "game/Store.h"
+#include "game/TitleScreen.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -53,7 +54,7 @@ void switchToScene(Scene* scene){
     gCurrentScene->getState().nextSceneID = NO_SCENE;
     gCurrentScene->getState().selectedWeapon = selectedWeapon;
 
-    if (gCurrentScene != gLevels[CHOOSE_WEAPON]) {
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[TITLE_SCREEN]) {
         gCurrentScene->getState().player = gPlayer;
     }
     else {
@@ -68,7 +69,7 @@ void switchToScene(Scene* scene){
 }
 
 void openSafeRoom() {
-    if (gCurrentScene == gLevels[STORE]) return;
+    if (gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN]) return;
     gPreviousScene = gCurrentScene;
     gCurrentScene = gLevels[STORE];
     gCurrentScene->getState().player = gPlayer;
@@ -99,8 +100,9 @@ void initialize() {
     gLevels[CHOOSE_WEAPON] = new ChooseWeapon(ORIGIN, "#FFFFFF");
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#000000");
     gLevels[STORE] = new Store(ORIGIN, "#000000");
+    gLevels[TITLE_SCREEN] = new TitleScreen(ORIGIN, "#000000");
 
-    switchToScene(gLevels[CHOOSE_WEAPON]);
+    switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
     gCamera.rotation = 0.0f;
     gCamera.zoom = 1.5f;
@@ -165,14 +167,14 @@ void render() {
     BeginDrawing();
     ClearBackground(ColorFromHex(gCurrentScene->getBGColourHexCode()));
 
-    if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]) {
+    if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN]) {
         gCurrentScene->render();
     }else {
         BeginMode2D(gCamera);
         gCurrentScene->render();
         EndMode2D();
     }
-    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE]) {
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE] && gCurrentScene != gLevels[TITLE_SCREEN]) {
         if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
             DrawRectangle(
                 0, 0,

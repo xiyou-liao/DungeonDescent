@@ -34,20 +34,72 @@ void ChooseWeapon::update(float deltaTime){
 }
 
 void ChooseWeapon::render(){
-   DrawText("Choose your weapon", 100.0f,
-      100.0f, 50, BLACK);
-   DrawText("1: Hellfire Blade", 100.0f,
-    200.0f, 40, BLACK);
-   DrawText("2: Frost Scythe", 100.0f,
-    300.0f, 40, BLACK);
-   DrawText("3: Electric Pendulum", 100.0f,
-    400.0f, 40, BLACK);
-   DrawText(TextFormat("Chosen weapon: %s", chosenWeaponName), 100.0f,
-       500.0f, 40, DARKGREEN);
-   DrawText("Press ENTER to start", 700.0f,
-       600.0f, 40, BLACK);
+   Vector2 scale = {static_cast<float>(SCREEN_WIDTH), static_cast<float>(SCREEN_HEIGHT)};
+   renderObject(&weaponsMenuTexture, &ORIGIN, &scale);
+   renderWeaponStats(205, 575, 250, 100, 45, "Fire Storm");
+   renderWeaponStats(610, 575, 200, 150, 67.5, "Frost Shock");
+   renderWeaponStats(1015, 575, 150, 170, 120, "Lightning Chain");
+
+   Rectangle selectionArea = {};
+   switch (mGameState.selectedWeapon) {
+      case FIRE_SWORD:
+         selectionArea = {160, 165, 370, 625};
+         break;
+      case FROST_SCYTHE:
+         selectionArea = {565, 165, 370, 625};
+         break;
+      case LIGHTNING_FLAIL:
+         selectionArea = {970, 165, 370, 625};
+         break;
+      default:
+         break;
+   }
+
+   if (mGameState.selectedWeapon != NO_WEAPON) {
+      DrawRectangleLinesEx(selectionArea, 5.0f, GREEN);
+   }
+
+   const char* selectWeaponInstructions = "Press 1, 2, 3 to select a weapon";
+   const char* confirmWeaponInstructions = "Press ENTER to confirm";
+   int fontSize = 35;
+
+   if (mGameState.selectedWeapon == NO_WEAPON) {
+      DrawText(
+         selectWeaponInstructions,
+         (SCREEN_WIDTH - MeasureText(selectWeaponInstructions, fontSize)) / 2,
+         895 - fontSize / 2,
+         fontSize,
+         GOLD
+      );
+   }else {
+      DrawText(
+         confirmWeaponInstructions,
+         (SCREEN_WIDTH - MeasureText(confirmWeaponInstructions, fontSize)) / 2,
+         895 - fontSize / 2,
+         fontSize,
+         GREEN
+      );
+   }
+
+}
+
+void ChooseWeapon::renderWeaponStats(int x, int y, float damage, float range, float knockback, const char* special) {
+   int fontSize = 25;
+   int spacing = 42;
+
+   DrawText(TextFormat("Damage: %.0f", damage),
+            x, y, fontSize, BLACK);
+
+   DrawText(TextFormat("Range: %.0f", range),
+            x, y + spacing, fontSize, BLACK);
+
+   DrawText(TextFormat("Knockback: %.0f", knockback),
+            x, y + spacing * 2, fontSize, BLACK);
+
+   DrawText(TextFormat("Special: %s", special),
+            x, y + spacing * 3, fontSize, BLACK);
 }
 
 void ChooseWeapon::shutdown() {
-
+   UnloadTexture(weaponsMenuTexture);
 }

@@ -16,25 +16,14 @@ public:
     void initialize() override;
     void update(float deltaTime) override;
     void render() override;
+
     void shutdown() override;
 
-    // void respawn() override;
-    // void restart() override;
-
 private:
-   Texture2D weaponsMenuTexture;
+   Texture2D weaponsMenuTexture = LoadTexture("assets/weaponSelection.png");
     const char* chosenWeaponName = "None";
-    // std::vector<WeaponID> mWeaponOptions = {
-    //     FIRE_SWORD,
-    //     FROST_SCYTHE,
-    //     LIGHTNING_FLAIL
-    // };
-    //
-    // std::vector<std::string> mWeaponNames = {
-    //     "Fire Sword",
-    //     "Frost Scythe",
-    //     "Lightning Flail"
-    // };
+
+    void renderWeaponStats(int x, int y, float damage, float range, float knockback, const char* special);
 };
 
 #endif //CHOOSEWEAPON_H
