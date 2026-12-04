@@ -1,4 +1,5 @@
 #include "Player.h"
+#include "Enemy.h"
 
 using namespace std;
 
@@ -46,7 +47,8 @@ void Player::update(float deltaTime) {
 
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
-    increaseHealth(0.005);
+    increaseHealth(0.015);
+    if (hasEffect(POISON)) decreaseHealth(getEffectMultiplier(POISON));
     if (mWeapon) mWeapon->update(deltaTime);
     if (mWeapon && mWeapon->isDoingMovementAbility()) {
         resetVelocity();
@@ -214,10 +216,10 @@ void Player::render() {
 void Player::renderPlayerStatus() const {
     if (!isAlive()) return;
     DrawText(TextFormat("R Cooldown: %.1fs", mRCooldownRemaining), 10.0f,
-        800.0f, 30, RED);
+        950.0f, 30, RED);
 
     DrawText(TextFormat("Q Cooldown: %.1fs", mQCooldownRemaining), 10.0f,
-        700.0f, 30, RED);
+        850.0f, 30, RED);
 
     DrawText(TextFormat("Gold: %.1f", mCoinBag), 10.0f,
         200.0f, 30, YELLOW);
@@ -289,6 +291,10 @@ void Player::renderEffects() const {
             case (BLINDNESS):
                 effectName = "BLINDNESS";
                 color = BLUE;
+                break;
+            case (POISON):
+                effectName = "POISON";
+                color = GREEN;
                 break;
             default:
                 break;

@@ -34,7 +34,7 @@ void LevelA::initialize(){
     srand(static_cast<unsigned int>(time(nullptr)));
     spawnCodingGoblin(80, &codingGoblinTexture);
     spawnGymTroll(15, &gymTrollTexture);
-
+    spawnMagicLich(5, &magicLichTexture);
     //testing
     Moonshine* moonshine = new Moonshine();
     Hourglass* hourglass = new Hourglass();

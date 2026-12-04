@@ -5,9 +5,9 @@
 
 #include "Entity.h"
 #include "../items/weapons/Weapon.h"
-#include "Enemy.h"
 #include "../items/consumables/Consumable.h"
 
+class Enemy;
 class Player : public Entity {
 public:
     //Player(Vector2 position, Vector2 scale, const char* textureFilePath);
@@ -41,7 +41,6 @@ public:
     void spendGold(float gold);
     float getGold() const;
 
-    // void unequipWeapon();
     ~Player();
     void useConsumable(int index, const std::vector<Enemy*>& enemies);
     void useAbilityR();
@@ -61,21 +60,19 @@ private:
     Weapon* mWeapon = nullptr;
     bool isRunning = false;
     float RDuration = 3.0f;
-    float RCooldown = 5.0f;
+    float RCooldown = 9.0f;
     float mRTimeRemaining = 0.0f;
     float mRCooldownRemaining = 0.0f;
     float mRSpeed = 400.0f;
 
-    float QCooldown = 50.0f;
+    float QCooldown = 30.0f;
     float mQCooldownRemaining = 0.0f;
-    float mQHealthIncrease = 200.0f;
+    float mQHealthIncrease = 300.0f;
 
     float mCoinBag = 0.0f;
 
     std::vector<std::pair<Consumable*, int>> mInventory;
     std::vector<ActiveEffect> mActiveEffects;
-
-
 };
 
 

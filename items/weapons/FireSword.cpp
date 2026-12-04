@@ -88,7 +88,7 @@ void FireSword::render() {
 
 void FireSword::renderWeaponStatus() {
     DrawText(TextFormat("E Cooldown: %.0f", mECooldownRemaining), 10.0f,
-        750.0f, 30, RED);
+        900.0f, 30, RED);
 }
 
 void FireSword::resetCooldown() {

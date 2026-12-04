@@ -1,4 +1,5 @@
 #include "Enemy.h"
+#include "Player.h"
 
 Enemy::Enemy(
         Vector2 position,
@@ -62,13 +63,7 @@ void Enemy::update(float deltaTime, Map* map) {
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }
-    // std::vector<Entity*> collidableEntities;
-    //
-    // if (mTarget)
-    //     collidableEntities.push_back(mTarget);
-
     move(deltaTime, map, collidableEntities);
-   // move(deltaTime);
     animate(deltaTime);
 
 }
@@ -77,9 +72,9 @@ AIState Enemy::getAIState() const {return mAIState;}
 
 void Enemy::setAIState(AIState state) {mAIState = state;}
 
-void Enemy::setTarget(Entity* tar) {mTarget = tar;}
+void Enemy::setTarget(Player* tar) {mTarget = tar;}
 
-Entity* Enemy::getTarget() const {return mTarget;}
+Player* Enemy::getTarget() const {return mTarget;}
 
 float Enemy::getDamage() const {return mDamage;}
 

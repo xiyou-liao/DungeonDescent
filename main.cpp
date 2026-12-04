@@ -91,7 +91,7 @@ void initialize() {
     gPlayer = new Player(
            {0.0f, 0.0f},
            {80.0f, 80.0f},
-           1000.0f,
+           3000.0f,
            &playerTexture,
            {8, 8}
     );

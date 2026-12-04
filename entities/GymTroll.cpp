@@ -1,4 +1,5 @@
 #include "GymTroll.h"
+#include "Player.h"
 
 GymTroll::GymTroll(
     Vector2 position,
@@ -27,7 +28,7 @@ GymTroll::GymTroll(
 
 GymTroll::~GymTroll() {}
 
-void GymTroll::attack(Entity* target) {
+void GymTroll::attack(Player* target) {
     if (!isAlive() || !target || !target->isAlive() || getAnimation() == ATTACK) return;
     setDirection(target->getPosition() - getPosition());
 
@@ -36,20 +37,20 @@ void GymTroll::attack(Entity* target) {
     target->decreaseHealth(getDamage());
 }
 
-void GymTroll::AIActivate(Entity* target, float deltaTime) {
+void GymTroll::AIActivate(Player* target, float deltaTime) {
     if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
 
-    float attackRange = 50.0f;
+    float attackRange = 150.0f;
     float distance = Vector2Distance(getPosition(), target->getPosition());
     Vector2 positionDifference = target->getPosition() - getPosition();
     switch (getAIState()) {
         case IDLE:
-            if (distance < 100.0f)
+            if (distance < 250.0f)
                  setAIState(FOLLOWING);
             break;
         case FOLLOWING:
             setDirection(positionDifference);
-            if (distance > 200.0f) {
+            if (distance > 210.0f) {
                 setAIState(IDLE);
                 break;
             }

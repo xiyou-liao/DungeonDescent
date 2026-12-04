@@ -7,6 +7,8 @@
 
 #include "Entity.h"
 
+class Player;
+
 enum AIState {IDLE, FOLLOWING};
 class Enemy : public Entity {
 public:
@@ -24,12 +26,12 @@ public:
    void update(float deltaTime) override;
     void update(float deltaTime, Map* map);
 
-    virtual void AIActivate(Entity* target, float deltaTime) = 0;
+    virtual void AIActivate(Player* target, float deltaTime) = 0;
 
     ~Enemy() override;
 
-    void setTarget(Entity* tar);
-    virtual void attack(Entity* target) = 0;
+    void setTarget(Player* tar);
+    virtual void attack(Player* target) = 0;
     void takeDamage(float damage);
     void freeze(float duration);
 
@@ -40,11 +42,11 @@ public:
 protected:
     AIState getAIState() const;
     void setAIState(AIState state);
-    Entity* getTarget() const;
+    Player* getTarget() const;
     float getDamage() const;
 
 private:
-    Entity* mTarget = nullptr;
+    Player* mTarget = nullptr;
     AIState mAIState = IDLE;
     float mDamage = 10.0f;
     float mFreezeTime = 0.0f;

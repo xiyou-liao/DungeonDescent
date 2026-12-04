@@ -9,6 +9,7 @@
 #include "Map.h"
 #include "../entities/Enemy.h"
 #include "../entities/GymTroll.h"
+#include "../entities/MagicLich.h"
 
 
 struct GameState {
@@ -39,6 +40,7 @@ public:
 
     void spawnCodingGoblin(int amount, Texture2D* texture);
     void spawnGymTroll(int amount, Texture2D* texture);
+    void spawnMagicLich(int amount, Texture2D* texture);
 
     GameState& getState() { return mGameState; }
     Vector2 getOrigin() const { return mOrigin; }

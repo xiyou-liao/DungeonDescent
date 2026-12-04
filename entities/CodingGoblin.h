@@ -18,10 +18,10 @@ public:
     );
     // void update(float deltaTime) override;
 
-    void attack(Entity* target) override;
+    void attack(Player* target) override;
     ~CodingGoblin();
     //void useConsumable(int itemID);
-    void AIActivate(Entity* target, float deltaTime) override;
+    void AIActivate(Player* target, float deltaTime) override;
     //  Inventory& getInventory();
 private:
     float mLerpFactor = 2.0f;

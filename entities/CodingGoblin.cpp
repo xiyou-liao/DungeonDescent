@@ -1,4 +1,5 @@
 #include "CodingGoblin.h"
+#include "Player.h"
 
 CodingGoblin::CodingGoblin(
     Vector2 position,
@@ -26,7 +27,7 @@ CodingGoblin::CodingGoblin(
 
 CodingGoblin::~CodingGoblin() {}
 
-void CodingGoblin::attack(Entity* target) {
+void CodingGoblin::attack(Player* target) {
     if (!isAlive() || !target || !target->isAlive() || getAnimation() == ATTACK) return;
     setDirection(target->getPosition() - getPosition());
 
@@ -35,7 +36,7 @@ void CodingGoblin::attack(Entity* target) {
     target->decreaseHealth(getDamage());
 }
 
-void CodingGoblin::AIActivate(Entity* target, float deltaTime) {
+void CodingGoblin::AIActivate(Player* target, float deltaTime) {
     // if (target->getPosition().x < getPosition().x) setDirection(LEFT);
     // else setDirection(RIGHT);
     if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
