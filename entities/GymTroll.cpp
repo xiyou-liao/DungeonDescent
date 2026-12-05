@@ -40,7 +40,7 @@ void GymTroll::attack(Player* target) {
 void GymTroll::AIActivate(Player* target, float deltaTime) {
     if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
 
-    float attackRange = 150.0f;
+    float attackRange = 75.0f;
     float distance = Vector2Distance(getPosition(), target->getPosition());
     Vector2 positionDifference = target->getPosition() - getPosition();
     switch (getAIState()) {
@@ -50,7 +50,7 @@ void GymTroll::AIActivate(Player* target, float deltaTime) {
             break;
         case FOLLOWING:
             setDirection(positionDifference);
-            if (distance > 210.0f) {
+            if (distance > 300.0f) {
                 setAIState(IDLE);
                 break;
             }

@@ -88,7 +88,7 @@ void FrostScythe::render() {
 }
 
 void FrostScythe::renderWeaponStatus() {
-    DrawText(TextFormat("E Cooldown: %.0f", mECooldownRemaining), 10.0f,
+    DrawText(TextFormat("E Cooldown: %.0fs", mECooldownRemaining), 10.0f,
         900.0f, 30, RED);
 }
 

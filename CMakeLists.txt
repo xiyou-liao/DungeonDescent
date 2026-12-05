@@ -47,6 +47,9 @@ add_executable(finalProject
         entities/MagicLich.cpp
         game/TitleScreen.h
         game/TitleScreen.cpp
+        game/Intro.h
+        game/Intro.cpp
+        game/Tutorial.h
 )
 
 target_include_directories(finalProject PRIVATE

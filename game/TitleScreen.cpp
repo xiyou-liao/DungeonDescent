@@ -13,7 +13,7 @@ void TitleScreen::initialize() {}
 
 void TitleScreen::update(float deltaTime){
   if (IsKeyPressed(KEY_ENTER)) {
-     mGameState.nextSceneID = CHOOSE_WEAPON;
+     mGameState.nextSceneID = INTRO;
   }
 }
 

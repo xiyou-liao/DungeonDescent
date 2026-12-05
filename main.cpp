@@ -1,3 +1,13 @@
+/**
+* Author: Xiyou Liao
+* Assignment: Dungeon Descent
+* Date due: 12/7/2026 2:00pm
+* I pledge that I have completed this assignment without
+* collaborating with anyone else, in conformance with the
+* NYU School of Engineering Policies and Procedures on
+* Academic Misconduct.
+**/
+
 #include "game/Game.h"
 #include "entities/Player.h"
 #include "entities/Enemy.h"
@@ -7,6 +17,7 @@
 #include "game/LevelA.h"
 #include "game/Store.h"
 #include "game/TitleScreen.h"
+#include "game/Intro.h"
 
 #include <cstdlib>
 #include <ctime>
@@ -54,7 +65,8 @@ void switchToScene(Scene* scene){
     gCurrentScene->getState().nextSceneID = NO_SCENE;
     gCurrentScene->getState().selectedWeapon = selectedWeapon;
 
-    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[TITLE_SCREEN]) {
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[TITLE_SCREEN]
+        && gCurrentScene != gLevels[INTRO]) {
         gCurrentScene->getState().player = gPlayer;
     }
     else {
@@ -68,7 +80,7 @@ void switchToScene(Scene* scene){
     }
 }
 
-void openSafeRoom() {
+void openStore() {
     if (gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN]) return;
     gPreviousScene = gCurrentScene;
     gCurrentScene = gLevels[STORE];
@@ -76,7 +88,7 @@ void openSafeRoom() {
     gCurrentScene->initialize();
 }
 
-void closeSafeRoom() {
+void closeStore() {
     if (!gPreviousScene) return;
     gCurrentScene->shutdown();
     gCurrentScene = gPreviousScene;
@@ -85,6 +97,8 @@ void closeSafeRoom() {
 
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
+    InitAudioDevice();
+
     loadWeaponTextures();
     loadConsumableTextures();
     playerTexture = LoadTexture("assets/player.png");
@@ -101,6 +115,7 @@ void initialize() {
     gLevels[LEVEL_A] = new LevelA(ORIGIN, "#000000");
     gLevels[STORE] = new Store(ORIGIN, "#000000");
     gLevels[TITLE_SCREEN] = new TitleScreen(ORIGIN, "#000000");
+    gLevels[INTRO] = new Intro(ORIGIN, "#000000");
 
     switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
@@ -113,8 +128,8 @@ void initialize() {
 void processInput() {
     if (IsKeyPressed(KEY_TAB)) gAppStatus = TERMINATED;
     if (IsKeyPressed(KEY_B)) {
-        if (gCurrentScene == gLevels[STORE]) closeSafeRoom();
-        else openSafeRoom();
+        if (gCurrentScene == gLevels[STORE]) closeStore();
+        else openStore();
     }
     if (!gCurrentScene) return;
     if (gCurrentScene == gLevels[STORE]) return;
@@ -167,14 +182,16 @@ void render() {
     BeginDrawing();
     ClearBackground(ColorFromHex(gCurrentScene->getBGColourHexCode()));
 
-    if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN]) {
+    if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]
+        || gCurrentScene == gLevels[TITLE_SCREEN] || gCurrentScene == gLevels[INTRO]) {
         gCurrentScene->render();
     }else {
         BeginMode2D(gCamera);
         gCurrentScene->render();
         EndMode2D();
     }
-    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE] && gCurrentScene != gLevels[TITLE_SCREEN]) {
+    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE] &&
+        gCurrentScene != gLevels[TITLE_SCREEN] && gCurrentScene != gLevels[INTRO]) {
         if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
             DrawRectangle(
                 0, 0,
@@ -188,8 +205,6 @@ void render() {
         gCurrentScene->getState().player->renderInventory();
         gCurrentScene->getState().player->renderEffects();
     }
-
-
 
     EndDrawing();
 
@@ -208,6 +223,8 @@ void shutdown() {
     UnloadTexture(playerTexture);
     unloadWeaponTextures();
     unloadConsumableTextures();
+
+    CloseAudioDevice();
     CloseWindow();
 }
 

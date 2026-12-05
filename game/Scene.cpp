@@ -68,7 +68,7 @@ void Scene::spawnGymTroll(int amount, Texture2D* texture) {
             {100.0f, 100.0f},
             470.0f,
             82.0f,
-            100.0f,
+            76.0f,
             texture,
             {8, 8}
         );

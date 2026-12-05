@@ -215,10 +215,10 @@ void Player::render() {
 
 void Player::renderPlayerStatus() const {
     if (!isAlive()) return;
-    DrawText(TextFormat("R Cooldown: %.1fs", mRCooldownRemaining), 10.0f,
+    DrawText(TextFormat("R Cooldown: %.0fs", mRCooldownRemaining), 10.0f,
         950.0f, 30, RED);
 
-    DrawText(TextFormat("Q Cooldown: %.1fs", mQCooldownRemaining), 10.0f,
+    DrawText(TextFormat("Q Cooldown: %.0fs", mQCooldownRemaining), 10.0f,
         850.0f, 30, RED);
 
     DrawText(TextFormat("Gold: %.1f", mCoinBag), 10.0f,
@@ -253,9 +253,9 @@ void Player::renderInventory() const {
         };
         if (quantity <= 0) {
             DrawRectangleRec(slotArea, RED);
-        }else DrawRectangleRec(slotArea, WHITE);
+        }else DrawRectangleRec(slotArea, LIGHTGRAY);
 
-        DrawRectangleLinesEx(slotArea, 2.0f, GRAY);
+        DrawRectangleLinesEx(slotArea, 2.0f, BLACK);
 
         renderObject(&texture, &position, &scale);
 
@@ -264,7 +264,7 @@ void Player::renderInventory() const {
             TextFormat("%d", i + 1),
             position.x - 50.0f,
             position.y - 10.0f,
-            20, WHITE
+            20, BLACK
         );
 
         // Quantity
@@ -272,7 +272,7 @@ void Player::renderInventory() const {
             TextFormat("x%d", quantity),
             position.x + 25.0f,
             position.y - 10.0f,
-            20, WHITE
+            20, BLACK
         );
     }
 }

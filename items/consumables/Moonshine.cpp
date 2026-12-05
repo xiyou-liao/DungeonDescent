@@ -2,7 +2,7 @@
 
 #include "../../entities/Player.h"
 
-Moonshine::Moonshine() : Consumable("Moonshine", getConsumableTexture(MOONSHINE), MOONSHINE, 800.0f) {};
+Moonshine::Moonshine() : Consumable("Moonshine", getConsumableTexture(MOONSHINE), MOONSHINE, 120.0f) {};
 // Moonshine::Moonshine(const std::string& name, Texture2D* texture) :
 //     Consumable(name, texture, MOONSHINE) {
 //

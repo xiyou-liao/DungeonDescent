@@ -35,11 +35,11 @@ void LevelA::initialize(){
     spawnCodingGoblin(80, &codingGoblinTexture);
     spawnGymTroll(15, &gymTrollTexture);
     spawnMagicLich(5, &magicLichTexture);
-    //testing
-    Moonshine* moonshine = new Moonshine();
-    Hourglass* hourglass = new Hourglass();
-    mGameState.player->addConsumableToInventory(moonshine);
-    mGameState.player->addConsumableToInventory(hourglass);
+    // //testing
+    // Moonshine* moonshine = new Moonshine();
+    // Hourglass* hourglass = new Hourglass();
+    // mGameState.player->addConsumableToInventory(moonshine);
+    // mGameState.player->addConsumableToInventory(hourglass);
 
 }
 
