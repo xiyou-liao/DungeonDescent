@@ -21,6 +21,7 @@ public:
     void render();
   //  bool isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap);
     bool isWalkable(int tileID) const;
+    bool isOnStaircase(Vector2 playerPosition) const;
     bool isColliding(Rectangle collider) const;
     Vector2 getCoords(int row, int col);
     int getMapColumns() const { return mMapColumns; }

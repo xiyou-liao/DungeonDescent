@@ -97,12 +97,13 @@ void Map::render() {
 // }
 
 bool Map::isWalkable(int tileID) const {
-    if ((tileID >= 1 && tileID <= 18) ||
+    if ((tileID >= 1 && tileID <= 21) ||
         (tileID >=112 && tileID <= 153)) {
         return true;
     }
     return false;
 }
+
 
 bool Map::isColliding(Rectangle collider) const {
     if (collider.x < mLeftBoundary ||

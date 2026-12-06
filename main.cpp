@@ -15,6 +15,7 @@
 #include "items/weapons/FireSword.h"
 #include "game/Scene.h"
 #include "game/LevelA.h"
+#include "game/LevelB.h"
 #include "game/Store.h"
 #include "game/TitleScreen.h"
 #include "game/Intro.h"
@@ -147,7 +148,7 @@ void initialize() {
     gLevels[TITLE_SCREEN] = new TitleScreen(ORIGIN, "#000000");
     gLevels[INTRO] = new Intro(ORIGIN, "#000000");
     gLevels[TUTORIAL] = new Tutorial(ORIGIN, "#000000");
-    //gLevels[CHARACTER_CARDS] = new CharacterCards(ORIGIN, "#000000");
+    gLevels[LEVEL_B] = new LevelB(ORIGIN, "#000000");
 
     switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
@@ -171,12 +172,6 @@ void processInput() {
         else openTutorial();
         return;
     }
-    // if (IsKeyPressed(KEY_J)) {
-    //     if (gCurrentScene == gLevels[CHARACTER_CARDS]) closeTutorial();
-    //     else openTutorial();
-    //     return;
-    // }
-
 
     if (gCurrentScene == gLevels[STORE] ||
             gCurrentScene == gLevels[TUTORIAL]) return;
@@ -252,6 +247,7 @@ void render() {
         gCurrentScene->getState().player->renderPlayerStatus();
         gCurrentScene->getState().player->renderInventory();
         gCurrentScene->getState().player->renderEffects();
+        DrawText("Press H for tutorial", 800, 900, 30, BLACK);
     }
 
     EndDrawing();

@@ -24,22 +24,33 @@ void LevelA::initialize(){
 
     //Map
     mGameState.map = new Map(
-        LEVEL_WIDTH, LEVEL_HEIGHT,
+        50, 50,
         mLevelData,
         "assets/backgrounds/dungeonRuinsTiles.png",
         TILE_DIMENSION,
         14, 11,
         mOrigin
     );
+    Vector2 leftTile = mGameState.map->getCoords(25, 24);
+    Vector2 rightTile = mGameState.map->getCoords(25, 26);
 
+    mStaircaseTopLeft = {
+        leftTile.x - TILE_DIMENSION / 2.0f,
+        leftTile.y - TILE_DIMENSION / 2.0f
+    };
+
+    mStaircaseBottomRight = {
+        rightTile.x + TILE_DIMENSION / 2.0f,
+        rightTile.y + TILE_DIMENSION / 2.0f
+    };
     mGameState.player->prepareForLevel(mGameState.map->getCoords(7,7));
     Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
     mGameState.player->equipWeapon(chosenWeapon);
 
-   // srand(static_cast<unsigned int>(time(nullptr)));
-    spawnCodingGoblin(80, &codingGoblinTexture);
-    spawnGymTroll(15, &gymTrollTexture);
-    spawnMagicLich(5, &magicLichTexture);
+    srand(static_cast<unsigned int>(time(nullptr)));
+    spawnCodingGoblin(50, &codingGoblinTexture);
+    spawnGymTroll(10, &gymTrollTexture);
+    spawnMagicLich(2, &magicLichTexture);
 }
 
 void LevelA::update(float deltaTime){
@@ -49,6 +60,11 @@ void LevelA::update(float deltaTime){
 
     for (Enemy* enemy : mGameState.enemies) {
         if (enemy) enemy->update(deltaTime, mGameState.map);
+    }
+
+    if (mGameState.player->isDescendingStairs(mStaircaseTopLeft, mStaircaseBottomRight)) {
+        std::cout << "entering staircase" << std::endl;
+        mGameState.nextSceneID = LEVEL_B;
     }
 }
 
@@ -62,7 +78,7 @@ void LevelA::render(){
         mGameState.enemies[i]->render();
     }
     mGameState.player->render();
-    DrawText("Press H for tutorial", 500, 850, 30, BLACK);
+
 }
 
 void LevelA::shutdown() {
@@ -75,11 +91,3 @@ void LevelA::shutdown() {
     mGameState.enemies.clear();
     mGameState.player = nullptr;
 }
-
-// void LevelA::respawn() {
-//
-// }
-//
-// void LevelA::restart() {
-//
-// }

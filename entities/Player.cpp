@@ -41,16 +41,17 @@ void Player::handleMovement() {
     if (IsKeyDown(KEY_D)) moveRight();
     normalizeVelocity();
 }
-void Player::update(float deltaTime) {
-    // if (!isAlive()) return;
-    // if (mWeapon) mWeapon->update(deltaTime);
-    // if (getAnimation() == ATTACK) resetVelocity();
-    // else handleMovement();
-    //
-    // move(deltaTime);
-    // animate(deltaTime);
-}
 
+bool Player::isDescendingStairs(Vector2 staircaseTopLeft, Vector2 staircaseBottomRight) const {
+    if (!isAlive()) return false;
+    if (getPosition().x >= staircaseTopLeft.x && getPosition().x <= staircaseBottomRight.x) {
+        if (getPosition().y <= staircaseBottomRight.y && getPosition().y >= staircaseTopLeft.y) {
+            return true;
+        }
+    }
+    return false;
+}
+void Player::update(float deltaTime) {}
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
     increaseHealth(0.015);

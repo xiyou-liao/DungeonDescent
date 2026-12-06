@@ -55,6 +55,7 @@ public:
     void resetCooldowns();
 
     void prepareForLevel(Vector2 spawnPosition);
+    bool isDescendingStairs(Vector2 staircaseTopLeft, Vector2 staircaseBottomRight) const;
   //  Inventory& getInventory();
 private:
     Weapon* mWeapon = nullptr;
