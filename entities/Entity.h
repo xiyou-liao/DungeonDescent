@@ -57,6 +57,7 @@ public:
     void moveRight();
     void moveDown();
     void deactivate();
+    void activate();
 
     void displayCollider();
     Rectangle getCollider() const;

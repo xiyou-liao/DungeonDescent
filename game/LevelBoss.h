@@ -27,6 +27,7 @@ public:
 private:
     Texture2D bossArenaTexture = LoadTexture("assets/backgrounds/bossArena.png");
     Texture2D missileTexture = LoadTexture("assets/sprites/missile.png");
+    Texture2D crystalTexture = LoadTexture("assets/sprites/chaosCrystal.png");
     Vector2 mArenaTopLeft = {200.0f, 310.0f};
     Vector2 mArenaBottomRight = {1300.0f, 890.0f};
 
@@ -35,6 +36,10 @@ private:
     std::vector<Missile*> mMissiles;
     float mMissileCooldown = 8.0f;
     float mMissileTimer = 0.0f;
+
+    float mCrystalTimer = 0.0f;
+    float mCrystalMaxTimer = 15.0f; //how long the player can hit it
+    float mCrystalCooldown = 10.0f; //how long the crystal disappears
 
 };
 

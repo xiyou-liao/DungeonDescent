@@ -11,6 +11,7 @@
 #include "../entities/GymTroll.h"
 #include "../entities/MagicLich.h"
 #include "../entities/Missile.h"
+#include "../entities/ChaosCrystal.h"
 
 
 struct GameState {

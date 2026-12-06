@@ -2,15 +2,15 @@
 // Created by xiyou on 12/5/2026.
 //
 
-#ifndef SYSTEMAI_H
-#define SYSTEMAI_H
+#ifndef CHAOSCRYSTAL_H
+#define CHAOSCRYSTAL_H
 
 #include "Enemy.h"
 
-class SystemAI : public Enemy {
+class ChaosCrystal : public Enemy {
 public:
     //SystemAI(Vector2 position, Vector2 scale, const char* textureFilePath);
-    SystemAI(
+    ChaosCrystal(
         Vector2 position,
         Vector2 scale,
         float maxHealth,
@@ -22,14 +22,11 @@ public:
     // void update(float deltaTime) override;
 
     void attack(Player* target) override;
-    ~SystemAI();
+    ~ChaosCrystal();
     //void useConsumable(int itemID);
     void AIActivate(Player* target, float deltaTime) override;
-    void shootProjectile(float deltaTime);
     //  Inventory& getInventory();
 private:
-    float mLerpFactor = 2.0f;
-    Texture2D mProjectile = LoadTexture("assets/sprites/bossProjectiles");
-
+    Texture2D mChaosCrystalTexture = LoadTexture("assets/sprites/chaosCrystal.png");
 };
 #endif //SYSTEMAI_H

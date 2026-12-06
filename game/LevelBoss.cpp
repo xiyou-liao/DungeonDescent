@@ -26,21 +26,21 @@ void LevelBoss::initialize(){
     mGameState.nextSceneID = NO_SCENE;
 
     mGameState.player->prepareForLevel({750, 830});
-    // Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
-    // mGameState.player->equipWeapon(chosenWeapon);
-    //
-    // srand(static_cast<unsigned int>(time(nullptr)));
-    // spawnCodingGoblin(45, &codingGoblinTexture);
-    // spawnGymTroll(15, &gymTrollTexture);
-    // spawnMagicLich(5, &magicLichTexture);
+
+    Vector2 crystalPosition = {
+        (mArenaTopLeft.x - mArenaBottomRight.x) / 2.0f,
+        (mArenaTopLeft.y - mArenaBottomRight.y) / 2.0f
+    };
+    ChaosCrystal* chaosCrystal = new ChaosCrystal(
+        crystalPosition, {200.0f, 200.0f}, 10000.0f, 1000000.0f, 0.0f, &crystalTexture, {1, 1}
+    );
+    mGameState.enemies.push_back(chaosCrystal);
 }
 
 void LevelBoss::update(float deltaTime){
     if (mGameState.player != nullptr) {
         mGameState.player->update(deltaTime, mArenaTopLeft, mArenaBottomRight);
     }
-
-
 
     mMissileTimer += deltaTime;
 
@@ -49,10 +49,6 @@ void LevelBoss::update(float deltaTime){
         shootMissiles();
         mMissileTimer = 0.0f;
     }
-    // for (Enemy* enemy : mGameState.enemies) {
-    //     if (enemy) enemy->update(deltaTime);
-    // }
-    // Update and remove missiles
     for (size_t i = 0; i < mMissiles.size(); i++) {
         Missile* missile = mMissiles[i];
         if (!missile->isActive()) continue;
@@ -62,6 +58,12 @@ void LevelBoss::update(float deltaTime){
             missile->deactivate();
         }
     }
+
+    mCrystalTimer += deltaTime;
+    Enemy* crystal = mGameState.enemies[0];
+    if (mCrystalTimer <= mCrystalMaxTimer) {
+        crystal->activate();
+    }else crystal->deactivate();
 }
 
 void LevelBoss::shootMissiles() {
@@ -69,7 +71,7 @@ void LevelBoss::shootMissiles() {
     int maxY = static_cast<int>(mArenaBottomRight.y);
 
 
-    for (int i = 0; i < 5; i++) {
+    for (int i = 0; i < 7; i++) {
         float missileY = minY + rand() % (maxY - minY + 1);
         Vector2 spawnPosition = {mArenaTopLeft.x, missileY};
         Missile* missile = new Missile(
@@ -95,6 +97,9 @@ void LevelBoss::render(){
     mGameState.player->render();
     for (Missile* missile : mMissiles) {
         missile->render();
+    }
+    for (Enemy* enemy : mGameState.enemies) {
+        enemy->render();
     }
 
 }

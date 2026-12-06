@@ -36,9 +36,9 @@ void ChooseWeapon::update(float deltaTime){
 void ChooseWeapon::render(){
    Vector2 scale = {static_cast<float>(SCREEN_WIDTH), static_cast<float>(SCREEN_HEIGHT)};
    renderObject(&weaponsMenuTexture, &ORIGIN, &scale);
-   renderWeaponStats(205, 575, 250, 100, 45, "Fire Storm");
-   renderWeaponStats(610, 575, 200, 150, 67.5, "Frost Shock");
-   renderWeaponStats(1015, 575, 150, 170, 120, "Lightning Chain");
+   renderWeaponStats(205, 575, 300, 100, 45, "Fire Storm");
+   renderWeaponStats(610, 575, 350, 150, 67.5, "Frost Shock");
+   renderWeaponStats(1015, 575, 270, 170, 120, "Lightning Chain");
 
    Rectangle selectionArea = {};
    switch (mGameState.selectedWeapon) {

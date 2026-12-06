@@ -89,6 +89,7 @@ void Entity::setVelocity(Vector2 velocity) {
 void Entity::setSpeed(float newSpeed) {mSpeed = newSpeed;}
 
 void Entity::deactivate() {mEntityStatus = INACTIVE;}
+void Entity::activate() {mEntityStatus = ACTIVE;}
 
 Entity::Entity() :
     mPosition{ 0.0f, 0.0f },

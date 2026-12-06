@@ -61,7 +61,7 @@ Weapon* createWeapon(WeaponID id) {
         WeaponTextures& textures = getWeaponTextures(id);
         return new FireSword(
             "Fire Sword",
-            250.0f,
+            300.0f,
             &textures.singleTexture,
             &textures.combinedTexture,
             100.0f,
@@ -72,7 +72,7 @@ Weapon* createWeapon(WeaponID id) {
         WeaponTextures& textures = getWeaponTextures(id);
         return new FrostScythe(
             "Frost Scythe",
-            200.0f,
+            350.0f,
             &textures.singleTexture,
             &textures.combinedTexture,
             150.0f,
@@ -84,7 +84,7 @@ Weapon* createWeapon(WeaponID id) {
 
         return new LightningFlail(
             "Lightning Flail",
-            150.0f,
+            270.0f,
             &textures.singleTexture,
             &textures.combinedTexture,
             170.0f,
