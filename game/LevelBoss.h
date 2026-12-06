@@ -1,0 +1,8 @@
+//
+// Created by xiyou on 12/5/2026.
+//
+
+#ifndef FINALPROJECT_LEVELBOSS_H
+#define FINALPROJECT_LEVELBOSS_H
+
+#endif //FINALPROJECT_LEVELBOSS_H

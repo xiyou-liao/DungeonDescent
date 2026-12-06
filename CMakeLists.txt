@@ -53,6 +53,7 @@ add_executable(finalProject
         game/Tutorial.cpp
         game/LevelB.h
         game/LevelB.cpp
+        game/LevelBoss.h
 )
 
 target_include_directories(finalProject PRIVATE

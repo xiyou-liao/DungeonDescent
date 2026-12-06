@@ -17,6 +17,7 @@ LevelB::~LevelB() {
     UnloadTexture(codingGoblinTexture);
     UnloadTexture(gymTrollTexture);
     UnloadTexture(magicLichTexture);
+    UnloadTexture(chaosCrystalTexture);
 }
 
 void LevelB::initialize(){
@@ -26,7 +27,7 @@ void LevelB::initialize(){
     mGameState.map = new Map(
         50, 50,
         mLevelData,
-        "assets/backgrounds/dungeonRuinsTiles.png",
+        "assets/backgrounds/dungeonDarkTiles.png",
         TILE_DIMENSION,
         14, 11,
         mOrigin
@@ -43,14 +44,14 @@ void LevelB::initialize(){
         rightTile.x + TILE_DIMENSION / 2.0f,
         rightTile.y + TILE_DIMENSION / 2.0f
     };
-    mGameState.player->prepareForLevel(mGameState.map->getCoords(7,7));
+    mGameState.player->prepareForLevel(mGameState.map->getCoords(43,26));
     // Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
     // mGameState.player->equipWeapon(chosenWeapon);
 
-    // srand(static_cast<unsigned int>(time(nullptr)));
-    // spawnCodingGoblin(80, &codingGoblinTexture);
-    // spawnGymTroll(17, &gymTrollTexture);
-    // spawnMagicLich(5, &magicLichTexture);
+    srand(static_cast<unsigned int>(time(nullptr)));
+    spawnCodingGoblin(45, &codingGoblinTexture);
+    spawnGymTroll(15, &gymTrollTexture);
+    spawnMagicLich(5, &magicLichTexture);
 }
 
 void LevelB::update(float deltaTime){
@@ -62,14 +63,23 @@ void LevelB::update(float deltaTime){
         if (enemy) enemy->update(deltaTime, mGameState.map);
     }
 
-    // if (mGameState.player->isDescendingStairs(mStaircaseTopLeft, mStaircaseBottomRight)) {
-    //     mGameState.nextSceneID = LEVEL_B;
-    // }
+    if (mGameState.player != nullptr) {
+        Vector2 crystalPosition = mGameState.map->getCoords(6, 24);
+
+        float distance = GetLength(mGameState.player->getPosition() - crystalPosition);
+
+        if (distance <= 40.0f) {
+            std::cout << "CRYSTAL ACQUIRED" << std::endl;
+        }
+    }
 }
 
 void LevelB::render(){
     ClearBackground(ColorFromHex(mBGColourHexCode));
     mGameState.map->render();
+    Vector2 crystalPosition = mGameState.map->getCoords(6, 24);
+    Vector2 crystalScale = {200.0f, 200.0f};
+    renderObject(&chaosCrystalTexture, &crystalPosition, &crystalScale);
 
     for (size_t i = 0; i<mGameState.enemies.size(); i++) {
         if (mGameState.enemies[i] == nullptr) continue;

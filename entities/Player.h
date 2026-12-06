@@ -68,7 +68,7 @@ private:
 
     float QCooldown = 30.0f;
     float mQCooldownRemaining = 0.0f;
-    float mQHealthIncrease = 300.0f;
+    float mQHealthIncrease = 600.0f;
 
     float mCoinBag = 0.0f;
 
