@@ -22,6 +22,7 @@ public:
     ~CodingGoblin();
     //void useConsumable(int itemID);
     void AIActivate(Player* target, float deltaTime) override;
+
     //  Inventory& getInventory();
 private:
     float mLerpFactor = 2.0f;

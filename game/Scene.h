@@ -10,6 +10,7 @@
 #include "../entities/Enemy.h"
 #include "../entities/GymTroll.h"
 #include "../entities/MagicLich.h"
+#include "../entities/Missile.h"
 
 
 struct GameState {

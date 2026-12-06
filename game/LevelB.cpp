@@ -49,8 +49,8 @@ void LevelB::initialize(){
     // mGameState.player->equipWeapon(chosenWeapon);
 
     srand(static_cast<unsigned int>(time(nullptr)));
-    spawnCodingGoblin(45, &codingGoblinTexture);
-    spawnGymTroll(15, &gymTrollTexture);
+    spawnCodingGoblin(30, &codingGoblinTexture);
+    spawnGymTroll(8, &gymTrollTexture);
     spawnMagicLich(5, &magicLichTexture);
 }
 
@@ -69,9 +69,10 @@ void LevelB::update(float deltaTime){
         float distance = GetLength(mGameState.player->getPosition() - crystalPosition);
 
         if (distance <= 40.0f) {
-            std::cout << "CRYSTAL ACQUIRED" << std::endl;
+            isCrystalAcquired = true;
         }
     }
+    if (isCrystalAcquired) mGameState.nextSceneID = LEVEL_BOSS;
 }
 
 void LevelB::render(){
@@ -79,7 +80,7 @@ void LevelB::render(){
     mGameState.map->render();
     Vector2 crystalPosition = mGameState.map->getCoords(6, 24);
     Vector2 crystalScale = {200.0f, 200.0f};
-    renderObject(&chaosCrystalTexture, &crystalPosition, &crystalScale);
+    if (!isCrystalAcquired) renderObject(&chaosCrystalTexture, &crystalPosition, &crystalScale);
 
     for (size_t i = 0; i<mGameState.enemies.size(); i++) {
         if (mGameState.enemies[i] == nullptr) continue;

@@ -21,8 +21,11 @@
 #include "game/Intro.h"
 #include "game/Tutorial.h"
 #include "game/ChooseWeapon.h"
+#include "game/LevelBoss.h"
 #include <cstdlib>
 #include <ctime>
+
+
 
 
 using namespace std;
@@ -134,6 +137,8 @@ void initialize() {
     loadConsumableTextures();
     playerTexture = LoadTexture("assets/sprites/player.png");
 
+    srand(static_cast<unsigned int>(time(nullptr)));
+
     gPlayer = new Player(
            {0.0f, 0.0f},
            {80.0f, 80.0f},
@@ -149,6 +154,7 @@ void initialize() {
     gLevels[INTRO] = new Intro(ORIGIN, "#000000");
     gLevels[TUTORIAL] = new Tutorial(ORIGIN, "#000000");
     gLevels[LEVEL_B] = new LevelB(ORIGIN, "#000000");
+    gLevels[LEVEL_BOSS] = new LevelBoss(ORIGIN, "#000000");
 
     switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
@@ -225,7 +231,7 @@ void render() {
 
     if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]
         || gCurrentScene == gLevels[TITLE_SCREEN] || gCurrentScene == gLevels[INTRO]
-        || gCurrentScene == gLevels[TUTORIAL]) {
+        || gCurrentScene == gLevels[TUTORIAL] || gCurrentScene == gLevels[LEVEL_BOSS]) {
         gCurrentScene->render();
     }else {
         BeginMode2D(gCamera);

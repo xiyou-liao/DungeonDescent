@@ -54,6 +54,11 @@ add_executable(finalProject
         game/LevelB.h
         game/LevelB.cpp
         game/LevelBoss.h
+        entities/SystemAI.h
+        entities/SystemAI.cpp
+        game/LevelBoss.cpp
+        entities/Missile.h
+        entities/Missile.cpp
 )
 
 target_include_directories(finalProject PRIVATE

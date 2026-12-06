@@ -32,12 +32,13 @@ public:
 
     void setTarget(Player* tar);
     virtual void attack(Player* target) = 0;
-    void takeDamage(float damage);
-    void freeze(float duration);
+   // virtual void takeDamage(float damage);
+    virtual void freeze(float duration);
 
-    void knockback(Vector2 sourcePosition, float speed, float duration);
+    virtual void knockback(Vector2 sourcePosition, float speed, float duration);
 
    float getLoot() const;
+    void render() override;
 
 protected:
     AIState getAIState() const;

@@ -34,6 +34,7 @@ public:
     float getHealth() const;
     float getMaxHealth() const;
     Direction getDirection() const;
+    Vector2 getScale() const;
     void setDirection(Direction dir);
     void setDirection(Vector2 dir);
     void setSpeed(float newSpeed);
@@ -42,6 +43,7 @@ public:
     void setPosition(Vector2 newPosition);
 
     void move(float deltaTime);
+    void move(float deltaTime, Vector2 topLeft, Vector2 bottomRight);
     void move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities);
     bool isCollidingWithAnything(Map* map, const std::vector<Entity*>& collidableEntities) const;
   //  void normalizeMovement() { Normalize(&mMovement); }
@@ -54,6 +56,7 @@ public:
     void moveLeft();
     void moveRight();
     void moveDown();
+    void deactivate();
 
     void displayCollider();
     Rectangle getCollider() const;

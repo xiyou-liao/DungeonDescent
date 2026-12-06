@@ -8,6 +8,38 @@ void Entity::move(float deltaTime) {
     mPosition.y += mVelocity.y * deltaTime;
 }
 
+void Entity::move(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
+    resetColliderFlags();
+
+    float previousX = mPosition.x;
+    mPosition.x += mVelocity.x * deltaTime;
+
+    Rectangle collider = getCollider();
+
+    if (collider.x < topLeft.x || collider.x + collider.width > bottomRight.x) {
+
+        if (mVelocity.x > 0.0f) mIsCollidingRight = true;
+        else if (mVelocity.x < 0.0f) mIsCollidingLeft = true;
+
+        mPosition.x = previousX;
+        mVelocity.x = 0.0f;
+    }
+
+    float previousY = mPosition.y;
+    mPosition.y += mVelocity.y * deltaTime;
+
+    collider = getCollider();
+
+    if (collider.y < topLeft.y || collider.y + collider.height > bottomRight.y) {
+
+        if (mVelocity.y > 0.0f) mIsCollidingBottom = true;
+        else if (mVelocity.y < 0.0f) mIsCollidingTop = true;
+
+        mPosition.y = previousY;
+        mVelocity.y = 0.0f;
+    }
+}
+
 void Entity::move(float deltaTime, Map* map, const std::vector<Entity*>& collidableEntities) {
     resetColliderFlags();
 
@@ -55,6 +87,8 @@ void Entity::setVelocity(Vector2 velocity) {
     mVelocity = velocity;
 }
 void Entity::setSpeed(float newSpeed) {mSpeed = newSpeed;}
+
+void Entity::deactivate() {mEntityStatus = INACTIVE;}
 
 Entity::Entity() :
     mPosition{ 0.0f, 0.0f },
@@ -175,8 +209,8 @@ void Entity::render() {
         textureArea, destinationArea, originOffset,
         0.0f, mTint
     );
-    DrawText(TextFormat("%.0f", mHealth), mPosition.x,
-        mPosition.y - mScale.y /2.0f, 15, RED);
+    // DrawText(TextFormat("%.0f", mHealth), mPosition.x,
+    //     mPosition.y - mScale.y /2.0f, 15, RED);
     //uncomment to see collision boxes for entities
     //displayCollider();
 }
@@ -242,6 +276,8 @@ void Entity::setAnimation(AnimationType animation) {
 AnimationType Entity::getAnimation() const {
     return mAnimation;
 }
+
+Vector2 Entity::getScale() const {return mScale;}
 
 void Entity::checkCollisionY(const std::vector<Entity*>& collidableEntities){
     for (size_t i = 0; i<collidableEntities.size(); i++) {

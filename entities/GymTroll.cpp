@@ -41,7 +41,7 @@ void GymTroll::AIActivate(Player* target, float deltaTime) {
     if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
 
     float attackRange = 75.0f;
-    float distance = Vector2Distance(getPosition(), target->getPosition());
+    float distance = GetLength(getPosition() - target->getPosition());
     Vector2 positionDifference = target->getPosition() - getPosition();
     switch (getAIState()) {
         case IDLE:

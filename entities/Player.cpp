@@ -51,7 +51,9 @@ bool Player::isDescendingStairs(Vector2 staircaseTopLeft, Vector2 staircaseBotto
     }
     return false;
 }
-void Player::update(float deltaTime) {}
+void Player::update(float deltaTime) {
+
+}
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!isAlive()) return;
     increaseHealth(0.015);
@@ -83,7 +85,33 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     move(deltaTime, map, collidableEntities);
     animate(deltaTime);
 }
+void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
+    if (!isAlive()) return;
+    if (!isAlive()) return;
+    increaseHealth(0.015);
+    if (hasEffect(POISON)) decreaseHealth(getEffectMultiplier(POISON));
+    if (mWeapon) mWeapon->update(deltaTime);
+    if (mWeapon && mWeapon->isDoingMovementAbility()) {
+        resetVelocity();
+        return;
+    }
+    handleMovement();
+    mRTimeRemaining -= deltaTime;
+    if (mRTimeRemaining <= 0.0f) {
+        mRTimeRemaining = 0.0f;
+        setSpeed(DEFAULT_SPEED);
+    }
+    mRCooldownRemaining -= deltaTime;
+    if (mRCooldownRemaining <= 0.0f) mRCooldownRemaining = 0.0f;
 
+    mQCooldownRemaining -= deltaTime;
+    if (mQCooldownRemaining <= 0.0f) mQCooldownRemaining = 0.0f;
+
+    updateEffects(deltaTime);
+
+    move(deltaTime, topLeft, bottomRight);
+    animate(deltaTime);
+}
 void Player::updateEffects(float deltaTime) {
     for (size_t i = 0; i < mActiveEffects.size();) {
         mActiveEffects[i].timeRemaining -= deltaTime;
@@ -217,6 +245,10 @@ void Player::useAbilityQ() { //maybe screen flashes green for a bit
 }
 void Player::render() {
     Entity::render();
+
+    DrawText(TextFormat("%.0f", getHealth()), getPosition().x,
+        getPosition().y - getScale().y /2.0f, 15, RED);
+
     if (isAlive() && mWeapon) mWeapon->render();
 }
 

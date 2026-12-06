@@ -17,6 +17,13 @@ Enemy::Enemy(
 
 Enemy::~Enemy() {}
 
+void Enemy::render() {
+    if (!isActive()) return;
+    Entity::render();
+    DrawText(TextFormat("%.0f", getHealth()), getPosition().x,
+        getPosition().y - getScale().y /2.0f, 15, RED);
+}
+
 void Enemy::update(float deltaTime) {
     if (!isAlive()) return;
 
@@ -29,6 +36,7 @@ void Enemy::update(float deltaTime) {
     move(deltaTime);
     animate(deltaTime);
 }
+
 void Enemy::update(float deltaTime, Map* map) {
     if (!isAlive()) return;
 

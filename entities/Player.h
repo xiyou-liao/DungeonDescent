@@ -19,6 +19,7 @@ public:
         Vector2 spriteSheetDimensions
     );
     void update(float deltaTime) override;
+    void update(float deltaTime, Vector2 topLeft, Vector2 bottomRight);
     void update(float deltaTime, const std::vector<Enemy*>& enemies, Map* map);
     void handleMovement();
     void handleAttack(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
@@ -68,7 +69,7 @@ private:
 
     float QCooldown = 30.0f;
     float mQCooldownRemaining = 0.0f;
-    float mQHealthIncrease = 600.0f;
+    float mQHealthIncrease = 1500.0f;
 
     float mCoinBag = 0.0f;
 
