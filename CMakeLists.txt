@@ -67,6 +67,8 @@ add_executable(finalProject
         game/Lose.cpp
         game/CharacterIntro.h
         game/CharacterIntro.cpp
+        shaders/ShaderProgram.h
+        shaders/ShaderProgram.cpp
 )
 
 target_include_directories(finalProject PRIVATE

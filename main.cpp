@@ -25,11 +25,14 @@
 #include "game/VillainSpeech.h"
 #include "game/Win.h"
 #include "game/Lose.h"
+#include "game/CharacterIntro.h"
+
+#include "shaders/ShaderProgram.h"
 
 #include <cstdlib>
 #include <ctime>
 
-#include "game/CharacterIntro.h"
+
 
 
 using namespace std;
@@ -48,6 +51,8 @@ std::map<SceneID, Scene*> gLevels = {};
 Player* gPlayer = nullptr;
 Texture2D playerTexture = {};
 
+ShaderProgram gShader;
+Vector2 gLightPosition = {0.0f, 0.0f};
 // Function Declarations
 void switchToScene(Scene* scene);
 void openStore();
@@ -145,6 +150,8 @@ void closeTutorial() {
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
     InitAudioDevice();
+
+    gShader.load("shaders/vertex.glsl", "shaders/fragment.glsl");
 
     loadWeaponTextures();
     loadConsumableTextures();
@@ -251,6 +258,21 @@ void render() {
     BeginDrawing();
     ClearBackground(ColorFromHex(gCurrentScene->getBGColourHexCode()));
 
+    Player* player = gCurrentScene->getState().player;
+
+    bool isAbleToHaveShaders =
+        gCurrentScene == gLevels[LEVEL_A] ||
+        gCurrentScene == gLevels[LEVEL_B] ||
+        gCurrentScene == gLevels[LEVEL_BOSS];
+
+    bool isBlind = isAbleToHaveShaders && player != nullptr && player->hasEffect(BLINDNESS);
+
+    if (isBlind) {
+        gLightPosition = player->getPosition();
+        gShader.setVector2("lightPosition", gLightPosition);
+        gShader.begin();
+    }
+
     if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]
         || gCurrentScene == gLevels[TITLE_SCREEN] || gCurrentScene == gLevels[INTRO]
         || gCurrentScene == gLevels[TUTORIAL] || gCurrentScene == gLevels[LEVEL_BOSS]
@@ -262,30 +284,21 @@ void render() {
         gCurrentScene->render();
         EndMode2D();
     }
-    if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE] &&
-        gCurrentScene != gLevels[TITLE_SCREEN] && gCurrentScene != gLevels[INTRO] &&
-        gCurrentScene != gLevels[TUTORIAL] && gCurrentScene != gLevels[VILLAIN_SPEECH] &&
-        gCurrentScene != gLevels[WIN] && gCurrentScene != gLevels[LOSE] &&
-        gCurrentScene != gLevels[CHARACTER_INTRO]) {
-        if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
-            DrawRectangle(
-                0, 0,
-                SCREEN_WIDTH, SCREEN_HEIGHT,
-                Fade(BLACK, 0.85f)
-            );
-        }//replace with a shader later
-
+    if (isBlind) {
+        gShader.end();
+    }
+    if (isAbleToHaveShaders) {
         gCurrentScene->getState().player->renderWeaponStatus();
         gCurrentScene->getState().player->renderPlayerStatus();
         gCurrentScene->getState().player->renderInventory();
         gCurrentScene->getState().player->renderEffects();
         DrawText("Press H for tutorial", 800, 900, 30, BLACK);
+
     }
 
     EndDrawing();
 
 }
-
 
 void shutdown() {
     for (std::pair<const SceneID, Scene*>& entry : gLevels) {
@@ -299,6 +312,8 @@ void shutdown() {
     UnloadTexture(playerTexture);
     unloadWeaponTextures();
     unloadConsumableTextures();
+
+    gShader.unload();
 
     CloseAudioDevice();
     CloseWindow();
