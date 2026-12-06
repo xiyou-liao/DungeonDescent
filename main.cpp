@@ -23,11 +23,13 @@
 #include "game/ChooseWeapon.h"
 #include "game/LevelBoss.h"
 #include "game/VillainSpeech.h"
+#include "game/Win.h"
+#include "game/Lose.h"
 
 #include <cstdlib>
 #include <ctime>
 
-
+#include "game/CharacterIntro.h"
 
 
 using namespace std;
@@ -96,7 +98,8 @@ void switchToScene(Scene* scene){
 void openStore() {
     if (gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN] ||
         gCurrentScene == gLevels[TUTORIAL] || gCurrentScene == gLevels[INTRO] ||
-        gCurrentScene == gLevels[VILLAIN_SPEECH]) return;
+        gCurrentScene == gLevels[VILLAIN_SPEECH] || gCurrentScene == gLevels[WIN] ||
+        gCurrentScene == gLevels[LOSE] || gCurrentScene == gLevels[CHARACTER_INTRO]) return;
     gPreviousScene = gCurrentScene;
     gCurrentScene = gLevels[STORE];
     gCurrentScene->getState().player = gPlayer;
@@ -116,7 +119,10 @@ void openTutorial() {
        gCurrentScene == gLevels[TUTORIAL] ||
        gCurrentScene == gLevels[INTRO] ||
        gCurrentScene == gLevels[STORE] ||
-       gCurrentScene == gLevels[VILLAIN_SPEECH]) return;
+       gCurrentScene == gLevels[VILLAIN_SPEECH] ||
+       gCurrentScene == gLevels[WIN] ||
+       gCurrentScene == gLevels[LOSE] ||
+       gCurrentScene == gLevels[CHARACTER_INTRO]) return;
 
     gPreviousScene = gCurrentScene;
     gCurrentScene = gLevels[TUTORIAL];
@@ -163,6 +169,10 @@ void initialize() {
     gLevels[LEVEL_B] = new LevelB(ORIGIN, "#000000");
     gLevels[LEVEL_BOSS] = new LevelBoss(ORIGIN, "#000000");
     gLevels[VILLAIN_SPEECH] = new VillainSpeech(ORIGIN, "#000000");
+    gLevels[WIN] = new Win(ORIGIN, "#000000");
+    gLevels[LOSE] = new Lose(ORIGIN, "#000000");
+    gLevels[CHARACTER_INTRO] = new CharacterIntro(ORIGIN, "#000000");
+
 
     switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
@@ -244,7 +254,8 @@ void render() {
     if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]
         || gCurrentScene == gLevels[TITLE_SCREEN] || gCurrentScene == gLevels[INTRO]
         || gCurrentScene == gLevels[TUTORIAL] || gCurrentScene == gLevels[LEVEL_BOSS]
-        || gCurrentScene == gLevels[VILLAIN_SPEECH]) {
+        || gCurrentScene == gLevels[VILLAIN_SPEECH] || gCurrentScene == gLevels[WIN] ||
+        gCurrentScene == gLevels[LOSE] || gCurrentScene == gLevels[CHARACTER_INTRO]) {
         gCurrentScene->render();
     }else {
         BeginMode2D(gCamera);
@@ -253,7 +264,9 @@ void render() {
     }
     if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE] &&
         gCurrentScene != gLevels[TITLE_SCREEN] && gCurrentScene != gLevels[INTRO] &&
-        gCurrentScene != gLevels[TUTORIAL] && gCurrentScene != gLevels[VILLAIN_SPEECH]) {
+        gCurrentScene != gLevels[TUTORIAL] && gCurrentScene != gLevels[VILLAIN_SPEECH] &&
+        gCurrentScene != gLevels[WIN] && gCurrentScene != gLevels[LOSE] &&
+        gCurrentScene != gLevels[CHARACTER_INTRO]) {
         if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
             DrawRectangle(
                 0, 0,

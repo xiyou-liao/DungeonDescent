@@ -31,6 +31,8 @@ private:
     Vector2 mStaircaseTopLeft = {};
     Vector2 mStaircaseBottomRight = {};
 
+    Music mBGM = {};
+
     bool isCrystalAcquired = false;
 
     unsigned int mLevelData[50 * 50] = {

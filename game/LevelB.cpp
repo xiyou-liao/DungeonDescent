@@ -18,10 +18,18 @@ LevelB::~LevelB() {
     UnloadTexture(gymTrollTexture);
     UnloadTexture(magicLichTexture);
     UnloadTexture(chaosCrystalTexture);
+
+    UnloadMusicStream(mBGM);
 }
 
 void LevelB::initialize(){
     mGameState.nextSceneID = NO_SCENE;
+    //credit to Kevin MacLeod's Malicious
+    mBGM = LoadMusicStream("assets/audio/Malicious.mp3");
+    mBGM.looping = true;
+    SetMusicVolume(mBGM, 0.5f);
+    PlayMusicStream(mBGM);
+
 
     //Map
     mGameState.map = new Map(
@@ -55,6 +63,8 @@ void LevelB::initialize(){
 }
 
 void LevelB::update(float deltaTime){
+    UpdateMusicStream(mBGM);
+
     if (mGameState.player != nullptr) {
         mGameState.player->update(deltaTime, mGameState.enemies, mGameState.map);
     }

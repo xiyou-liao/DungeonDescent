@@ -28,7 +28,7 @@ void ChooseWeapon::update(float deltaTime){
    }
    if (mGameState.selectedWeapon != NO_WEAPON){
       if (IsKeyPressed(KEY_ENTER)) {
-         mGameState.nextSceneID = LEVEL_A;
+         mGameState.nextSceneID = CHARACTER_INTRO;
       }
    }
 }

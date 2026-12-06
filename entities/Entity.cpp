@@ -219,6 +219,28 @@ void Entity::render() {
     //displayCollider();
 }
 
+void Entity::renderHealthBar(Vector2 position, Vector2 size, Color color) const {
+    float healthPercentage = getHealth() / getMaxHealth();
+    //entire health bar
+    DrawRectangle(
+        position.x, position.y,
+        size.x, size.y,
+        DARKGRAY
+    );
+    //remaining health
+    DrawRectangle(
+        position.x, position.y,
+        size.x * healthPercentage, size.y,
+        color
+    );
+
+    DrawRectangleLines(
+        position.x, position.y,
+        size.x, size.y,
+        WHITE
+    );
+}
+
 void Entity::resetVelocity() {
     mVelocity = {0.0f, 0.0f};
 }

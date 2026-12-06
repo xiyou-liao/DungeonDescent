@@ -19,6 +19,8 @@ public:
     void update(float deltaTime) override;
 
     void shootMissiles();
+    Vector2 getRandomPosition();
+    void spawnEnemies();
 
     void render() override;
     void shutdown() override;
@@ -31,6 +33,8 @@ private:
     Texture2D codingGoblinTexture = LoadTexture("assets/sprites/codingGoblin.png");
     Texture2D gymTrollTexture = LoadTexture("assets/sprites/gymTroll.png");
     Texture2D magicLichTexture = LoadTexture("assets/sprites/magicLich.png");
+    Music mBGM = {};
+
     Vector2 mArenaTopLeft = {200.0f, 310.0f};
     Vector2 mArenaBottomRight = {1300.0f, 890.0f};
 

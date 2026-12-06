@@ -63,6 +63,10 @@ add_executable(finalProject
         game/VillainSpeech.cpp
         game/Win.h
         game/Win.cpp
+        game/Lose.h
+        game/Lose.cpp
+        game/CharacterIntro.h
+        game/CharacterIntro.cpp
 )
 
 target_include_directories(finalProject PRIVATE

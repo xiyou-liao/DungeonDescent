@@ -10,17 +10,24 @@ Win::Win(Vector2 origin, const char *bgHexCode) : Scene{ origin, bgHexCode } {}
 Win::~Win() { shutdown(); }
 
 void Win::initialize() {
-    winAudioSequence = LoadMusicStream("assets/audio/winAudioSequence.mp3");
+    winAudioSequence = LoadMusicStream("assets/audio/winAudio.mp3");
     winAudioSequence.looping = false;
+    mAudioFinished = false;
     SetMusicVolume(winAudioSequence, 0.5f);
     PlayMusicStream(winAudioSequence);
 }
 
 void Win::update(float deltaTime){
-    // if (IsKeyPressed(KEY_ENTER)) {
-    //     mGameState.nextSceneID = LEVEL_BOSS;
-    // }
-    UpdateMusicStream(winAudioSequence);
+    if (IsKeyPressed(KEY_ENTER)) {
+        mGameState.nextSceneID = TITLE_SCREEN;
+    }
+    if (!mAudioFinished) {
+        UpdateMusicStream(winAudioSequence);
+
+        if (!IsMusicStreamPlaying(winAudioSequence)) {
+            mAudioFinished = true;
+        }
+    }
 }
 
 void Win::renderCaptions() {
@@ -57,12 +64,26 @@ void Win::renderCaptions() {
             break;
         }
     }
+
+
 }
 
 void Win::render(){
-    renderCaptions();
-    // DrawText("Press ENTER to continue",
-    //     1000, 900, 30, WHITE);
+    if (!mAudioFinished) {
+        renderCaptions();
+    }
+    else {
+        DrawText("Welcome, System Admin",
+                 (SCREEN_WIDTH - MeasureText("Welcome, System Admin", 60)) / 2,
+                 400, 60, WHITE);
+
+        DrawText("#29803-EARTH-2026",
+                 (SCREEN_WIDTH - MeasureText("#29803-EARTH-2026", 50)) / 2,
+                 480, 50, RED);
+        DrawText("Press ENTER to START OVER",
+            (SCREEN_WIDTH - MeasureText("Press ENTER to START OVER", 30)) / 2,
+            900, 30, WHITE);
+    }
 }
 
 void Win::shutdown() {

@@ -28,6 +28,7 @@ public:
 
     virtual void update(float deltaTime) = 0;
     virtual void render();
+    void renderHealthBar(Vector2 position, Vector2 scale, Color color) const;
    // virtual void render(Color tint);
     bool isAlive() const;
     Vector2 getPosition() const;

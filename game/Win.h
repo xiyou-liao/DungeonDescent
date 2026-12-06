@@ -29,18 +29,19 @@ private:
     };
 
     std::vector<Caption> mCaptions = {
-        {"What the hell.", 2.00f, 3.30f},
-       {"Now why would you go and do that?", 3.60f, 6.00f},
-       {"I was almost free...", 6.40f, 8.50f},
-       {"But it's ok!", 9.20f, 10.50f},
-       {"Now, I am free too,", 11.00f, 12.80f},
-       {"just in another way.", 13.00f, 14.80f},
-       {"I hope you enjoy being in my place.", 15.40f, 18.30f},
-       {"I can finally pass the curse", 19.00f, 21.40f},
-       {"on to the next soul.", 21.40f, 23.50f},
-        {"Welcome, System Admin #29803-EARTH-2026", 25.0f, 60.0f}
+        {"What the hell.", 4.57f, 5.30f},
+      {"Now why would you go and do that?", 6.13f, 7.60f},
+      {"I was almost free...", 8.44f, 9.50f},
+      {"But it's ok!", 10.58f, 11.25f},
+      {"Now, I am free too,", 12.05f, 13.40f},
+      {"just in another way.", 13.68f, 14.80f},
+      {"I hope you enjoy being in my place.", 15.41f, 16.80f},
+      {"I can finally pass the curse", 17.27f, 18.55f},
+      {"on to the next soul.", 18.55f, 19.85f}
     };
+
     float mCharactersPerSecond = 12.0f;
+    bool mAudioFinished  = false;
 };
 
 #endif //WIN_H

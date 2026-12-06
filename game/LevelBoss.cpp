@@ -20,10 +20,15 @@ LevelBoss::~LevelBoss() {
     UnloadTexture(bossArenaTexture);
     UnloadTexture(missileTexture);
     UnloadTexture(crystalTexture);
+    UnloadMusicStream(mBGM);
 }
 
 void LevelBoss::initialize(){
     mGameState.nextSceneID = NO_SCENE;
+    mBGM = LoadMusicStream("assets/audio/Burnt_Spirit.mp3");
+    mBGM.looping = true;
+    SetMusicVolume(mBGM, 0.5f);
+    PlayMusicStream(mBGM);
 
     mGameState.player->prepareForLevel({750, 830});
 
@@ -38,6 +43,7 @@ void LevelBoss::initialize(){
 }
 
 void LevelBoss::update(float deltaTime){
+    UpdateMusicStream(mBGM);
     if (mGameState.player != nullptr) {
         mGameState.player->update(deltaTime, mArenaTopLeft, mArenaBottomRight, mGameState.enemies);
     }
@@ -76,20 +82,17 @@ void LevelBoss::update(float deltaTime){
     if (crystal->isAlive()) {
         if (mCrystalTimer < mCrystalMaxTimer) {
             crystal->activate();
-        } else {
+        } else if (crystal->isActive()){
             crystal->deactivate();
-            int minY = static_cast<int>(mArenaTopLeft.y);
-            int maxY = static_cast<int>(mArenaBottomRight.y);
-            float crystalY = minY + rand() % (maxY - minY + 1);
-            int minX = static_cast<int>(mArenaTopLeft.x);
-            int maxX = static_cast<int>(mArenaBottomRight.x);
-            float crystalX = minX + rand() % (maxX - minX + 1);
-            Vector2 spawnPosition = {crystalX, crystalY};
-            crystal->setPosition(spawnPosition);
-            spawnCodingGoblin(10, &codingGoblinTexture);
-            spawnGymTroll(4, &gymTrollTexture);
-            spawnMagicLich(1, &magicLichTexture);
+            crystal->setPosition(getRandomPosition());
+
+            spawnEnemies();
         }
+    }
+    for (Enemy* enemy : mGameState.enemies) {
+        if (!enemy || !enemy->isActive() || !enemy->isAlive()) continue;
+        if (enemy == crystal) continue;
+        enemy->update(deltaTime);
     }
 }
 
@@ -126,9 +129,90 @@ void LevelBoss::render(){
     for (Enemy* enemy : mGameState.enemies) {
         enemy->render();
     }
+    //render crystal health and charging amount
+    if (!mGameState.enemies.empty()) {
+        mGameState.enemies[0]->renderHealthBar(
+            {100.0f, 50.0f},
+            {600.0f, 30.0f}, RED
+        );
 
+        float healthPercentage = mCrystalChargingAmount / mMaxCrystalCharge;
+        //entire charging bar
+        DrawRectangle(
+            100.0f, 90.0f,
+            600.0f, 30.0f,
+            DARKGRAY
+        );
+        //remaining health
+        DrawRectangle(
+        100.0f, 90.0f,
+            600.0f * healthPercentage, 30.0f,
+            YELLOW
+        );
+
+        DrawRectangleLines(
+        100.0f, 90.0f,
+        600.0f, 30.0f,
+            WHITE
+        );
+    }
 }
 
+Vector2 LevelBoss::getRandomPosition() {
+    int minX = static_cast<int>(mArenaTopLeft.x + 50.0f);
+    int maxX = static_cast<int>(mArenaBottomRight.x - 50.0f);
+
+    int minY = static_cast<int>(mArenaTopLeft.y + 50.0f);
+    int maxY = static_cast<int>(mArenaBottomRight.y - 50.0f);
+
+    float Y = minY + rand() % (maxY - minY + 1);
+    float X = minX + rand() % (maxX - minX + 1);
+    Vector2 spawnPosition = {X, Y};
+    return spawnPosition;
+}
+
+void LevelBoss::spawnEnemies() {
+    for (int i = 0; i < 2; i++) {
+        GymTroll* gymTroll = new GymTroll(
+            getRandomPosition(),
+            {100.0f, 100.0f},
+            470.0f,
+            82.0f,
+            76.0f,
+            &gymTrollTexture,
+            {8, 8}
+        );
+        gymTroll->setSpeed(170.0f);
+        gymTroll->setTarget(mGameState.player);
+        mGameState.enemies.push_back(gymTroll);
+    }
+    for (int i = 0; i < 4; i++) {
+        CodingGoblin* goblin = new CodingGoblin(
+            getRandomPosition(),
+            {80.0f, 80.0f},
+            200.0f,
+            15.0f,
+            20.0f,
+            &codingGoblinTexture,
+            {8, 8}
+        );
+        goblin->setTarget(mGameState.player);
+        goblin->setSpeed(230.0f);
+        mGameState.enemies.push_back(goblin);
+    }
+    MagicLich* magicLich = new MagicLich(
+            getRandomPosition(),
+            {100.0f, 100.0f},
+            800.0f,
+            82.0f,
+            210.0f,
+            &magicLichTexture,
+            {8, 8}
+        );
+    magicLich->setSpeed(300.0f);
+    magicLich->setTarget(mGameState.player);
+    mGameState.enemies.push_back(magicLich);
+}
 
 void LevelBoss::shutdown() {
     for (Missile* missile : mMissiles) {

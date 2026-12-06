@@ -12,6 +12,7 @@ Intro::~Intro() { shutdown(); }
 void Intro::initialize() {
     introSequence = LoadMusicStream("assets/audio/introSequence.mp3");
     introSequence.looping = false;
+    mAudioFinished = false;
     SetMusicVolume(introSequence, 0.5f);
     PlayMusicStream(introSequence);
 }
@@ -20,7 +21,13 @@ void Intro::update(float deltaTime){
     if (IsKeyPressed(KEY_ENTER)) {
         mGameState.nextSceneID = CHOOSE_WEAPON;
     }
-    UpdateMusicStream(introSequence);
+    if (!mAudioFinished) {
+        UpdateMusicStream(introSequence);
+
+        if (!IsMusicStreamPlaying(introSequence)) {
+            mAudioFinished = true;
+        }
+    }
 }
 
 void Intro::renderCaptions() {
@@ -57,12 +64,26 @@ void Intro::renderCaptions() {
             break;
         }
     }
+    if (audioTime >= mCaptions.back().endTime) {
+        DrawText("Quest: Find the Chaos Crystal", 500, 400, 60, GREEN);
+    }
 }
 
 void Intro::render(){
-    renderCaptions();
+    if (!mAudioFinished) {
+        renderCaptions();
+    }
+    else {
+        const char* text = "Quest: Find the Chaos Crystal";
+        DrawText(text,
+            (SCREEN_WIDTH - MeasureText(text, 60)) / 2,
+            400, 60, WHITE);
+    }
+
     DrawText("Press ENTER to continue",
-        1000, 900, 30, WHITE);
+             (SCREEN_WIDTH - MeasureText("Press ENTER to continue", 30)) / 2,
+             900, 30, WHITE);
+
 }
 
 void Intro::shutdown() {

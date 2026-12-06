@@ -20,8 +20,13 @@ Enemy::~Enemy() {}
 void Enemy::render() {
     if (!isActive()) return;
     Entity::render();
-    DrawText(TextFormat("%.0f", getHealth()), getPosition().x,
-        getPosition().y - getScale().y /2.0f, 15, RED);
+    Vector2 barScale = {60.0f, 6.0f};
+
+    Vector2 barPosition = {
+        getPosition().x - barScale.x / 2.0f,
+        getPosition().y - getScale().y / 2.0f - barScale.y - 10.0f
+    };
+    renderHealthBar(barPosition, barScale, RED);
 }
 
 void Enemy::update(float deltaTime) {

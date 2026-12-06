@@ -12,6 +12,7 @@ VillainSpeech::~VillainSpeech() { shutdown(); }
 void VillainSpeech::initialize() {
     villainSpeechSequence = LoadMusicStream("assets/audio/villainSpeech.mp3");
     villainSpeechSequence.looping = false;
+    mAudioFinished = false;
     SetMusicVolume(villainSpeechSequence, 0.5f);
     PlayMusicStream(villainSpeechSequence);
 }
@@ -20,7 +21,13 @@ void VillainSpeech::update(float deltaTime){
     if (IsKeyPressed(KEY_ENTER)) {
         mGameState.nextSceneID = LEVEL_BOSS;
     }
-    UpdateMusicStream(villainSpeechSequence);
+    if (!mAudioFinished) {
+        UpdateMusicStream(villainSpeechSequence);
+
+        if (!IsMusicStreamPlaying(villainSpeechSequence)) {
+            mAudioFinished = true;
+        }
+    }
 }
 
 void VillainSpeech::renderCaptions() {
@@ -57,12 +64,23 @@ void VillainSpeech::renderCaptions() {
             break;
         }
     }
+
 }
 
 void VillainSpeech::render(){
-    renderCaptions();
+    if (!mAudioFinished) {
+        renderCaptions();
+    }
+    else {
+        const char* text = "Quest Update: Destroy the Chaos Crystal";
+        DrawText(text,
+                 (SCREEN_WIDTH - MeasureText(text, 50)) / 2,
+                 400, 50, GREEN);
+    }
+
     DrawText("Press ENTER to continue",
-        1000, 900, 30, WHITE);
+             (SCREEN_WIDTH - MeasureText("Press ENTER to continue", 30)) / 2,
+             900, 30, WHITE);
 }
 
 void VillainSpeech::shutdown() {

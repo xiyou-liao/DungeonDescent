@@ -17,11 +17,17 @@ LevelA::~LevelA() {
     UnloadTexture(codingGoblinTexture);
     UnloadTexture(gymTrollTexture);
     UnloadTexture(magicLichTexture);
+
+    UnloadMusicStream(mBGM);
 }
 
 void LevelA::initialize(){
     mGameState.nextSceneID = NO_SCENE;
-
+    //credit to Kevin MacLeod's "Leaving Home"
+    mBGM = LoadMusicStream("assets/audio/Leaving_Home.mp3");
+    mBGM.looping = true;
+    SetMusicVolume(mBGM, 0.5f);
+    PlayMusicStream(mBGM);
     //Map
     mGameState.map = new Map(
         50, 50,
@@ -54,6 +60,7 @@ void LevelA::initialize(){
 }
 
 void LevelA::update(float deltaTime){
+    UpdateMusicStream(mBGM);
     if (mGameState.player != nullptr) {
         mGameState.player->update(deltaTime, mGameState.enemies, mGameState.map);
     }
@@ -90,4 +97,5 @@ void LevelA::shutdown() {
     }
     mGameState.enemies.clear();
     mGameState.player = nullptr;
+
 }
