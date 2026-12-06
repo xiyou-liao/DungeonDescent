@@ -55,47 +55,41 @@ void Player::update(float deltaTime) {
 
 }
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
-    if (!isAlive()) return;
-    increaseHealth(0.015);
-    if (hasEffect(POISON)) decreaseHealth(getEffectMultiplier(POISON));
-    if (mWeapon) mWeapon->update(deltaTime);
-    if (mWeapon && mWeapon->isDoingMovementAbility()) {
-        resetVelocity();
-        return;
-    }
-    handleMovement();
-    mRTimeRemaining -= deltaTime;
-    if (mRTimeRemaining <= 0.0f) {
-        mRTimeRemaining = 0.0f;
-        setSpeed(DEFAULT_SPEED);
-    }
-    mRCooldownRemaining -= deltaTime;
-    if (mRCooldownRemaining <= 0.0f) mRCooldownRemaining = 0.0f;
-
-    mQCooldownRemaining -= deltaTime;
-    if (mQCooldownRemaining <= 0.0f) mQCooldownRemaining = 0.0f;
-
-    updateEffects(deltaTime);
+    if (!updatePlayerState(deltaTime)) return;
 
     std::vector<Entity*> collidableEntities;
 
     for (Enemy* enemy : enemies) {
         collidableEntities.push_back(enemy);
     }
+
     move(deltaTime, map, collidableEntities);
+
     animate(deltaTime);
 }
-void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
-    if (!isAlive()) return;
-    if (!isAlive()) return;
+void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const std::vector<Enemy*>& enemies) {
+    if (!updatePlayerState(deltaTime)) return;
+
+    std::vector<Entity*> collidableEntities;
+
+    for (Enemy* enemy : enemies) {
+        collidableEntities.push_back(enemy);
+    }
+
+    move(deltaTime, topLeft, bottomRight, collidableEntities);
+    animate(deltaTime);
+}
+
+bool Player::updatePlayerState(float deltaTime) {
+    if (!isAlive()) return false;
     increaseHealth(0.015);
     if (hasEffect(POISON)) decreaseHealth(getEffectMultiplier(POISON));
     if (mWeapon) mWeapon->update(deltaTime);
     if (mWeapon && mWeapon->isDoingMovementAbility()) {
         resetVelocity();
-        return;
+        return false;
     }
-    handleMovement();
+
     mRTimeRemaining -= deltaTime;
     if (mRTimeRemaining <= 0.0f) {
         mRTimeRemaining = 0.0f;
@@ -108,9 +102,9 @@ void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
     if (mQCooldownRemaining <= 0.0f) mQCooldownRemaining = 0.0f;
 
     updateEffects(deltaTime);
+    handleMovement();
 
-    move(deltaTime, topLeft, bottomRight);
-    animate(deltaTime);
+    return true;
 }
 void Player::updateEffects(float deltaTime) {
     for (size_t i = 0; i < mActiveEffects.size();) {
@@ -146,7 +140,7 @@ void Player::equipWeapon(Weapon* weapon) {
 }
 
 void Player::basicAttack(Enemy* enemy) {
-    if (!mWeapon || !isAlive() || !enemy || !enemy->isAlive() || getAnimation() == ATTACK) return;
+    if (!mWeapon || !isAlive() || !enemy || !enemy->isAlive() || !enemy->isActive() || getAnimation() == ATTACK) return;
     float distance = GetLength(getPosition() - enemy->getPosition());
     if (distance <= getAttackRange()) {
         setDirection(enemy->getPosition() - getPosition());
@@ -172,7 +166,7 @@ void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) 
 
     for (Enemy* enemy : enemies) {
       //  cout << "checking enemy" << endl;
-        if (!enemy || !enemy->isAlive()) continue;
+        if (!enemy || !enemy->isAlive() || !enemy->isActive()) continue;
         if (isMouseClickedOnEntity(mousePosition, enemy)) {
           //  cout << "mouse clicked on entity" << endl;
             basicAttack(enemy);

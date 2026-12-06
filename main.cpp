@@ -196,7 +196,11 @@ void processInput() {
         (mousePosition.x - gCamera.offset.x) / gCamera.zoom + gCamera.target.x,
         (mousePosition.y - gCamera.offset.y) / gCamera.zoom + gCamera.target.y
     };
-    gCurrentScene->getState().player->handleInput(gCurrentScene->getState().enemies, worldMousePosition);
+    if (gCurrentScene == gLevels[LEVEL_BOSS]) {
+        gCurrentScene->getState().player->handleInput(gCurrentScene->getState().enemies, mousePosition);
+    }else {
+        gCurrentScene->getState().player->handleInput(gCurrentScene->getState().enemies, worldMousePosition);
+    }
 }
 
 void update() {

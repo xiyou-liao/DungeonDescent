@@ -28,6 +28,9 @@ private:
     Texture2D bossArenaTexture = LoadTexture("assets/backgrounds/bossArena.png");
     Texture2D missileTexture = LoadTexture("assets/sprites/missile.png");
     Texture2D crystalTexture = LoadTexture("assets/sprites/chaosCrystal.png");
+    Texture2D codingGoblinTexture = LoadTexture("assets/sprites/codingGoblin.png");
+    Texture2D gymTrollTexture = LoadTexture("assets/sprites/gymTroll.png");
+    Texture2D magicLichTexture = LoadTexture("assets/sprites/magicLich.png");
     Vector2 mArenaTopLeft = {200.0f, 310.0f};
     Vector2 mArenaBottomRight = {1300.0f, 890.0f};
 
@@ -38,9 +41,11 @@ private:
     float mMissileTimer = 0.0f;
 
     float mCrystalTimer = 0.0f;
-    float mCrystalMaxTimer = 15.0f; //how long the player can hit it
-    float mCrystalCooldown = 10.0f; //how long the crystal disappears
+    float mCrystalMaxTimer = 10.0f; //how long the player can hit it
+    float mCrystalCooldown = 8.0f; //how long the crystal disappears
 
+    float mCrystalChargingAmount = 0.0f;
+    float mMaxCrystalCharge = 150.0f;
 };
 
 #endif //LEVELBOSS_H

@@ -20,13 +20,14 @@ public:
         Vector2 spriteSheetDimensions
     );
     // void update(float deltaTime) override;
-
+    void knockback(Vector2 sourcePosition, float speed, float duration);
+    void freeze(float deltaTime);
     void attack(Player* target) override;
     ~ChaosCrystal();
     //void useConsumable(int itemID);
     void AIActivate(Player* target, float deltaTime) override;
     //  Inventory& getInventory();
 private:
-    Texture2D mChaosCrystalTexture = LoadTexture("assets/sprites/chaosCrystal.png");
+
 };
 #endif //SYSTEMAI_H

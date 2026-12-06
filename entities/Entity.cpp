@@ -8,7 +8,7 @@ void Entity::move(float deltaTime) {
     mPosition.y += mVelocity.y * deltaTime;
 }
 
-void Entity::move(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
+void Entity::move(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const std::vector<Entity*>& collidableEntities) {
     resetColliderFlags();
 
     float previousX = mPosition.x;
@@ -16,13 +16,14 @@ void Entity::move(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
 
     Rectangle collider = getCollider();
 
-    if (collider.x < topLeft.x || collider.x + collider.width > bottomRight.x) {
+    if (collider.x < topLeft.x || collider.x + collider.width > bottomRight.x ||
+        isCollidingWithAnything(nullptr, collidableEntities)) {
 
-        if (mVelocity.x > 0.0f) mIsCollidingRight = true;
-        else if (mVelocity.x < 0.0f) mIsCollidingLeft = true;
+            if (mVelocity.x > 0.0f) mIsCollidingRight = true;
+            else if (mVelocity.x < 0.0f) mIsCollidingLeft = true;
 
-        mPosition.x = previousX;
-        mVelocity.x = 0.0f;
+            mPosition.x = previousX;
+            mVelocity.x = 0.0f;
     }
 
     float previousY = mPosition.y;
@@ -30,7 +31,9 @@ void Entity::move(float deltaTime, Vector2 topLeft, Vector2 bottomRight) {
 
     collider = getCollider();
 
-    if (collider.y < topLeft.y || collider.y + collider.height > bottomRight.y) {
+    if (collider.y < topLeft.y ||
+        collider.y + collider.height > bottomRight.y ||
+        isCollidingWithAnything(nullptr, collidableEntities)) {
 
         if (mVelocity.y > 0.0f) mIsCollidingBottom = true;
         else if (mVelocity.y < 0.0f) mIsCollidingTop = true;
@@ -414,6 +417,7 @@ void Entity::setPosition(Vector2 newPosition) {
 
 void Entity::decreaseHealth(float damage) {
     if (!isAlive()) return;
+    if (!isActive()) return;
     if (mHealth - damage <= 0.0f) mHealth = 0.0f;
     else mHealth -= damage;
 

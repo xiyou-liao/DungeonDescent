@@ -72,7 +72,7 @@ void LevelB::update(float deltaTime){
             isCrystalAcquired = true;
         }
     }
-    if (isCrystalAcquired) mGameState.nextSceneID = LEVEL_BOSS;
+    if (isCrystalAcquired) mGameState.nextSceneID = VILLAIN_SPEECH;
 }
 
 void LevelB::render(){

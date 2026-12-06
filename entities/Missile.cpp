@@ -64,7 +64,7 @@ void Missile::update(float deltaTime) {
     if (target && target->isAlive()) {
         float distance = GetLength(getPosition() - target->getPosition());
 
-        if (distance < 75.0f) attack(target);
+        if (distance < 40.0f) attack(target);
     }
 
 }

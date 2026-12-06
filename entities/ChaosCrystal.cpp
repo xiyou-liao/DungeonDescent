@@ -26,7 +26,7 @@ ChaosCrystal::ChaosCrystal(
     setSpeed(0.0f);
 }
 
-ChaosCrystal::~ChaosCrystal() {UnloadTexture(mChaosCrystalTexture);}
+ChaosCrystal::~ChaosCrystal() {}
 
 void ChaosCrystal::attack(Player* target) {
     // if (!isAlive() || !target || !target->isAlive() || getAnimation() == ATTACK) return;
@@ -40,3 +40,7 @@ void ChaosCrystal::AIActivate(Player* target, float deltaTime) {
     // if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
 
 }
+
+
+void ChaosCrystal::knockback(Vector2 sourcePosition, float speed, float duration) {}
+void ChaosCrystal::freeze(float deltaTime) {}

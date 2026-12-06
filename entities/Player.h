@@ -19,8 +19,9 @@ public:
         Vector2 spriteSheetDimensions
     );
     void update(float deltaTime) override;
-    void update(float deltaTime, Vector2 topLeft, Vector2 bottomRight);
+    void update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const std::vector<Enemy*>& enemies);
     void update(float deltaTime, const std::vector<Enemy*>& enemies, Map* map);
+    bool updatePlayerState(float deltaTime);
     void handleMovement();
     void handleAttack(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
     void render() override;

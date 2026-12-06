@@ -10,7 +10,7 @@ VillainSpeech::VillainSpeech(Vector2 origin, const char *bgHexCode) : Scene{ ori
 VillainSpeech::~VillainSpeech() { shutdown(); }
 
 void VillainSpeech::initialize() {
-    villainSpeechSequence = LoadMusicStream("assets/audio/villainSpeechSequence.mp3");
+    villainSpeechSequence = LoadMusicStream("assets/audio/villainSpeech.mp3");
     villainSpeechSequence.looping = false;
     SetMusicVolume(villainSpeechSequence, 0.5f);
     PlayMusicStream(villainSpeechSequence);
