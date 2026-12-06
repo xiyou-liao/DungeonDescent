@@ -26,6 +26,12 @@ Player::Player(
 
 Player::~Player() {
     delete mWeapon;
+    mWeapon = nullptr;
+    for (auto& item : mInventory) {
+        delete item.first;
+    }
+
+    mInventory.clear();
 }
 void Player::handleMovement() {
     resetVelocity();

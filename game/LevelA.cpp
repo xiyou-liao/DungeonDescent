@@ -12,7 +12,12 @@ LevelA::LevelA() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
 LevelA::LevelA(Vector2 origin, const char *bgHexCode) : Scene{ origin, bgHexCode } {}
 
-LevelA::~LevelA() { shutdown(); }
+LevelA::~LevelA() {
+    shutdown();
+    UnloadTexture(codingGoblinTexture);
+    UnloadTexture(gymTrollTexture);
+    UnloadTexture(magicLichTexture);
+}
 
 void LevelA::initialize(){
     mGameState.nextSceneID = NO_SCENE;
@@ -21,7 +26,7 @@ void LevelA::initialize(){
     mGameState.map = new Map(
         LEVEL_WIDTH, LEVEL_HEIGHT,
         mLevelData,
-        "assets/dungeonRuinsTiles.png",
+        "assets/backgrounds/dungeonRuinsTiles.png",
         TILE_DIMENSION,
         14, 11,
         mOrigin
@@ -31,22 +36,17 @@ void LevelA::initialize(){
     Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
     mGameState.player->equipWeapon(chosenWeapon);
 
-    srand(static_cast<unsigned int>(time(nullptr)));
+   // srand(static_cast<unsigned int>(time(nullptr)));
     spawnCodingGoblin(80, &codingGoblinTexture);
     spawnGymTroll(15, &gymTrollTexture);
     spawnMagicLich(5, &magicLichTexture);
-    // //testing
-    // Moonshine* moonshine = new Moonshine();
-    // Hourglass* hourglass = new Hourglass();
-    // mGameState.player->addConsumableToInventory(moonshine);
-    // mGameState.player->addConsumableToInventory(hourglass);
-
 }
 
 void LevelA::update(float deltaTime){
     if (mGameState.player != nullptr) {
         mGameState.player->update(deltaTime, mGameState.enemies, mGameState.map);
     }
+
     for (Enemy* enemy : mGameState.enemies) {
         if (enemy) enemy->update(deltaTime, mGameState.map);
     }
@@ -62,6 +62,7 @@ void LevelA::render(){
         mGameState.enemies[i]->render();
     }
     mGameState.player->render();
+    DrawText("Press H for tutorial", 500, 850, 30, BLACK);
 }
 
 void LevelA::shutdown() {
@@ -73,10 +74,6 @@ void LevelA::shutdown() {
     }
     mGameState.enemies.clear();
     mGameState.player = nullptr;
-    UnloadTexture(codingGoblinTexture);
-
-   // UnloadSound(mGameState.damageTakenSound);
-  //  mGameState.damageTakenSound = {};
 }
 
 // void LevelA::respawn() {

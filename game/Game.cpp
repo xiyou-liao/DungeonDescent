@@ -104,18 +104,18 @@ void renderObject(const Texture2D* texture, const Vector2* position,
 
 void loadWeaponTextures() {
     weaponTextures[FIRE_SWORD] = {
-        LoadTexture("assets/fireSwordIcon.png"),
-        LoadTexture("assets/fireSword.png")
+        LoadTexture("assets/sprites/fireSwordIcon.png"),
+        LoadTexture("assets/sprites/fireSword.png")
     };
 
     weaponTextures[FROST_SCYTHE] = {
-        LoadTexture("assets/frostScytheIcon.png"),
-        LoadTexture("assets/frostScythe.png")
+        LoadTexture("assets/sprites/frostScytheIcon.png"),
+        LoadTexture("assets/sprites/frostScythe.png")
     };
 
     weaponTextures[LIGHTNING_FLAIL] = {
-        LoadTexture("assets/lightningFlailIcon.png"),
-        LoadTexture("assets/lightningFlail.png")
+        LoadTexture("assets/sprites/lightningFlailIcon.png"),
+        LoadTexture("assets/sprites/lightningFlail.png")
     };
 }
 
@@ -134,10 +134,10 @@ void unloadWeaponTextures() {
 
 void loadConsumableTextures() {
     consumableTextures[MOONSHINE] =
-        LoadTexture("assets/moonshine.png");
+        LoadTexture("assets/sprites/moonshine.png");
 
     consumableTextures[HOURGLASS] =
-        LoadTexture("assets/hourglass.png");
+        LoadTexture("assets/sprites/hourglass.png");
 }
 
 Texture2D* getConsumableTexture(ConsumableID id) {

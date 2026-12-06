@@ -20,7 +20,7 @@ public:
     void shutdown() override;
 
 private:
-   Texture2D weaponsMenuTexture = LoadTexture("assets/weaponSelection.png");
+   Texture2D weaponsMenuTexture = LoadTexture("assets/backgrounds/weaponSelection.png");
     const char* chosenWeaponName = "None";
 
     void renderWeaponStats(int x, int y, float damage, float range, float knockback, const char* special);

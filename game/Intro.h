@@ -76,7 +76,7 @@ private:
         34.5f, 36.0f},
 
         {"Sooo, happy descending!",
-        36.0f, 39.0f}
+        36.0f, 37.5f}
     };
 
     float mCharactersPerSecond = 12.0f;

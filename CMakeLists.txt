@@ -50,6 +50,7 @@ add_executable(finalProject
         game/Intro.h
         game/Intro.cpp
         game/Tutorial.h
+        game/Tutorial.cpp
 )
 
 target_include_directories(finalProject PRIVATE

@@ -40,7 +40,7 @@ private:
 
     Vector2 mFrostShockPosition = {0.0f, 0.0f};
 
-    Texture2D frostShockTexture = LoadTexture("assets/frostShock.png");
+    Texture2D frostShockTexture = LoadTexture("assets/sprites/frostShock.png");
     int frostShockRows = 4;
     int frostShockCols = 6;
     int frostShockFrameCount = 24;

@@ -16,10 +16,10 @@ void Store::initialize(){
 }
 
 void Store::update(float deltaTime) {
-    if (IsKeyPressed(KEY_BACKSPACE)) {
-        mGameState.nextSceneID = LEVEL_B;
-        return;
-    }
+    // if (IsKeyPressed(KEY_BACKSPACE)) {
+    //     mGameState.nextSceneID = LEVEL_B;
+    //     return;
+    // }
     for (size_t i = 0; i < mProducts.size(); i++) {
         if (IsKeyPressed(KEY_ONE + i)) {
             mCurrentlySelectedIndex = i;

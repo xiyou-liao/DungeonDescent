@@ -20,7 +20,6 @@ void Intro::update(float deltaTime){
     if (IsKeyPressed(KEY_ENTER)) {
         mGameState.nextSceneID = CHOOSE_WEAPON;
     }
-
     UpdateMusicStream(introSequence);
 }
 
@@ -67,5 +66,9 @@ void Intro::render(){
 }
 
 void Intro::shutdown() {
-    UnloadMusicStream(introSequence);
+    if (introSequence.stream.buffer != nullptr) {
+        StopMusicStream(introSequence);
+        UnloadMusicStream(introSequence);
+        introSequence = {};
+    }
 }

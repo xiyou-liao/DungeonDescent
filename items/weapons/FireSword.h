@@ -36,7 +36,7 @@ private:
     float mECooldownRemaining = 0.0f;
     Vector2 mFireStormPosition = {0.0f, 0.0f};
 
-    Texture2D fireStormTexture = LoadTexture("assets/fireStorm.png");
+    Texture2D fireStormTexture = LoadTexture("assets/sprites/fireStorm.png");
     int fireStormRows = 4;
     int fireStormCols = 6;
     int fireStormFrameCount = 24;

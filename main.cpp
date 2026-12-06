@@ -18,11 +18,12 @@
 #include "game/Store.h"
 #include "game/TitleScreen.h"
 #include "game/Intro.h"
-
+#include "game/Tutorial.h"
+#include "game/ChooseWeapon.h"
 #include <cstdlib>
 #include <ctime>
 
-#include "game/ChooseWeapon.h"
+
 using namespace std;
 
 
@@ -41,8 +42,11 @@ Texture2D playerTexture = {};
 
 // Function Declarations
 void switchToScene(Scene* scene);
-void openSafeRoom();
-void closeSafeRoom();
+void openStore();
+void closeStore();
+void openTutorial();
+void closeTutorial();
+
 void initialize();
 void processInput();
 void update();
@@ -66,7 +70,7 @@ void switchToScene(Scene* scene){
     gCurrentScene->getState().selectedWeapon = selectedWeapon;
 
     if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[TITLE_SCREEN]
-        && gCurrentScene != gLevels[INTRO]) {
+        && gCurrentScene != gLevels[INTRO] && gCurrentScene != gLevels[TUTORIAL]) {
         gCurrentScene->getState().player = gPlayer;
     }
     else {
@@ -75,13 +79,14 @@ void switchToScene(Scene* scene){
 
     gCurrentScene->initialize();
 
-    if (gCurrentScene->getState().player!= nullptr && gCurrentScene != gLevels[STORE]) {
+    if (gCurrentScene->getState().player != nullptr && gCurrentScene != gLevels[STORE]) {
         gCamera.target = gCurrentScene->getState().player->getPosition();
     }
 }
 
 void openStore() {
-    if (gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN]) return;
+    if (gCurrentScene == gLevels[STORE] || gCurrentScene == gLevels[TITLE_SCREEN] ||
+        gCurrentScene == gLevels[TUTORIAL] || gCurrentScene == gLevels[INTRO]) return;
     gPreviousScene = gCurrentScene;
     gCurrentScene = gLevels[STORE];
     gCurrentScene->getState().player = gPlayer;
@@ -95,13 +100,38 @@ void closeStore() {
     gPreviousScene = nullptr;
 }
 
+void openTutorial() {
+    if (!gCurrentScene ||
+       gCurrentScene == gLevels[TITLE_SCREEN] ||
+       gCurrentScene == gLevels[TUTORIAL] ||
+       gCurrentScene == gLevels[INTRO] ||
+       gCurrentScene == gLevels[STORE]) return;
+
+    gPreviousScene = gCurrentScene;
+    gCurrentScene = gLevels[TUTORIAL];
+
+    gCurrentScene->getState().player = nullptr;
+    gCurrentScene->getState().nextSceneID = NO_SCENE;
+
+    gCurrentScene->initialize();
+}
+
+void closeTutorial() {
+    if (!gPreviousScene || gCurrentScene != gLevels[TUTORIAL]) return;
+
+    gCurrentScene->shutdown();
+
+    gCurrentScene = gPreviousScene;
+    gPreviousScene = nullptr;
+}
+
 void initialize() {
     InitWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Dungeon Descent");
     InitAudioDevice();
 
     loadWeaponTextures();
     loadConsumableTextures();
-    playerTexture = LoadTexture("assets/player.png");
+    playerTexture = LoadTexture("assets/sprites/player.png");
 
     gPlayer = new Player(
            {0.0f, 0.0f},
@@ -116,6 +146,8 @@ void initialize() {
     gLevels[STORE] = new Store(ORIGIN, "#000000");
     gLevels[TITLE_SCREEN] = new TitleScreen(ORIGIN, "#000000");
     gLevels[INTRO] = new Intro(ORIGIN, "#000000");
+    gLevels[TUTORIAL] = new Tutorial(ORIGIN, "#000000");
+    //gLevels[CHARACTER_CARDS] = new CharacterCards(ORIGIN, "#000000");
 
     switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
@@ -127,16 +159,30 @@ void initialize() {
 
 void processInput() {
     if (IsKeyPressed(KEY_TAB)) gAppStatus = TERMINATED;
+    if (!gCurrentScene) return;
+
     if (IsKeyPressed(KEY_B)) {
         if (gCurrentScene == gLevels[STORE]) closeStore();
         else openStore();
+        return;
     }
-    if (!gCurrentScene) return;
-    if (gCurrentScene == gLevels[STORE]) return;
+    if (IsKeyPressed(KEY_H)) {
+        if (gCurrentScene == gLevels[TUTORIAL]) closeTutorial();
+        else openTutorial();
+        return;
+    }
+    // if (IsKeyPressed(KEY_J)) {
+    //     if (gCurrentScene == gLevels[CHARACTER_CARDS]) closeTutorial();
+    //     else openTutorial();
+    //     return;
+    // }
+
+
+    if (gCurrentScene == gLevels[STORE] ||
+            gCurrentScene == gLevels[TUTORIAL]) return;
     if (!gCurrentScene->getState().player) return;
 
     Vector2 mousePosition = GetMousePosition();
-   // Vector2 playerPosition = gCurrentScene->getState().player->getPosition();
     Vector2 worldMousePosition = {
         (mousePosition.x - gCamera.offset.x) / gCamera.zoom + gCamera.target.x,
         (mousePosition.y - gCamera.offset.y) / gCamera.zoom + gCamera.target.y
@@ -183,7 +229,8 @@ void render() {
     ClearBackground(ColorFromHex(gCurrentScene->getBGColourHexCode()));
 
     if (gCurrentScene == gLevels[CHOOSE_WEAPON] || gCurrentScene == gLevels[STORE]
-        || gCurrentScene == gLevels[TITLE_SCREEN] || gCurrentScene == gLevels[INTRO]) {
+        || gCurrentScene == gLevels[TITLE_SCREEN] || gCurrentScene == gLevels[INTRO]
+        || gCurrentScene == gLevels[TUTORIAL]) {
         gCurrentScene->render();
     }else {
         BeginMode2D(gCamera);
@@ -191,7 +238,8 @@ void render() {
         EndMode2D();
     }
     if (gCurrentScene != gLevels[CHOOSE_WEAPON] && gCurrentScene != gLevels[STORE] &&
-        gCurrentScene != gLevels[TITLE_SCREEN] && gCurrentScene != gLevels[INTRO]) {
+        gCurrentScene != gLevels[TITLE_SCREEN] && gCurrentScene != gLevels[INTRO] &&
+        gCurrentScene != gLevels[TUTORIAL]) {
         if (gCurrentScene->getState().player->hasEffect(BLINDNESS)) {
             DrawRectangle(
                 0, 0,
@@ -230,7 +278,9 @@ void shutdown() {
 
 int main() {
     initialize();
+
     while (gAppStatus == RUNNING){
+        if (gAppStatus == TERMINATED) break;
         processInput();
         update();
         if (gCurrentScene->getState().nextSceneID != NO_SCENE){
