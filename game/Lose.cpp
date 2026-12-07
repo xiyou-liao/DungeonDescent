@@ -9,12 +9,18 @@ Lose::~Lose() { shutdown(); }
 void Lose::initialize() {
     loseAudioSequence = LoadMusicStream("assets/audio/loseAudio.mp3");
     loseAudioSequence.looping = false;
+    mAudioFinished = false;
     SetMusicVolume(loseAudioSequence, 0.5f);
     PlayMusicStream(loseAudioSequence);
 }
 
 void Lose::update(float deltaTime){
-    UpdateMusicStream(loseAudioSequence);
+    if (!mAudioFinished) {
+        UpdateMusicStream(loseAudioSequence);
+        if (!IsMusicStreamPlaying(loseAudioSequence)) {
+            mAudioFinished = true;
+        }
+    }
 }
 
 void Lose::renderCaptions() {
@@ -47,10 +53,19 @@ void Lose::renderCaptions() {
 }
 
 void Lose::render(){
-    renderCaptions();
-    DrawText("Press TAB to exit",
+    if (!mAudioFinished) {
+        renderCaptions();
+    }else {
+        DrawText("You have triggered",
+                 (SCREEN_WIDTH - MeasureText("You have triggered", 60)) / 2,
+                 400, 60, WHITE);
+        DrawText("the next dungeon event",
+                 (SCREEN_WIDTH - MeasureText("the next dungeon event", 50)) / 2,
+                 480, 50, RED);
+        DrawText("Press TAB to exit",
             (SCREEN_WIDTH - MeasureText("Press TAB to exit", 30)) / 2,
             900, 30, WHITE);
+    }
 }
 
 void Lose::shutdown() {

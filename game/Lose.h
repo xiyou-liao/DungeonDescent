@@ -36,6 +36,7 @@ private:
         {"Welcome, Descenders!", 28.50f, 30.87f}
     };
     float mCharactersPerSecond = 12.0f;
+    bool mAudioFinished = false;
 };
 
 #endif //LOSE_H

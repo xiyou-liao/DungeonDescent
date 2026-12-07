@@ -16,7 +16,7 @@ add_executable(finalProject
         entities/Player.cpp
         items/weapons/Weapon.h
         items/weapons/Weapon.cpp
-        items/item.h
+        items/Item.h
         items/Item.cpp
         entities/CodingGoblin.h
         entities/CodingGoblin.cpp
