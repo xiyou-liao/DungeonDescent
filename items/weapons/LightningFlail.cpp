@@ -11,22 +11,13 @@ LightningFlail::LightningFlail(
     float knockbackSpeed,
     float knockbackDuration
 ) : Weapon(name, damage, singleTexture,
-            combinedTexture, attackRange, knockbackSpeed, knockbackDuration)
-{}
+            combinedTexture, attackRange, knockbackSpeed, knockbackDuration) {}
 
-LightningFlail::~LightningFlail() {
-  //  UnloadTexture(fireStormTexture);
-}
-
-// void LightningFlail::useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
-//
-// }
+LightningFlail::~LightningFlail() {}
 
 void LightningFlail::useAbilityE(Entity* player, const std::vector<Enemy*>& enemies) {
     if (mECooldownRemaining > 0.0f) return;
     if (mEActive || !player) return;
-    // mECurrentFrameIndex = 0;
-    // mEAnimationTime = 0.0f;
 
     mETargets.clear();
 
@@ -35,7 +26,6 @@ void LightningFlail::useAbilityE(Entity* player, const std::vector<Enemy*>& enem
         if (!enemy || !enemy->isAlive()) continue;
 
         float distance = fabs(GetLength(mLightningChainPosition - enemy->getPosition()));
-
         if (distance <= ERadius) {
             mETargets.push_back(enemy);
         }
@@ -86,12 +76,7 @@ void LightningFlail::dashToNextEnemy() {
     if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
 
     mETargets.erase(mETargets.begin() + closestIndex);
-
     mECurrentTargetIndex++;
-
-    // if (mECurrentTargetIndex >= EMaxTargets || mETargets.empty()) {
-    //     endAbilityE();
-    // }
 }
 
 void LightningFlail::renderLightning() {
@@ -136,7 +121,6 @@ void LightningFlail::endAbilityE() {
     mECurrentTargetIndex = 0;
 
     mETargets.clear();
-
     mEPlayer = nullptr;
 }
 
@@ -145,7 +129,6 @@ bool LightningFlail::isDoingMovementAbility() const {
 }
 
 void LightningFlail::update(float deltaTime) {
-   // animateFrostShock(deltaTime);
     mECooldownRemaining -= deltaTime;
     if (mECooldownRemaining <= 0.0f) mECooldownRemaining = 0.0f;
 
@@ -161,35 +144,6 @@ void LightningFlail::update(float deltaTime) {
     if (mECooldownRemaining <= 0.0f) mECooldownRemaining = 0.0f;
 }
 
-void LightningFlail::animateFrostShock(float deltaTime) {
-    // if (mETimeRemaining <= 0.0f) return;
-    //
-    // mEAnimationTime += deltaTime;
-    // float secondsPerFrame = (EDuration - 7) / frostShockFrameCount;
-    //
-    // while (mEAnimationTime >= secondsPerFrame) {
-    //     mEAnimationTime -= secondsPerFrame;
-    //     mECurrentFrameIndex++;
-    //
-    //     if (mECurrentFrameIndex >= frostShockFrameCount) {
-    //         mECurrentFrameIndex = frostShockFrameCount - 1;
-    //         return;
-    //     }
-    // }
-}
-
-void LightningFlail::renderFrostShock() {
-   //  Rectangle textureArea = getUVRectangle(
-   //     &frostShockTexture,
-   //     mECurrentFrameIndex,
-   //     frostShockRows,
-   //     frostShockCols
-   //  );
-   //  Vector2 fireStormScale = {ERadius * 2.0f, ERadius * 2.0f};
-   //
-   // renderObject(&frostShockTexture, &mLightningChainPosition, &fireStormScale, textureArea);
-}
-
 void LightningFlail::render() {
     if (mEActive) {
         renderLightning();
@@ -201,7 +155,6 @@ void LightningFlail::renderWeaponStatus() {
         DrawText(TextFormat("E: %.0fs", mECooldownRemaining), 190.0f,
         950.0f, 30, RED);
     }
-
 }
 
 void LightningFlail::resetCooldown() {

@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/3/2026.
-//
-
 #ifndef TITLESCREEN_H
 #define TITLESCREEN_H
 
@@ -16,7 +12,6 @@ public:
     void initialize() override;
     void update(float deltaTime) override;
     void render() override;
-
     void shutdown() override;
 
 private:

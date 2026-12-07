@@ -1,4 +1,3 @@
-
 #ifndef WEAPON_H
 #define WEAPON_H
 
@@ -10,15 +9,15 @@ class Enemy;
 class Weapon : public Item {
 public:
     Weapon(
-     const std::string& name,
-     float damage,
-     Texture2D* singleTexture,
-     Texture2D* combinedTexture,
-     float attackRange,
-     float knockbackSpeed,
-     float knockbackDuration
- ) ;
-    // void animate(float deltaTime);
+        const std::string& name,
+        float damage,
+        Texture2D* singleTexture,
+        Texture2D* combinedTexture,
+        float attackRange,
+        float knockbackSpeed,
+        float knockbackDuration
+    );
+
      virtual void update(float deltaTime) = 0;
      virtual void render();
      virtual void renderWeaponStatus();
@@ -30,7 +29,6 @@ public:
     float getAttackRange() const;
     float getKnockbackSpeed() const;
     float getKnockbackDuration() const;
-   // virtual void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) = 0;
     virtual void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies);
     virtual void useAbilityE(Entity* player, const std::vector<Enemy*>& enemies);
     virtual bool isDoingMovementAbility() const;
@@ -56,4 +54,5 @@ private:
 };
 
 Weapon* createWeapon(WeaponID id);
+
 #endif //WEAPON_H

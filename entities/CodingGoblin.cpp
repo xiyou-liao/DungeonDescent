@@ -30,15 +30,12 @@ CodingGoblin::~CodingGoblin() {}
 void CodingGoblin::attack(Player* target) {
     if (!isAlive() || !target || !target->isAlive() || getAnimation() == ATTACK) return;
     setDirection(target->getPosition() - getPosition());
-
     resetVelocity();
     setAnimation(ATTACK);
     target->decreaseHealth(getDamage());
 }
 
 void CodingGoblin::AIActivate(Player* target, float deltaTime) {
-    // if (target->getPosition().x < getPosition().x) setDirection(LEFT);
-    // else setDirection(RIGHT);
     if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
 
     float attackRange = 50.0f;

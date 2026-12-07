@@ -13,7 +13,6 @@
 #include "../entities/Missile.h"
 #include "../entities/ChaosCrystal.h"
 
-
 struct GameState {
     Player* player = nullptr;
     Map* map = nullptr;
@@ -37,8 +36,6 @@ public:
     virtual void update(float deltaTime) = 0;
     virtual void render() = 0;
     virtual void shutdown() = 0;
-    // virtual void respawn() = 0;
-    // virtual void restart() = 0;
 
     void spawnCodingGoblin(int amount, Texture2D* texture);
     void spawnGymTroll(int amount, Texture2D* texture);
@@ -48,8 +45,6 @@ public:
     Vector2 getOrigin() const { return mOrigin; }
 
     const char* getBGColourHexCode() const { return mBGColourHexCode; }
-
-
 };
 
 #endif //SCENE_H

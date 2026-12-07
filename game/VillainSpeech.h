@@ -1,10 +1,5 @@
-//
-// Created by xiyou on 12/6/2026.
-//
-
 #ifndef VILLAINSPEECH_H
 #define VILLAINSPEECH_H
-
 
 #include "Scene.h"
 

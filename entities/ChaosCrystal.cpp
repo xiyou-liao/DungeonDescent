@@ -28,19 +28,10 @@ ChaosCrystal::ChaosCrystal(
 
 ChaosCrystal::~ChaosCrystal() {}
 
-void ChaosCrystal::attack(Player* target) {
-    // if (!isAlive() || !target || !target->isAlive() || getAnimation() == ATTACK) return;
-    // setDirection(target->getPosition() - getPosition());
-    // resetVelocity();
-    // setAnimation(ATTACK);
-    // target->applyEffect(POISON, 0.03f, 15.0f);
-}
+void ChaosCrystal::attack(Player* target) {}
 
-void ChaosCrystal::AIActivate(Player* target, float deltaTime) {
-    // if (!target || !target->isAlive() || getAnimation() == ATTACK) return;
-
-}
-
+void ChaosCrystal::AIActivate(Player* target, float deltaTime) {}
 
 void ChaosCrystal::knockback(Vector2 sourcePosition, float speed, float duration) {}
+
 void ChaosCrystal::freeze(float deltaTime) {}

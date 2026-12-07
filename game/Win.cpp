@@ -1,6 +1,3 @@
-//Xiyou Liao
-//Win.cpp
-
 #include "Win.h"
 
 Win::Win() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
@@ -20,7 +17,6 @@ void Win::initialize() {
 void Win::update(float deltaTime){
     if (!mAudioFinished) {
         UpdateMusicStream(winAudioSequence);
-
         if (!IsMusicStreamPlaying(winAudioSequence)) {
             mAudioFinished = true;
         }
@@ -60,8 +56,7 @@ void Win::renderCaptions() {
 void Win::render(){
     if (!mAudioFinished) {
         renderCaptions();
-    }
-    else {
+    }else {
         DrawText("Welcome, System AI",
                  (SCREEN_WIDTH - MeasureText("Welcome, System AI", 60)) / 2,
                  400, 60, WHITE);

@@ -12,6 +12,7 @@ Status Item::getStatus() const {
 Texture2D Item::getTexture() const {
     return mTexture;
 }
+
 Item::~Item() {}
 
 void Item::deactivate() {

@@ -1,6 +1,3 @@
-//Xiyou Liao
-//LevelA.cpp
-
 #include "LevelA.h"
 
 #include "../items/weapons/FrostScythe.h"
@@ -17,7 +14,6 @@ LevelA::~LevelA() {
     UnloadTexture(codingGoblinTexture);
     UnloadTexture(gymTrollTexture);
     UnloadTexture(magicLichTexture);
-
     UnloadMusicStream(mBGM);
 }
 
@@ -28,7 +24,6 @@ void LevelA::initialize(){
     mBGM.looping = true;
     SetMusicVolume(mBGM, 0.5f);
     PlayMusicStream(mBGM);
-
 
     //Map
     mGameState.map = new Map(
@@ -72,7 +67,6 @@ void LevelA::update(float deltaTime){
     }
 
     if (mGameState.player->isDescendingStairs(mStaircaseTopLeft, mStaircaseBottomRight)) {
-        std::cout << "entering staircase" << std::endl;
         mGameState.nextSceneID = LEVEL_B;
     }
 }
@@ -99,5 +93,4 @@ void LevelA::shutdown() {
     }
     mGameState.enemies.clear();
     mGameState.player = nullptr;
-
 }

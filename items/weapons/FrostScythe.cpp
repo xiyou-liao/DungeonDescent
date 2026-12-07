@@ -11,16 +11,9 @@ FrostScythe::FrostScythe(
     float knockbackSpeed,
     float knockbackDuration
 ) : Weapon(name, damage, singleTexture,
-            combinedTexture, attackRange, knockbackSpeed, knockbackDuration)
-{}
+            combinedTexture, attackRange, knockbackSpeed, knockbackDuration) {}
 
-FrostScythe::~FrostScythe() {
-  //  UnloadTexture(fireStormTexture);
-}
-
-// void FrostScythe::useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
-//
-// }
+FrostScythe::~FrostScythe() {UnloadTexture(frostShockTexture);}
 
 void FrostScythe::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
     if (mECooldownRemaining > 0.0f) return;

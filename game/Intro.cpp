@@ -1,6 +1,3 @@
-//Xiyou Liao
-//Intro.cpp
-
 #include "Intro.h"
 
 Intro::Intro() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
@@ -32,12 +29,6 @@ void Intro::update(float deltaTime){
 
 void Intro::renderCaptions() {
     float audioTime = GetMusicTimePlayed(introSequence);
-
-//     DrawText(
-//     TextFormat("Audio Time: %.2f",
-//         GetMusicTimePlayed(introSequence)),
-//     10, 900, 25, GREEN
-// );
 
     for (const Caption& caption : mCaptions) {
         if (audioTime >= caption.startTime && audioTime < caption.endTime) {
@@ -80,9 +71,6 @@ void Intro::render(){
     DrawText("Press ENTER to continue",
              (SCREEN_WIDTH - MeasureText("Press ENTER to continue", 30)) / 2,
              900, 30, WHITE);
-
-
-
 }
 
 void Intro::shutdown() {

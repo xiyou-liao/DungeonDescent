@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/6/2026.
-//
-
 #ifndef LOSE_H
 #define LOSE_H
 
@@ -41,6 +37,5 @@ private:
     };
     float mCharactersPerSecond = 12.0f;
 };
-
 
 #endif //LOSE_H

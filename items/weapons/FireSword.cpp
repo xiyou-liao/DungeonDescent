@@ -11,16 +11,11 @@ FireSword::FireSword(
     float knockbackSpeed,
     float knockbackDuration
 ) : Weapon(name, damage, singleTexture,
-            combinedTexture, attackRange, knockbackSpeed, knockbackDuration)
-{}
+            combinedTexture, attackRange, knockbackSpeed, knockbackDuration) {}
 
 FireSword::~FireSword() {
     UnloadTexture(fireStormTexture);
 }
-
-// void FireSword::useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
-//
-// }
 
 void FireSword::useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) {
     if (mECooldownRemaining > 0.0f) return;

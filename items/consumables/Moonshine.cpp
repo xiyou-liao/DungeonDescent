@@ -1,12 +1,7 @@
 #include "Moonshine.h"
-
 #include "../../entities/Player.h"
 
 Moonshine::Moonshine() : Consumable("Moonshine", getConsumableTexture(MOONSHINE), MOONSHINE, 120.0f) {};
-// Moonshine::Moonshine(const std::string& name, Texture2D* texture) :
-//     Consumable(name, texture, MOONSHINE) {
-//
-// }
 
 void Moonshine::use(Player* player, const std::vector<Enemy*>& enemies) {
     int chance = rand() % 2;

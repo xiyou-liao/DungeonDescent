@@ -1,6 +1,3 @@
-//Xiyou Liao
-//VillainSpeech.cpp
-
 #include "VillainSpeech.h"
 
 VillainSpeech::VillainSpeech() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
@@ -58,7 +55,6 @@ void VillainSpeech::renderCaptions() {
             break;
         }
     }
-
 }
 
 void VillainSpeech::render(){
@@ -71,7 +67,6 @@ void VillainSpeech::render(){
                  (SCREEN_WIDTH - MeasureText(text, 50)) / 2,
                  400, 50, GREEN);
     }
-
     DrawText("Press ENTER to continue",
              (SCREEN_WIDTH - MeasureText("Press ENTER to continue", 30)) / 2,
              900, 30, WHITE);

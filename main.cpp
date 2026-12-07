@@ -32,11 +32,7 @@
 #include <cstdlib>
 #include <ctime>
 
-
-
-
 using namespace std;
-
 
 //Global Variables
 AppStatus gAppStatus = RUNNING;
@@ -53,7 +49,8 @@ Texture2D playerTexture = {};
 
 ShaderProgram gShader;
 Vector2 gLightPosition = {0.0f, 0.0f};
-// Function Declarations
+
+//Function Declarations
 void switchToScene(Scene* scene);
 void openStore();
 void closeStore();
@@ -66,6 +63,7 @@ void update();
 void render();
 void shutdown();
 
+//Function Definitions
 void switchToScene(Scene* scene){
     if (scene == nullptr) {
         cerr << "Scene is null" << endl;
@@ -180,7 +178,6 @@ void initialize() {
     gLevels[LOSE] = new Lose(ORIGIN, "#000000");
     gLevels[CHARACTER_INTRO] = new CharacterIntro(ORIGIN, "#000000");
 
-
     switchToScene(gLevels[TITLE_SCREEN]);
     gCamera.offset = ORIGIN;
     gCamera.rotation = 0.0f;
@@ -250,7 +247,6 @@ void update() {
         }
     }
     gTimeAccumulator = deltaTime;
-
 }
 
 void render() {
@@ -278,11 +274,11 @@ void render() {
         || gCurrentScene == gLevels[VILLAIN_SPEECH] || gCurrentScene == gLevels[WIN] ||
         gCurrentScene == gLevels[LOSE] || gCurrentScene == gLevels[CHARACTER_INTRO]) {
         gCurrentScene->render();
-    }else {
-        BeginMode2D(gCamera);
-        gCurrentScene->render();
-        EndMode2D();
-    }
+        }else {
+            BeginMode2D(gCamera);
+            gCurrentScene->render();
+            EndMode2D();
+        }
     if (isBlind) {
         gShader.end();
     }
@@ -295,9 +291,7 @@ void render() {
 
         DrawText("Press H for Tutorial", 1100, 950, 30, BLACK);
     }
-
     EndDrawing();
-
 }
 
 void shutdown() {

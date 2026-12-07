@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/5/2026.
-//
-
 #ifndef INTRO_H
 #define INTRO_H
 

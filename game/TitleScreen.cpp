@@ -1,6 +1,3 @@
-//Xiyou Liao
-//TitleScreen.cpp
-
 #include "TitleScreen.h"
 
 TitleScreen::TitleScreen() : Scene{ { 0.0f, 0.0f }, "#000000" } {}

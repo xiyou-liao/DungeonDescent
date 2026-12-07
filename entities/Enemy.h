@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 11/24/2026.
-//
-
 #ifndef ENEMY_H
 #define ENEMY_H
 
@@ -23,7 +19,7 @@ public:
         const std::map<Direction, std::vector<int>>& walkAnimationAtlas,
         const std::map<Direction, std::vector<int>>& attackAnimationAtlas
     );
-   void update(float deltaTime) override;
+    void update(float deltaTime) override;
     void update(float deltaTime, Map* map);
 
     virtual void AIActivate(Player* target, float deltaTime) = 0;
@@ -32,12 +28,10 @@ public:
 
     void setTarget(Player* tar);
     virtual void attack(Player* target) = 0;
-   // virtual void takeDamage(float damage);
     virtual void freeze(float duration);
-
     virtual void knockback(Vector2 sourcePosition, float speed, float duration);
 
-   float getLoot() const;
+    float getLoot() const;
     void render() override;
 
 protected:

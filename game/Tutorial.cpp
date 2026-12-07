@@ -8,9 +8,7 @@ Tutorial::~Tutorial() { UnloadTexture(tutorialTexture); }
 
 void Tutorial::initialize() {}
 
-void Tutorial::update(float deltaTime){
-
-}
+void Tutorial::update(float deltaTime){}
 
 void Tutorial::render(){
     Vector2 scale = {static_cast<float>(SCREEN_WIDTH), static_cast<float>(SCREEN_HEIGHT)};

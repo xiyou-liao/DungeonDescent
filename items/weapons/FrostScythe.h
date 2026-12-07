@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/1/2026.
-//
-
 #ifndef FROSTSCYTHE_H
 #define FROSTSCYTHE_H
 
@@ -22,7 +18,6 @@ public:
     ~FrostScythe() override;
     void render() override;
     void renderWeaponStatus() override;
-  //  void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void update(float deltaTime) override;
     void animateFrostShock(float deltaTime);
@@ -30,7 +25,6 @@ public:
     void resetCooldown();
 
 private:
-
     float EDamage = 150.0f;
     float ERadius = 400.0f;
     float EDuration = 8.0f;
@@ -47,4 +41,5 @@ private:
     int mECurrentFrameIndex = 0;
     float mEAnimationTime = 0.0f;
 };
+
 #endif //FROSTSCYTHE_H

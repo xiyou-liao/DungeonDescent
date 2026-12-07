@@ -1,18 +1,11 @@
-//Xiyou Liao
-//LevelA.h
-
 #ifndef LEVELA_H
 #define LEVELA_H
 
 #include "Scene.h"
 
-// constexpr int LEVEL_WIDTH  = 50;
-// constexpr int LEVEL_HEIGHT = 50;
-
 class LevelA : public Scene {
 public:
     static constexpr float TILE_DIMENSION = 64.0f;
-   // static constexpr float ACCELERATION_OF_GRAVITY = 981.0f;
 
     LevelA();
     LevelA(Vector2 origin, const char *bgHexCode);
@@ -22,8 +15,6 @@ public:
     void update(float deltaTime) override;
     void render() override;
     void shutdown() override;
-    // void respawn() override;
-    // void restart() override;
 
 private:
     Texture2D codingGoblinTexture = LoadTexture("assets/sprites/codingGoblin.png");
@@ -87,7 +78,6 @@ private:
     /* 48 */   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
     /* 49 */   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0
     };
-
 };
 
 #endif //LEVELA_H

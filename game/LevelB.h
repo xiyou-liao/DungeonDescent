@@ -1,14 +1,7 @@
-//
-// Created by xiyou on 12/5/2026.
-//
-
 #ifndef LEVELB_H
 #define LEVELB_H
 
 #include "Scene.h"
-//
-// constexpr int LEVEL_WIDTH  = 50;
-// constexpr int LEVEL_HEIGHT = 50;
 
 class LevelB : public Scene {
 public:
@@ -87,7 +80,5 @@ private:
     /* 48 */   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
     /* 49 */   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0,   0
     };
-
-
 };
 #endif //LEVELB_H

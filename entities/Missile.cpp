@@ -10,7 +10,7 @@ Missile::Missile(
     Texture2D* texture = {},
     Vector2 spriteSheetDimensions = {8, 8}
 ): Enemy(position, scale, maxHealth, loot, damage, texture, spriteSheetDimensions,
-{
+    {
             {DOWN,  {0}},
             {UP,    {0}},
             {LEFT,  {0}},
@@ -30,26 +30,14 @@ Missile::~Missile() {}
 
 void Missile::attack(Player* target) {
     if (!isAlive() || !target || !target->isAlive() || mHasHitPlayer) return;
-    // setDirection(target->getPosition() - getPosition());
-    // resetVelocity();
-    //setAnimation(ATTACK);
     target->decreaseHealth(getDamage());
     mHasHitPlayer = true;
 }
 
-void Missile::AIActivate(Player* target, float deltaTime) {
-    // std::cout << "Missile position: "
-    //       << getPosition().x << ", "
-    //       << getPosition().y << std::endl;
-    // setVelocityDirection({1.0f, 0.0f});
-    // if (!target || !target->isAlive()) return;
-    //
-    // float attackRange = 75.0f;
-    // float distance = GetLength(getPosition() - target->getPosition());
-    // if (distance < attackRange) attack(target);
-}
+void Missile::AIActivate(Player* target, float deltaTime) {}
 
 void Missile::knockback(Vector2 sourcePosition, float speed, float duration) {}
+
 void Missile::freeze(float deltaTime) {}
 
 void Missile::update(float deltaTime) {
@@ -66,7 +54,6 @@ void Missile::update(float deltaTime) {
 
         if (distance < 40.0f) attack(target);
     }
-
 }
 
 void Missile::render() {

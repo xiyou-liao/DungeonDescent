@@ -2,9 +2,8 @@
 #include "../items/consumables/Moonshine.h"
 #include "../items/consumables/Hourglass.h"
 
-Store::Store() {
+Store::Store() {}
 
-}
 Store::Store(Vector2 origin, const char *bgHexCode) : Scene(origin, bgHexCode) {}
 
 Store::~Store() {shutdown();}
@@ -137,17 +136,6 @@ void Store::render() {
         );
     }
 
-    //const char* instructions = "Press 1-9 to select item";
-
-   // float gridWidth = columns * slotWidth + (columns - 1) * spacing;
-
-    // DrawText(
-    //     instructions,
-    //     startX + (gridWidth - MeasureText(instructions, 25)) / 2,
-    //     startY + gridHeight + 25.0f,
-    //     25, WHITE
-    // );
-
     Rectangle descriptionArea = {
         740.0f, startY,
         560.0f, gridHeight
@@ -214,7 +202,6 @@ void Store::render() {
             // Item description
             switch (product->getConsumableID()) {
                 case MOONSHINE:
-
                     DrawText(
                         "A powerful item with a\n"
                         "devastating side effect.",
@@ -312,12 +299,6 @@ void Store::render() {
         DrawText("Exit Store", 1050, SCREEN_HEIGHT - 82, 25, WHITE);
 
         mGameState.player->renderInventory();
-        // DrawText(
-        //     "Press B to leave store.",
-        //     1000.0f,
-        //     SCREEN_HEIGHT - 100.0f,
-        //     25, WHITE
-        // );
     }
 }
 

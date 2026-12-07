@@ -36,7 +36,6 @@ void Enemy::update(float deltaTime) {
 
     if (mKnockbackTime > 0.0f) {
         Vector2 velocity = mKnockbackDir * mKnockbackSpeed;
-
         setVelocity(velocity);
 
         float movementTime = deltaTime;
@@ -72,7 +71,7 @@ void Enemy::update(float deltaTime, Map* map) {
 
     if (mTarget) collidableEntities.push_back(mTarget);
 
-    // Handle knockback
+    //knockback
     if (mKnockbackTime > 0.0f) {
         Vector2 velocity = mKnockbackDir * mKnockbackSpeed;
 
@@ -85,7 +84,7 @@ void Enemy::update(float deltaTime, Map* map) {
         mKnockbackTime -= movementTime;
         return;
     }
-
+    //freeze
     if (mFreezeTime > 0.0f) {
         mFreezeTime -= deltaTime;
         setTint(ColorFromHex("#B9E7FF"));
@@ -97,9 +96,9 @@ void Enemy::update(float deltaTime, Map* map) {
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }
+
     move(deltaTime, map, collidableEntities);
     animate(deltaTime);
-
 }
 
 AIState Enemy::getAIState() const {return mAIState;}

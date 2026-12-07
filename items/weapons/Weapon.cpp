@@ -20,23 +20,26 @@ Weapon::Weapon(
     mCombinedTexture(combinedTexture),
     mAttackRange(attackRange),
     mKnockbackSpeed(knockbackSpeed),
-    mKnockbackDuration(knockbackDuration)
-{}
+    mKnockbackDuration(knockbackDuration) {}
 
 float Weapon::getDamage() const {
     return mAttackDamage;
 }
+
 float Weapon::getAttackRange() const {
     return mAttackRange;
 }
+
 float Weapon::getKnockbackSpeed() const {
     return mKnockbackSpeed;
 }
+
 float Weapon::getKnockbackDuration() const {
     return mKnockbackDuration;
 }
 
 Weapon::~Weapon() {}
+
 Texture2D* Weapon::getCombinedTexture() const {return mCombinedTexture;}
 
 void Weapon::render() {}
@@ -56,7 +59,6 @@ void Weapon::useAbilityE(Entity *player, const std::vector<Enemy *> &enemies) {
 
 Weapon* createWeapon(WeaponID id) {
     if (id == NO_WEAPON) return nullptr;
-
     if (id == FIRE_SWORD){
         WeaponTextures& textures = getWeaponTextures(id);
         return new FireSword(

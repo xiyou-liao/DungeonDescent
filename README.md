@@ -53,23 +53,9 @@ The System AI is charging the Chaos Crystal. Destroy the crystal before it becom
 | H | Open/Close Tutorial |
 | TAB | Quit Game |
 
-## Weapons
-
-Choose from three weapons, each with a different combat style and ability.
-
-| Weapon | Combat Style |
-|---|---|
-| Fire Sword | Offensive melee combat and area-of-effect fire attacks |
-| Frost Scythe | Crowd control with enemy-freezing abilities |
-| Lightning Flail | Fast-paced combat with lightning-based attacks and movement |
-
 ## Technologies Used
 
 **C++ · raylib · GLSL · CMake · Git**
-
-## Screenshots
-
-Coming soon!
 
 ## Credits
 

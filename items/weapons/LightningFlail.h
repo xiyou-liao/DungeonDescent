@@ -22,12 +22,8 @@ public:
     ~LightningFlail() override;
     void render() override;
     void renderWeaponStatus() override;
-    //  void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
- //   void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void useAbilityE(Entity* player, const std::vector<Enemy*>& enemies) override;
     void update(float deltaTime) override;
-    void animateFrostShock(float deltaTime);
-    void renderFrostShock();
     void dashToNextEnemy();
     void endAbilityE();
     bool isDoingMovementAbility() const override;
@@ -35,7 +31,6 @@ public:
     void resetCooldown();
 
 private:
-
     float EDamage = 300.0f;
     float ERadius = 700.0f;
     float EDashInterval = 0.15f;
@@ -55,4 +50,5 @@ private:
     Vector2 mLightningStart = {0.0f, 0.0f};
     Vector2 mLightningEnd = {0.0f, 0.0f};
 };
+
 #endif //LIGHTNINGFLAIL_H

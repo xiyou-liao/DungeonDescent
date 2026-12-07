@@ -30,14 +30,14 @@ Player::Player(
 Player::~Player() {
     delete mWeapon;
     mWeapon = nullptr;
-    for (auto& item : mInventory) {
+    for (pair<Consumable*, int>& item : mInventory) {
         delete item.first;
     }
-
     mInventory.clear();
     UnloadSound(enemyHitSound);
     UnloadSound(playerFootsteps);
 }
+
 void Player::handleMovement(float deltaTime) {
     resetVelocity();
     if (IsKeyDown(KEY_W)) moveUp();
@@ -46,17 +46,14 @@ void Player::handleMovement(float deltaTime) {
     if (IsKeyDown(KEY_D)) moveRight();
     normalizeVelocity();
 
-    if (IsKeyDown(KEY_W) || IsKeyDown(KEY_S) ||
-       IsKeyDown(KEY_A) || IsKeyDown(KEY_D)) {
-
+    if (IsKeyDown(KEY_W) || IsKeyDown(KEY_S) || IsKeyDown(KEY_A) || IsKeyDown(KEY_D)) {
         mFootstepTimer -= deltaTime;
 
         if (mFootstepTimer <= 0.0f) {
             PlaySound(playerFootsteps);
             mFootstepTimer = mFootstepInterval;
         }
-       }
-    else {
+    }else {
         mFootstepTimer = 0.0f;
     }
 }
@@ -70,9 +67,9 @@ bool Player::isDescendingStairs(Vector2 staircaseTopLeft, Vector2 staircaseBotto
     }
     return false;
 }
-void Player::update(float deltaTime) {
 
-}
+void Player::update(float deltaTime) {}
+
 void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     if (!updatePlayerState(deltaTime)) return;
 
@@ -81,11 +78,10 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     for (Enemy* enemy : enemies) {
         collidableEntities.push_back(enemy);
     }
-
     move(deltaTime, map, collidableEntities);
-    //PlaySound(playerFootsteps);
     animate(deltaTime);
 }
+
 void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const std::vector<Enemy*>& enemies) {
     if (!updatePlayerState(deltaTime)) return;
 
@@ -96,7 +92,7 @@ void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const
     }
 
     move(deltaTime, topLeft, bottomRight, collidableEntities);
-   // PlaySound(playerFootsteps);
+
     animate(deltaTime);
 }
 
@@ -127,6 +123,7 @@ bool Player::updatePlayerState(float deltaTime) {
 
     return true;
 }
+
 void Player::updateEffects(float deltaTime) {
     for (size_t i = 0; i < mActiveEffects.size();) {
         mActiveEffects[i].timeRemaining -= deltaTime;
@@ -182,27 +179,22 @@ void Player::handleInput(const std::vector<Enemy*>& enemies, Vector2 mousePositi
 }
 
 void Player::handleAttack(const vector<Enemy*>& enemies, Vector2 mousePosition) {
-
     if (!IsMouseButtonDown(MOUSE_BUTTON_LEFT) || !isAlive() || !mWeapon || getAnimation() == ATTACK) return;
 
     for (Enemy* enemy : enemies) {
-      //  cout << "checking enemy" << endl;
         if (!enemy || !enemy->isAlive() || !enemy->isActive()) continue;
         if (isMouseClickedOnEntity(mousePosition, enemy)) {
-          //  cout << "mouse clicked on entity" << endl;
             basicAttack(enemy);
             if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
             break;
         }
     }
-
 }
 
 float Player::getAttackDamage() const {
     float damage = 5.0f;
     if (mWeapon) damage = mWeapon->getDamage();
     return damage * getEffectMultiplier(STRENGTH_BOOST);
-
 }
 
 float Player::getEffectMultiplier(EffectType type) const {
@@ -238,6 +230,7 @@ void Player::handleSpecialAbilities(const std::vector<Enemy *> &enemies) {
         useAbilityQ();
     }
 }
+
 void Player::handleConsumableUse(const std::vector<Enemy*>& enemies) {
     for (size_t i = 0; i < mInventory.size(); i++) {
         if (IsKeyPressed(KEY_ONE + i)) {
@@ -254,11 +247,12 @@ void Player::useAbilityR() {
     setFootstepInterval(0.20f);
 }
 
-void Player::useAbilityQ() { //maybe screen flashes green for a bit
+void Player::useAbilityQ() {
     if (mQCooldownRemaining > 0.0f) return;
     mQCooldownRemaining = QCooldown;
     increaseHealth(mQHealthIncrease);
 }
+
 void Player::render() {
     Entity::render();
 
@@ -384,6 +378,7 @@ void Player::decreaseHealth(float damage) {
 void Player::addGold(float gold) {
     mCoinBag += gold;
 }
+
 void Player::spendGold(float gold) {
     mCoinBag -= gold;
 }
@@ -396,7 +391,6 @@ void Player::setFootstepInterval(float footsteps) {
     mFootstepInterval = footsteps;
 }
 
-
 bool Player::addConsumableToInventory(Consumable* consumable) {
     if (!consumable) return false;
 
@@ -406,6 +400,7 @@ bool Player::addConsumableToInventory(Consumable* consumable) {
             return true;
         }
     }
+
     if (mInventory.size() >= 9) return false; //max inventory size is 9
     mInventory.push_back({consumable, 1});
     return true;

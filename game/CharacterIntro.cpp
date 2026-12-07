@@ -1,6 +1,3 @@
-//Xiyou Liao
-//CharacterIntros.cpp
-
 #include "CharacterIntro.h"
 
 CharacterIntro::CharacterIntro() : Scene{ { 0.0f, 0.0f }, "#000000" } {}

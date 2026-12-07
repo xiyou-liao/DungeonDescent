@@ -1,4 +1,3 @@
-
 #ifndef FIRESWORD_H
 #define FIRESWORD_H
 
@@ -19,7 +18,6 @@ public:
     ~FireSword() override;
     void render() override;
     void renderWeaponStatus() override;
- //   void useAbilityQ(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void useAbilityE(Vector2 playerPosition, const std::vector<Enemy*>& enemies) override;
     void update(float deltaTime) override;
     void animateFireStorm(float deltaTime);
@@ -27,7 +25,6 @@ public:
     void resetCooldown();
 
 private:
-
     float EDamage = 250.0f;
     float ERadius = 200.0f;
     float EDuration = 1.5f;
@@ -43,4 +40,5 @@ private:
     int mECurrentFrameIndex = 0;
     float mEAnimationTime = 0.0f;
 };
+
 #endif //FIRESWORD_H

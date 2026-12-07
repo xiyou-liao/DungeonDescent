@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/6/2026.
-//
-
 #ifndef CHARACTERINTROS_H
 #define CHARACTERINTROS_H
 

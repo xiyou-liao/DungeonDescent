@@ -1,6 +1,3 @@
-//Xiyou Liao
-//ChooseWeapon.cpp
-
 #include "ChooseWeapon.h"
 
 ChooseWeapon::ChooseWeapon() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
@@ -80,7 +77,6 @@ void ChooseWeapon::render(){
          GREEN
       );
    }
-
 }
 
 void ChooseWeapon::renderWeaponStats(int x, int y, float damage, float range, float knockback, const char* special) {

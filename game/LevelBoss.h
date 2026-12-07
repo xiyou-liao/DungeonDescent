@@ -1,16 +1,10 @@
-//
-// Created by xiyou on 12/5/2026.
-//
-
 #ifndef LEVELBOSS_H
 #define LEVELBOSS_H
 
 #include "Scene.h"
 
-enum BossAttack {MISSILES};
 class LevelBoss : public Scene {
 public:
-
     LevelBoss();
     LevelBoss(Vector2 origin, const char *bgHexCode);
     ~LevelBoss();
@@ -24,7 +18,6 @@ public:
 
     void render() override;
     void shutdown() override;
-
 
 private:
     Texture2D bossArenaTexture = LoadTexture("assets/backgrounds/bossArena.png");

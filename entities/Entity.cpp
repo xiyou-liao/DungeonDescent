@@ -1,9 +1,6 @@
 #include "Entity.h"
 
 void Entity::move(float deltaTime) {
-    // std::cout << mVelocity.x << ", "
-    //         << mVelocity.y << std::endl;
-
     mPosition.x += mVelocity.x * deltaTime;
     mPosition.y += mVelocity.y * deltaTime;
 }
@@ -78,20 +75,26 @@ bool Entity::isCollidingWithAnything(Map* map, const std::vector<Entity*>& colli
     return false;
 }
 bool Entity::isAlive() const {return mHealth > 0;}
+
 Vector2 Entity::getPosition() const {return mPosition;}
+
 float Entity::getHealth() const {return mHealth;}
+
 float Entity::getMaxHealth() const {return mMaxHealth;}
 
 void Entity::setVelocityDirection(Vector2 direction) {
     mVelocity.x = direction.x * mSpeed;
     mVelocity.y = direction.y * mSpeed;
 }
+
 void Entity::setVelocity(Vector2 velocity) {
     mVelocity = velocity;
 }
+
 void Entity::setSpeed(float newSpeed) {mSpeed = newSpeed;}
 
 void Entity::deactivate() {mEntityStatus = INACTIVE;}
+
 void Entity::activate() {mEntityStatus = ACTIVE;}
 
 Entity::Entity() :
@@ -129,22 +132,19 @@ Entity::Entity(
 
 Entity::~Entity() {}
 
-
 void Entity::animate(float deltaTime) {
-
     if (mAnimation == WALK) {
         mAnimationIndices = mWalkAnimationAtlas.at(mDirection);
     }else if (mAnimation == ATTACK) {
         mAnimationIndices = mAttackAnimationAtlas.at(mDirection);
     }
+
     if (mAnimationIndices.empty()) return;
     mAnimationTime += deltaTime;
     float secondsPerFrame = 1.0f / mFrameSpeed;
 
-    if (mAnimationTime >= secondsPerFrame)
-    {
+    if (mAnimationTime >= secondsPerFrame){
         mAnimationTime = 0.0f;
-
         mCurrentFrameIndex++;
         if (mCurrentFrameIndex >= mAnimationIndices.size()) {
             if (mAnimation == ATTACK) {
@@ -157,35 +157,7 @@ void Entity::animate(float deltaTime) {
         }
     }
 }
-//
-// void Entity::render() {
-//     if (mEntityStatus == INACTIVE) return;
-//
-//     Rectangle textureArea;
-//
-//     textureArea = getUVRectangle(
-//         &mTexture,
-//         mAnimationIndices[mCurrentFrameIndex],
-//         mSpriteSheetDimensions.x,
-//         mSpriteSheetDimensions.y
-//     );
-//
-//     Rectangle destinationArea = {
-//         mPosition.x, mPosition.y, mScale.x, mScale.y
-//     };
-//
-//     Vector2 originOffset = { mScale.x / 2.0f, mScale.y / 2.0f };
-//
-//     DrawTexturePro(
-//         mTexture,
-//         textureArea, destinationArea, originOffset,
-//         0.0f, WHITE
-//     );
-//     DrawText(TextFormat("%.0f", mHealth), mPosition.x,
-//         mPosition.y - mScale.y /2.0f, 15, RED);
-//     //uncomment to see collision boxes for entities
-//     displayCollider();
-// }
+
 void Entity::setTint(Color tint) {
     mTint = tint;
 }
@@ -213,8 +185,7 @@ void Entity::render() {
         textureArea, destinationArea, originOffset,
         0.0f, mTint
     );
-    // DrawText(TextFormat("%.0f", mHealth), mPosition.x,
-    //     mPosition.y - mScale.y /2.0f, 15, RED);
+
     //uncomment to see collision boxes for entities
     //displayCollider();
 }
@@ -277,7 +248,6 @@ Direction Entity::getDirection() const {
 
 void Entity::setTexture(Texture2D* texture) {
     if (!texture) return;
-
     mTexture = *texture;
     mCurrentFrameIndex = 0;
     mAnimationTime = 0.0f;
@@ -328,7 +298,6 @@ void Entity::checkCollisionY(const std::vector<Entity*>& collidableEntities){
                 mPosition.y += yOverlap;
                 mVelocity.y = 0;
                 mIsCollidingTop = true;
-
             }
         }
     }
@@ -365,7 +334,6 @@ void Entity::checkCollisionX(const std::vector<Entity*>& collidableEntities){
                 mVelocity.x  = 0;
 
                 mIsCollidingLeft = true;
-
             }
         }
     }
@@ -383,6 +351,7 @@ bool Entity::isColliding(Entity *other) const {
 }
 
 bool Entity::isActive() const {return mEntityStatus == ACTIVE;}
+
 void Entity::resetColliderFlags() {
     mIsCollidingTop    = false;
     mIsCollidingBottom = false;
@@ -421,6 +390,7 @@ Rectangle Entity::getCollider() const {
 }
 
 void Entity::setDirection(Direction dir) {mDirection = dir;}
+
 void Entity::setDirection(Vector2 dir) {
     float dirX = fabs(dir.x);
     float dirY = fabs(dir.y);
@@ -471,5 +441,4 @@ bool Entity::isMouseClickedOnEntity(Vector2 mousePosition, Entity* entity) {
         return true;
     }
     return false;
-
 }

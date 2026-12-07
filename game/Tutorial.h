@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/5/2026.
-//
-
 #ifndef TUTORIAL_H
 #define TUTORIAL_H
 

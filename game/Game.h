@@ -15,15 +15,12 @@
 #define LOG(argument) std::cout << argument << '\n'
 
 enum AppStatus { TERMINATED, RUNNING };
-//enum TextureType { SINGLE, ATLAS };
 enum SceneID { NO_SCENE = -1, TITLE_SCREEN, INTRO, TUTORIAL, CHOOSE_WEAPON, CHARACTER_INTRO, STORE, LEVEL_A, LEVEL_B, VILLAIN_SPEECH, LEVEL_BOSS, WIN, LOSE };
 enum Direction {UP, DOWN, LEFT, RIGHT};
 enum Status {ACTIVE, INACTIVE};
 enum WeaponID {NO_WEAPON = -1, FIRE_SWORD, FROST_SCYTHE, LIGHTNING_FLAIL};
 enum ConsumableID {NO_CONSUMABLE = -1, MOONSHINE, HOURGLASS};
 enum EffectType {NO_EFFECT, STRENGTH_BOOST, BLINDNESS, POISON};
-
-
 
 struct ActiveEffect {
     EffectType type;

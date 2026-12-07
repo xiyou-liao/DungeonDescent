@@ -1,8 +1,6 @@
-
 #ifndef ITEM_H
 #define ITEM_H
 #include "../game/Game.h"
-
 
 class Item {
 public:
@@ -15,7 +13,7 @@ public:
 private:
     std::string mName;
     Status mStatus = ACTIVE;
-
     Texture2D mTexture;
 };
+
 #endif //ITEM_H

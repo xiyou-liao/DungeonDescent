@@ -1,6 +1,3 @@
-//Xiyou Liao
-//Game.cpp
-
 #include "Game.h"
 
 std::map<WeaponID, WeaponTextures> weaponTextures;
@@ -63,8 +60,7 @@ void panCamera(Camera2D *camera, const Vector2 *targetPosition) {
 }
 
 void renderObject(const Texture2D *texture, const Vector2 *position,
-                  const Vector2 *scale)
-{
+                  const Vector2 *scale) {
     // Whole texture (UV coordinates)
     Rectangle textureArea = {
         // top-left corner
@@ -128,7 +124,6 @@ void unloadWeaponTextures() {
         UnloadTexture(entry.second.singleTexture);
         UnloadTexture(entry.second.combinedTexture);
     }
-
     weaponTextures.clear();
 }
 

@@ -1,5 +1,3 @@
-
-
 #ifndef PLAYER_H
 #define PLAYER_H
 
@@ -8,9 +6,9 @@
 #include "../items/consumables/Consumable.h"
 
 class Enemy;
+
 class Player : public Entity {
 public:
-    //Player(Vector2 position, Vector2 scale, const char* textureFilePath);
     Player(
         Vector2 position,
         Vector2 scale,
@@ -59,7 +57,7 @@ public:
 
     void prepareForLevel(Vector2 spawnPosition);
     bool isDescendingStairs(Vector2 staircaseTopLeft, Vector2 staircaseBottomRight) const;
-  //  Inventory& getInventory();
+
 private:
     Weapon* mWeapon = nullptr;
     bool isRunning = false;
@@ -82,6 +80,5 @@ private:
     std::vector<std::pair<Consumable*, int>> mInventory;
     std::vector<ActiveEffect> mActiveEffects;
 };
-
 
 #endif //PLAYER_H

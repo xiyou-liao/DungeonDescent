@@ -19,7 +19,6 @@ public:
 
     void build();
     void render();
-  //  bool isSolidTileAt(Vector2 position, float *xOverlap, float *yOverlap);
     bool isWalkable(int tileID) const;
     bool isOnStaircase(Vector2 playerPosition) const;
     bool isColliding(Rectangle collider) const;
@@ -35,7 +34,6 @@ public:
     float getRightBoundary() const { return mRightBoundary; }
     float getTopBoundary() const { return mTopBoundary; }
     float getBottomBoundary() const { return mBottomBoundary; }
-
 
 private:
     int mMapColumns;

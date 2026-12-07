@@ -1,7 +1,3 @@
-//
-// Created by xiyou on 12/2/2026.
-//
-
 #ifndef CONSUMABLES_H
 #define CONSUMABLES_H
 #include "../Item.h"
@@ -21,7 +17,6 @@ public:
 private:
     ConsumableID mConsumableID;
     float mPrice;
-
 };
 
 #endif //CONSUMABLES_H

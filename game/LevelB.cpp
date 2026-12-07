@@ -1,6 +1,3 @@
-//Xiyou Liao
-//LevelB.cpp
-
 #include "LevelB.h"
 
 #include "../items/weapons/FrostScythe.h"
@@ -18,7 +15,6 @@ LevelB::~LevelB() {
     UnloadTexture(gymTrollTexture);
     UnloadTexture(magicLichTexture);
     UnloadTexture(chaosCrystalTexture);
-
     UnloadMusicStream(mBGM);
 }
 
@@ -29,7 +25,6 @@ void LevelB::initialize(){
     mBGM.looping = true;
     SetMusicVolume(mBGM, 0.5f);
     PlayMusicStream(mBGM);
-
 
     //Map
     mGameState.map = new Map(
@@ -53,8 +48,6 @@ void LevelB::initialize(){
         rightTile.y + TILE_DIMENSION / 2.0f
     };
     mGameState.player->prepareForLevel(mGameState.map->getCoords(43,26));
-    // Weapon* chosenWeapon = createWeapon(mGameState.selectedWeapon);
-    // mGameState.player->equipWeapon(chosenWeapon);
 
     srand(static_cast<unsigned int>(time(nullptr)));
     spawnCodingGoblin(30, &codingGoblinTexture);
