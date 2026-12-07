@@ -221,7 +221,6 @@ void processInput() {
 }
 
 void update() {
-
     // Delta time
     float ticks = static_cast<float>(GetTime());
     float deltaTime = ticks - gPreviousTicks;
@@ -288,12 +287,13 @@ void render() {
         gShader.end();
     }
     if (isAbleToHaveShaders) {
+        DrawRectangle(0.0, 900, SCREEN_WIDTH, 100, DARKGRAY);
         gCurrentScene->getState().player->renderWeaponStatus();
         gCurrentScene->getState().player->renderPlayerStatus();
         gCurrentScene->getState().player->renderInventory();
         gCurrentScene->getState().player->renderEffects();
-        DrawText("Press H for tutorial", 800, 900, 30, BLACK);
 
+        DrawText("Press H for Tutorial", 1100, 950, 30, BLACK);
     }
 
     EndDrawing();

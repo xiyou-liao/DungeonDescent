@@ -13,7 +13,7 @@ void VillainSpeech::initialize() {
     villainSpeechSequence = LoadMusicStream("assets/audio/villainSpeech.mp3");
     villainSpeechSequence.looping = false;
     mAudioFinished = false;
-    SetMusicVolume(villainSpeechSequence, 0.5f);
+    SetMusicVolume(villainSpeechSequence, 0.65f);
     PlayMusicStream(villainSpeechSequence);
 }
 
@@ -32,12 +32,6 @@ void VillainSpeech::update(float deltaTime){
 
 void VillainSpeech::renderCaptions() {
     float audioTime = GetMusicTimePlayed(villainSpeechSequence);
-
-    //     DrawText(
-    //     TextFormat("Audio Time: %.2f",
-    //         GetMusicTimePlayed(villainSpeechSequence)),
-    //     10, 900, 25, GREEN
-    // );
 
     for (const Caption& caption : mCaptions) {
         if (audioTime >= caption.startTime && audioTime < caption.endTime) {

@@ -197,8 +197,11 @@ void LightningFlail::render() {
 }
 
 void LightningFlail::renderWeaponStatus() {
-    DrawText(TextFormat("E Cooldown: %.0fs", mECooldownRemaining), 10.0f,
-        900.0f, 30, RED);
+    if (mECooldownRemaining > 0.0f) {
+        DrawText(TextFormat("E: %.0fs", mECooldownRemaining), 190.0f,
+        950.0f, 30, RED);
+    }
+
 }
 
 void LightningFlail::resetCooldown() {

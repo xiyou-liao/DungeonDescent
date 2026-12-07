@@ -21,6 +21,7 @@ public:
 
 private:
     Texture2D titleScreenTexture = {};
+    Music mBGM = {};
 };
 
 #endif //TITLESCREEN_H

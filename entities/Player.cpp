@@ -275,14 +275,23 @@ void Player::render() {
 
 void Player::renderPlayerStatus() const {
     if (!isAlive()) return;
-    DrawText(TextFormat("R Cooldown: %.0fs", mRCooldownRemaining), 10.0f,
+
+    if (mRCooldownRemaining > 0.0f) {
+        DrawText(TextFormat("R: %.1fs", mRCooldownRemaining), 360.0f,
         950.0f, 30, RED);
+    }
 
-    DrawText(TextFormat("Q Cooldown: %.0fs", mQCooldownRemaining), 10.0f,
-        850.0f, 30, RED);
+    if (mQCooldownRemaining > 0.0f) {
+        DrawText(TextFormat("Q: %.1fs", mQCooldownRemaining), 20.0f,
+        950.0f, 30, RED);
+    }
 
-    DrawText(TextFormat("Gold: %.1f", mCoinBag), 10.0f,
-        200.0f, 30, YELLOW);
+    const char* goldText = TextFormat("Gold: %.0f", mCoinBag);
+    DrawText(
+        goldText,
+        (SCREEN_WIDTH - MeasureText(goldText, 30)) / 2,
+        950, 30, GOLD
+    );
 }
 
 void Player::renderWeaponStatus() const {

@@ -9,16 +9,23 @@ TitleScreen::TitleScreen(Vector2 origin, const char *bgHexCode) : Scene{ origin,
 
 TitleScreen::~TitleScreen() {
    UnloadTexture(titleScreenTexture);
+   UnloadMusicStream(mBGM);
 }
 
 void TitleScreen::initialize() {
    titleScreenTexture = LoadTexture("assets/backgrounds/titleScreen.png");
+   //credit to Kevin MacLeod's "Evening"
+   mBGM = LoadMusicStream("assets/audio/Evening.mp3");
+   mBGM.looping = true;
+   SetMusicVolume(mBGM, 0.5f);a
+   PlayMusicStream(mBGM);
 }
 
 void TitleScreen::update(float deltaTime){
-  if (IsKeyPressed(KEY_ENTER)) {
+   UpdateMusicStream(mBGM);
+   if (IsKeyPressed(KEY_ENTER)) {
      mGameState.nextSceneID = INTRO;
-  }
+   }
 }
 
 void TitleScreen::render(){

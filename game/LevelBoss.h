@@ -29,7 +29,7 @@ public:
 private:
     Texture2D bossArenaTexture = LoadTexture("assets/backgrounds/bossArena.png");
     Texture2D missileTexture = LoadTexture("assets/sprites/missile.png");
-    Texture2D crystalTexture = LoadTexture("assets/sprites/chaosCrystal.png");
+    Texture2D crystalTexture = LoadTexture("assets/sprites/chaosCrystalCharging.png");
     Texture2D codingGoblinTexture = LoadTexture("assets/sprites/codingGoblin.png");
     Texture2D gymTrollTexture = LoadTexture("assets/sprites/gymTroll.png");
     Texture2D magicLichTexture = LoadTexture("assets/sprites/magicLich.png");

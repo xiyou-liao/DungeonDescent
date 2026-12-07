@@ -27,15 +27,12 @@ void LevelBoss::initialize(){
     mGameState.nextSceneID = NO_SCENE;
     mBGM = LoadMusicStream("assets/audio/Burnt_Spirit.mp3");
     mBGM.looping = true;
-    SetMusicVolume(mBGM, 0.5f);
+    SetMusicVolume(mBGM, 0.2f);
     PlayMusicStream(mBGM);
 
     mGameState.player->prepareForLevel({750, 830});
 
-    Vector2 crystalPosition = {
-        (mArenaTopLeft.x + mArenaBottomRight.x) / 2.0f,
-        (mArenaTopLeft.y + mArenaBottomRight.y) / 2.0f
-    };
+    Vector2 crystalPosition = getRandomPosition();
     ChaosCrystal* chaosCrystal = new ChaosCrystal(
         crystalPosition, {200.0f, 200.0f}, 10000.0f, 1000000.0f, 0.0f, &crystalTexture, {1, 1}
     );
@@ -131,11 +128,13 @@ void LevelBoss::render(){
     }
     //render crystal health and charging amount
     if (!mGameState.enemies.empty()) {
+        DrawText("Crystal Health", 10.0f, 50.0f, 30, RED );
         mGameState.enemies[0]->renderHealthBar(
             {100.0f, 50.0f},
             {600.0f, 30.0f}, RED
         );
 
+        DrawText("Crystal Charge", 10.0f, 90.0f, 30, YELLOW );
         float healthPercentage = mCrystalChargingAmount / mMaxCrystalCharge;
         //entire charging bar
         DrawRectangle(
