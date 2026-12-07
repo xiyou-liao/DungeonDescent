@@ -17,7 +17,7 @@ void TitleScreen::initialize() {
    //credit to Kevin MacLeod's "Evening"
    mBGM = LoadMusicStream("assets/audio/Evening.mp3");
    mBGM.looping = true;
-   SetMusicVolume(mBGM, 0.5f);a
+   SetMusicVolume(mBGM, 0.5f);
    PlayMusicStream(mBGM);
 }
 

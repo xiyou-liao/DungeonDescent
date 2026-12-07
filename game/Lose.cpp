@@ -17,9 +17,9 @@ void Lose::initialize() {
 }
 
 void Lose::update(float deltaTime){
-    if (IsKeyPressed(KEY_ENTER)) {
-        mGameState.nextSceneID = TITLE_SCREEN;
-    }
+    // if (IsKeyPressed(KEY_ENTER)) {
+    //     mGameState.nextSceneID = TITLE_SCREEN;
+    // }
     UpdateMusicStream(loseAudioSequence);
 }
 
@@ -62,8 +62,8 @@ void Lose::renderCaptions() {
 
 void Lose::render(){
     renderCaptions();
-    DrawText("Press ENTER to START OVER",
-            (SCREEN_WIDTH - MeasureText("Press ENTER to START OVER", 30)) / 2,
+    DrawText("Press TAB to exit",
+            (SCREEN_WIDTH - MeasureText("Press TAB to exit", 30)) / 2,
             900, 30, WHITE);
 }
 

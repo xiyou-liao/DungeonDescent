@@ -237,13 +237,13 @@ void Store::render() {
                     DrawText(
                         "50% chance of 3x strength",
                         x + 30, y + 365,
-                        30, DARKBLUE
+                        30, BLACK
                     );
 
                     DrawText(
                         "50% chance of blindness",
                         x + 30, y + 415,
-                        30, DARKBLUE
+                        30, BLACK
                     );
 
                     break;

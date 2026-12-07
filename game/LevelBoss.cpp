@@ -128,13 +128,11 @@ void LevelBoss::render(){
     }
     //render crystal health and charging amount
     if (!mGameState.enemies.empty()) {
-        DrawText("Crystal Health", 10.0f, 50.0f, 30, RED );
         mGameState.enemies[0]->renderHealthBar(
             {100.0f, 50.0f},
             {600.0f, 30.0f}, RED
         );
 
-        DrawText("Crystal Charge", 10.0f, 90.0f, 30, YELLOW );
         float healthPercentage = mCrystalChargingAmount / mMaxCrystalCharge;
         //entire charging bar
         DrawRectangle(

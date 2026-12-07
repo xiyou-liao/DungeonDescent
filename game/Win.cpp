@@ -71,8 +71,8 @@ void Win::render(){
         DrawText("#1207-EARTH-2026",
                  (SCREEN_WIDTH - MeasureText("#29803-EARTH-2026", 50)) / 2,
                  480, 50, RED);
-        DrawText("Press ENTER to START OVER",
-            (SCREEN_WIDTH - MeasureText("Press ENTER to START OVER", 30)) / 2,
+        DrawText("Press TAB to exit",
+            (SCREEN_WIDTH - MeasureText("Press TAB to exit", 30)) / 2,
             900, 30, WHITE);
     }
 }
