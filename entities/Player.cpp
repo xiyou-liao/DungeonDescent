@@ -22,7 +22,10 @@ Player::Player(
               {LEFT, {40, 41, 42, 43, 44, 45, 46, 47}},
               {RIGHT, {56, 57, 58, 59, 60, 61, 62, 63}}
           }
-    ) {}
+    ) {
+    SetSoundVolume(enemyHitSound, 0.2f);
+    SetSoundVolume(playerFootsteps, 0.3f);
+}
 
 Player::~Player() {
     delete mWeapon;
@@ -32,14 +35,30 @@ Player::~Player() {
     }
 
     mInventory.clear();
+    UnloadSound(enemyHitSound);
+    UnloadSound(playerFootsteps);
 }
-void Player::handleMovement() {
+void Player::handleMovement(float deltaTime) {
     resetVelocity();
     if (IsKeyDown(KEY_W)) moveUp();
     if (IsKeyDown(KEY_S)) moveDown();
     if (IsKeyDown(KEY_A)) moveLeft();
     if (IsKeyDown(KEY_D)) moveRight();
     normalizeVelocity();
+
+    if (IsKeyDown(KEY_W) || IsKeyDown(KEY_S) ||
+       IsKeyDown(KEY_A) || IsKeyDown(KEY_D)) {
+
+        mFootstepTimer -= deltaTime;
+
+        if (mFootstepTimer <= 0.0f) {
+            PlaySound(playerFootsteps);
+            mFootstepTimer = mFootstepInterval;
+        }
+       }
+    else {
+        mFootstepTimer = 0.0f;
+    }
 }
 
 bool Player::isDescendingStairs(Vector2 staircaseTopLeft, Vector2 staircaseBottomRight) const {
@@ -64,7 +83,7 @@ void Player::update(float deltaTime, const vector<Enemy*>& enemies, Map* map) {
     }
 
     move(deltaTime, map, collidableEntities);
-
+    //PlaySound(playerFootsteps);
     animate(deltaTime);
 }
 void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const std::vector<Enemy*>& enemies) {
@@ -77,6 +96,7 @@ void Player::update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const
     }
 
     move(deltaTime, topLeft, bottomRight, collidableEntities);
+   // PlaySound(playerFootsteps);
     animate(deltaTime);
 }
 
@@ -94,6 +114,7 @@ bool Player::updatePlayerState(float deltaTime) {
     if (mRTimeRemaining <= 0.0f) {
         mRTimeRemaining = 0.0f;
         setSpeed(DEFAULT_SPEED);
+        setFootstepInterval(0.35f);
     }
     mRCooldownRemaining -= deltaTime;
     if (mRCooldownRemaining <= 0.0f) mRCooldownRemaining = 0.0f;
@@ -102,7 +123,7 @@ bool Player::updatePlayerState(float deltaTime) {
     if (mQCooldownRemaining <= 0.0f) mQCooldownRemaining = 0.0f;
 
     updateEffects(deltaTime);
-    handleMovement();
+    handleMovement(deltaTime);
 
     return true;
 }
@@ -147,7 +168,7 @@ void Player::basicAttack(Enemy* enemy) {
         setAnimation(ATTACK);
         enemy->decreaseHealth(getAttackDamage());
         enemy->knockback(getPosition(), mWeapon->getKnockbackSpeed(), mWeapon->getKnockbackDuration());
-        //if (enemy->getHealth() <= 0.0f) addGold(enemy->getLoot());
+        PlaySound(enemyHitSound);
     }
 }
 
@@ -230,6 +251,7 @@ void Player::useAbilityR() {
     mRTimeRemaining = RDuration;
     mRCooldownRemaining = RCooldown;
     setSpeed(mRSpeed);
+    setFootstepInterval(0.20f);
 }
 
 void Player::useAbilityQ() { //maybe screen flashes green for a bit
@@ -359,6 +381,10 @@ void Player::spendGold(float gold) {
 
 float Player::getGold() const {
     return mCoinBag;
+}
+
+void Player::setFootstepInterval(float footsteps) {
+    mFootstepInterval = footsteps;
 }
 
 

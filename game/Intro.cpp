@@ -64,9 +64,6 @@ void Intro::renderCaptions() {
             break;
         }
     }
-    if (audioTime >= mCaptions.back().endTime) {
-        DrawText("Quest: Find the Chaos Crystal", 500, 400, 60, GREEN);
-    }
 }
 
 void Intro::render(){
@@ -77,12 +74,14 @@ void Intro::render(){
         const char* text = "Quest: Find the Chaos Crystal";
         DrawText(text,
             (SCREEN_WIDTH - MeasureText(text, 60)) / 2,
-            400, 60, WHITE);
-    }
+            400, 60, GREEN);
 
+    }
     DrawText("Press ENTER to continue",
              (SCREEN_WIDTH - MeasureText("Press ENTER to continue", 30)) / 2,
              900, 30, WHITE);
+
+
 
 }
 

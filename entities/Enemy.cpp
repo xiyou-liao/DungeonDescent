@@ -34,6 +34,27 @@ void Enemy::update(float deltaTime) {
 
     resetVelocity();
 
+    if (mKnockbackTime > 0.0f) {
+        Vector2 velocity = mKnockbackDir * mKnockbackSpeed;
+
+        setVelocity(velocity);
+
+        float movementTime = deltaTime;
+        if (mKnockbackTime < deltaTime) movementTime = mKnockbackTime;
+
+        move(movementTime);
+        mKnockbackTime -= movementTime;
+        return;
+    }
+
+    if (mFreezeTime > 0.0f) {
+        mFreezeTime -= deltaTime;
+        setTint(ColorFromHex("#B9E7FF"));
+        if (mFreezeTime < 0.0f) mFreezeTime = 0.0f;
+        return;
+    }
+    setTint(WHITE);
+
     if (getTarget() && getTarget()->isAlive()) {
         AIActivate(getTarget(), deltaTime);
     }

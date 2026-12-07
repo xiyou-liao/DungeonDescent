@@ -28,6 +28,8 @@ void LevelA::initialize(){
     mBGM.looping = true;
     SetMusicVolume(mBGM, 0.5f);
     PlayMusicStream(mBGM);
+
+
     //Map
     mGameState.map = new Map(
         50, 50,

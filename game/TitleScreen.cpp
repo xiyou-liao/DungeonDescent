@@ -7,9 +7,13 @@ TitleScreen::TitleScreen() : Scene{ { 0.0f, 0.0f }, "#000000" } {}
 
 TitleScreen::TitleScreen(Vector2 origin, const char *bgHexCode) : Scene{ origin, bgHexCode } {}
 
-TitleScreen::~TitleScreen() { shutdown(); }
+TitleScreen::~TitleScreen() {
+   UnloadTexture(titleScreenTexture);
+}
 
-void TitleScreen::initialize() {}
+void TitleScreen::initialize() {
+   titleScreenTexture = LoadTexture("assets/backgrounds/titleScreen.png");
+}
 
 void TitleScreen::update(float deltaTime){
   if (IsKeyPressed(KEY_ENTER)) {
@@ -22,6 +26,4 @@ void TitleScreen::render(){
    renderObject(&titleScreenTexture, &ORIGIN, &scale);
 }
 
-void TitleScreen::shutdown() {
-   UnloadTexture(titleScreenTexture);
-}
+void TitleScreen::shutdown() {}

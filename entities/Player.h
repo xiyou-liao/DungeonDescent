@@ -22,7 +22,7 @@ public:
     void update(float deltaTime, Vector2 topLeft, Vector2 bottomRight, const std::vector<Enemy*>& enemies);
     void update(float deltaTime, const std::vector<Enemy*>& enemies, Map* map);
     bool updatePlayerState(float deltaTime);
-    void handleMovement();
+    void handleMovement(float deltaTime);
     void handleAttack(const std::vector<Enemy*>& enemies, Vector2 mousePosition);
     void render() override;
     void renderWeaponStatus() const;
@@ -42,6 +42,7 @@ public:
     void addGold(float gold);
     void spendGold(float gold);
     float getGold() const;
+    void setFootstepInterval(float footsteps);
 
     ~Player();
     void useConsumable(int index, const std::vector<Enemy*>& enemies);
@@ -74,6 +75,10 @@ private:
 
     float mCoinBag = 0.0f;
 
+    Sound enemyHitSound = LoadSound("assets/audio/enemyHit.wav");
+    Sound playerFootsteps = LoadSound("assets/audio/footsteps.ogg");
+    float mFootstepTimer = 0.0f;
+    float mFootstepInterval = 0.35f;
     std::vector<std::pair<Consumable*, int>> mInventory;
     std::vector<ActiveEffect> mActiveEffects;
 };

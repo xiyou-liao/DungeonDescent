@@ -16,10 +16,6 @@ void Store::initialize(){
 }
 
 void Store::update(float deltaTime) {
-    // if (IsKeyPressed(KEY_BACKSPACE)) {
-    //     mGameState.nextSceneID = LEVEL_B;
-    //     return;
-    // }
     for (size_t i = 0; i < mProducts.size(); i++) {
         if (IsKeyPressed(KEY_ONE + i)) {
             mCurrentlySelectedIndex = i;
@@ -100,11 +96,15 @@ void Store::render() {
 
         Rectangle slotArea = {x, y, slotWidth, slotHeight};
 
+        bool isSelected = (mCurrentlySelectedIndex == i);
         DrawRectangleRec(slotArea, DARKGRAY);
-        DrawRectangleLinesEx(slotArea, 2.0f, GRAY);
+
+        Color color;
+        if (isSelected) color = GOLD;
+        else color = GRAY;
+        DrawRectangleLinesEx(slotArea, 3.0f, color);
 
         Texture2D texture = product->getTexture();
-
 
         float ratio = static_cast<float>(texture.width) / texture.height;
 
@@ -137,32 +137,39 @@ void Store::render() {
         );
     }
 
-    const char* instructions = "Press 1-9 to select item";
+    //const char* instructions = "Press 1-9 to select item";
 
-    float gridWidth = columns * slotWidth + (columns - 1) * spacing;
+   // float gridWidth = columns * slotWidth + (columns - 1) * spacing;
 
-    DrawText(
-        instructions,
-        startX + (gridWidth - MeasureText(instructions, 25)) / 2,
-        startY + gridHeight + 25.0f,
-        25, WHITE
-    );
+    // DrawText(
+    //     instructions,
+    //     startX + (gridWidth - MeasureText(instructions, 25)) / 2,
+    //     startY + gridHeight + 25.0f,
+    //     25, WHITE
+    // );
 
     Rectangle descriptionArea = {
         740.0f, startY,
         560.0f, gridHeight
     };
+
     DrawRectangleRec(descriptionArea, DARKGRAY);
-    if (mCurrentlySelectedIndex >= 0 && mCurrentlySelectedIndex < mProducts.size()) {
-        Consumable* product =
-            mProducts[mCurrentlySelectedIndex];
+    DrawRectangleLinesEx(descriptionArea, 2.0f, GRAY);
+
+    float x = descriptionArea.x;
+    float y = descriptionArea.y;
+
+    if (mCurrentlySelectedIndex >= 0 &&
+        mCurrentlySelectedIndex < mProducts.size()) {
+
+        Consumable* product = mProducts[mCurrentlySelectedIndex];
 
         if (product) {
             Texture2D texture = product->getTexture();
 
             Vector2 descriptionPosition = {
-                descriptionArea.x + 60.0f,
-                descriptionArea.y + 60.0f
+                x + 60.0f,
+                y + 60.0f
             };
 
             Vector2 descriptionScale = {80.0f, 80.0f};
@@ -173,28 +180,145 @@ void Store::render() {
                 &descriptionScale
             );
 
+            const char* itemName = "";
+
+            switch (product->getConsumableID()) {
+                case MOONSHINE:
+                    itemName = "Moonshine";
+                    break;
+
+                case HOURGLASS:
+                    itemName = "Hourglass";
+                    break;
+
+                default:
+                    break;
+            }
+
+            // Item name
+            DrawText(itemName,
+                     x + 120, y + 25,
+                     45, WHITE);
+
+            // Item price
             DrawText(
                 TextFormat("Price: %.0f G", product->getPrice()),
-                descriptionArea.x + 120.0f,
-                descriptionArea.y + 45.0f,
+                x + 120, y + 70,
                 30, GOLD
             );
 
+            // Horizontal divider
+            DrawLine(x + 25, y + 120,
+                     x + 535, y + 120, GRAY);
+
+            // Item description
+            switch (product->getConsumableID()) {
+                case MOONSHINE:
+
+                    DrawText(
+                        "A powerful item with a\n"
+                        "devastating side effect.",
+                        x + 30, y + 150,
+                        30, WHITE
+                    );
+
+                    DrawText(
+                        "Will you take the gamble?",
+                        x + 30, y + 235,
+                        30, GOLD
+                    );
+
+                    DrawText(
+                        "ITEM EFFECTS",
+                        x + 30, y + 310,
+                        30, LIGHTGRAY
+                    );
+
+                    DrawText(
+                        "50% chance of 3x strength",
+                        x + 30, y + 365,
+                        30, BLUE
+                    );
+
+                    DrawText(
+                        "50% chance of blindness",
+                        x + 30, y + 415,
+                        30, BLUE
+                    );
+
+                    break;
+
+                case HOURGLASS:
+
+                    DrawText(
+                        "Resets all weapon and player\n"
+                        "ability cooldowns.",
+                        x + 30, y + 150,
+                        30, WHITE
+                    );
+                    break;
+                default:
+                    break;
+            }
+            bool canAfford = mGameState.player->getGold() >= product->getPrice();
+            const char* affordText = {};
+            Color affordColor;
+            if (canAfford) {
+                affordText = "Able to be purchased";
+                affordColor = GREEN;
+            }else {
+                affordText = "You're too poor to afford this";
+                affordColor = RED;
+            }
             DrawText(
-                "Press ENTER to purchase.",
-                740.0f,
-                startY + gridHeight + 25.0f,
-                25, WHITE
+                affordText,
+                x + 30,
+                y + descriptionArea.height - 55,
+                30,
+                affordColor
             );
         }
+        else {
+            const char* message = "Select an item to view its details.";
+
+            DrawText(
+                message,
+                x + (descriptionArea.width -
+                     MeasureText(message, 22)) / 2,
+                y + descriptionArea.height / 2,
+                22, LIGHTGRAY
+            );
+        }
+        Rectangle instructionArea = {
+            50.0f,
+            SCREEN_HEIGHT - 100.0f,
+            1250.0f,
+            60.0f
+        };
+
+        DrawRectangleRec(instructionArea, DARKGRAY);
+        DrawRectangleLinesEx(instructionArea, 2.0f, GRAY);
+
+        // Select item
+        DrawText("1-2", 85, SCREEN_HEIGHT - 82, 25, GOLD);
+        DrawText("Select Item", 155, SCREEN_HEIGHT - 82, 25, WHITE);
+
+        // Purchase item
+        DrawText("ENTER", 490, SCREEN_HEIGHT - 82, 25, GOLD);
+        DrawText("Purchase Item", 600, SCREEN_HEIGHT - 82, 25, WHITE);
+
+        // Exit store
+        DrawText("B", 1010, SCREEN_HEIGHT - 82, 25, GOLD);
+        DrawText("Exit Store", 1050, SCREEN_HEIGHT - 82, 25, WHITE);
+
+        mGameState.player->renderInventory();
+        // DrawText(
+        //     "Press B to leave store.",
+        //     1000.0f,
+        //     SCREEN_HEIGHT - 100.0f,
+        //     25, WHITE
+        // );
     }
-    mGameState.player->renderInventory();
-    DrawText(
-        "Press B to leave store.",
-        1000.0f,
-        SCREEN_HEIGHT - 100.0f,
-        25, WHITE
-    );
 }
 
 void Store::shutdown() {

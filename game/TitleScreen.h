@@ -20,7 +20,7 @@ public:
     void shutdown() override;
 
 private:
-    Texture2D titleScreenTexture = LoadTexture("assets/backgrounds/titleScreen.png");
+    Texture2D titleScreenTexture = {};
 };
 
 #endif //TITLESCREEN_H

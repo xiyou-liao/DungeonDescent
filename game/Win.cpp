@@ -33,12 +33,6 @@ void Win::update(float deltaTime){
 void Win::renderCaptions() {
     float audioTime = GetMusicTimePlayed(winAudioSequence);
 
-    //     DrawText(
-    //     TextFormat("Audio Time: %.2f",
-    //         GetMusicTimePlayed(winAudioSequence)),
-    //     10, 900, 25, GREEN
-    // );
-
     for (const Caption& caption : mCaptions) {
         if (audioTime >= caption.startTime && audioTime < caption.endTime) {
 
@@ -64,8 +58,6 @@ void Win::renderCaptions() {
             break;
         }
     }
-
-
 }
 
 void Win::render(){
@@ -76,8 +68,7 @@ void Win::render(){
         DrawText("Welcome, System Admin",
                  (SCREEN_WIDTH - MeasureText("Welcome, System Admin", 60)) / 2,
                  400, 60, WHITE);
-
-        DrawText("#29803-EARTH-2026",
+        DrawText("#1207-EARTH-2026",
                  (SCREEN_WIDTH - MeasureText("#29803-EARTH-2026", 50)) / 2,
                  480, 50, RED);
         DrawText("Press ENTER to START OVER",
