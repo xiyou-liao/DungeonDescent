@@ -18,9 +18,6 @@ void Win::initialize() {
 }
 
 void Win::update(float deltaTime){
-    if (IsKeyPressed(KEY_ENTER)) {
-        mGameState.nextSceneID = TITLE_SCREEN;
-    }
     if (!mAudioFinished) {
         UpdateMusicStream(winAudioSequence);
 
@@ -65,8 +62,8 @@ void Win::render(){
         renderCaptions();
     }
     else {
-        DrawText("Welcome, System Admin",
-                 (SCREEN_WIDTH - MeasureText("Welcome, System Admin", 60)) / 2,
+        DrawText("Welcome, System AI",
+                 (SCREEN_WIDTH - MeasureText("Welcome, System AI", 60)) / 2,
                  400, 60, WHITE);
         DrawText("#1207-EARTH-2026",
                  (SCREEN_WIDTH - MeasureText("#29803-EARTH-2026", 50)) / 2,

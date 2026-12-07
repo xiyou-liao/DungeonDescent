@@ -17,20 +17,11 @@ void Lose::initialize() {
 }
 
 void Lose::update(float deltaTime){
-    // if (IsKeyPressed(KEY_ENTER)) {
-    //     mGameState.nextSceneID = TITLE_SCREEN;
-    // }
     UpdateMusicStream(loseAudioSequence);
 }
 
 void Lose::renderCaptions() {
     float audioTime = GetMusicTimePlayed(loseAudioSequence);
-
-    //     DrawText(
-    //     TextFormat("Audio Time: %.2f",
-    //         GetMusicTimePlayed(loseAudioSequence)),
-    //     10, 900, 25, GREEN
-    // );
 
     for (const Caption& caption : mCaptions) {
         if (audioTime >= caption.startTime && audioTime < caption.endTime) {
@@ -49,7 +40,6 @@ void Lose::renderCaptions() {
             std::string visibleText = caption.text.substr(0, charactersToShow);
 
             int fontSize = 50;
-
             int x = (SCREEN_WIDTH - MeasureText(caption.text.c_str(), fontSize)) / 2;
 
             DrawText(visibleText.c_str(), x, 200, fontSize, WHITE);
@@ -57,7 +47,6 @@ void Lose::renderCaptions() {
             break;
         }
     }
-
 }
 
 void Lose::render(){
